@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Plunder Ops</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: harbour-master console. Left = the tool you're using, right = a live copy of the game you test in. */
+:root{
+  --bg:#eef2f1; --panel:#ffffff; --sunk:#e2e9e8; --line:#c9d5d3; --fg:#13262b; --mute:#55696d;
+  --brass:#a86f12; --brass-soft:#f4e2bd; --sea:#11697c; --sea-soft:#d3ecef;
+  --ok:#1d7a44; --ok-soft:#d7efdf; --warn:#a2510b; --warn-soft:#fbe5cf; --bad:#b3202a; --bad-soft:#f8d9db;
+  --code-bg:#13262b; --code-fg:#e8f1ef;
+  --f-disp:"Bricolage Grotesque","Space Grotesk",system-ui,sans-serif;
+  --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c181c; --panel:#13242a; --sunk:#0f1f24; --line:#25404a; --fg:#e4efed; --mute:#93aab0;
+  --brass:#e3b45a; --brass-soft:#3a2d14; --sea:#5cc3d6; --sea-soft:#123a44;
+  --ok:#5fd18e; --ok-soft:#123824; --warn:#f0a35c; --warn-soft:#3d2610; --bad:#ff7d84; --bad-soft:#3d1518;
+  --code-bg:#081114; --code-fg:#d6e7e4; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c181c; --panel:#13242a; --sunk:#0f1f24; --line:#25404a; --fg:#e4efed; --mute:#93aab0;
+  --brass:#e3b45a; --brass-soft:#3a2d14; --sea:#5cc3d6; --sea-soft:#123a44;
+  --ok:#5fd18e; --ok-soft:#123824; --warn:#f0a35c; --warn-soft:#3d2610; --bad:#ff7d84; --bad-soft:#3d1518;
+  --code-bg:#081114; --code-fg:#d6e7e4; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+.gate{max-width:420px;margin:60px auto;display:grid;gap:14px}
+.who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
+.who b{color:var(--fg);font-weight:600;overflow-wrap:anywhere}
+.row.lim>.fld{flex:1 1 120px}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px 0;max-width:1500px;margin:0 auto}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand h1{font:800 22px/1 var(--f-disp);margin:0;letter-spacing:-.01em}
+.brand span{color:var(--mute);font-size:12px}
+.sync{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.sync.on i{background:var(--ok)} .sync.off i{background:var(--warn)}
+nav{display:flex;gap:2px;overflow-x:auto;width:100%;max-width:1500px;margin:0 auto;padding-top:8px}
+nav a{font-weight:600;color:var(--mute);text-decoration:none;padding:8px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current="page"]{color:var(--fg);border-color:var(--brass)}
+nav a:focus-visible{outline:2px solid var(--sea);outline-offset:-2px}
+nav b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--brass);color:var(--panel);font-size:11px}
+main{max-width:1500px;margin:0 auto;padding-block:20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:20px;align-items:start}
+@media (max-width:1100px){main{grid-template-columns:minmax(0,1fr)}}
+.view{display:grid;gap:16px;min-width:0}
+h2{font:700 19px/1.2 var(--f-disp);margin:0;text-wrap:balance}
+h3{font:600 12px/1.2 var(--f-body);margin:0 0 8px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+p{margin:0}
+.lede{color:var(--mute);max-width:68ch}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.fld{flex:1 1 140px}
+label{display:block;font-weight:600;font-size:12.5px;margin-bottom:4px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--sunk);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sea);outline-offset:0;border-color:transparent}
+.mono{font-family:var(--f-mono)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 13px/1 var(--f-body);border-radius:7px;padding:9px 13px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--sea)}
+button:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+button.pri{background:var(--brass);border-color:var(--brass);color:var(--panel)}
+button.sea{background:var(--sea);border-color:var(--sea);color:var(--panel)}
+button.ghost{border-color:transparent;background:transparent;color:var(--mute);padding:6px 8px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.gifts{display:grid;gap:6px}
+.gift{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:6px;align-items:center}
+@media (max-width:460px){.gift{grid-template-columns:minmax(0,1fr) auto}.gift>:nth-child(2){grid-column:1/-1;grid-row:2}}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--sunk);color:var(--mute);white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.brass{background:var(--brass-soft);color:var(--brass)} .chip.sea{background:var(--sea-soft);color:var(--sea)}
+.msg{font-size:13px;padding:8px 10px;border-radius:7px;background:var(--sunk)}
+.msg.ok{background:var(--ok-soft);color:var(--ok)} .msg.bad{background:var(--bad-soft);color:var(--bad)} .msg.warn{background:var(--warn-soft);color:var(--warn)}
+pre.snip{margin:0;background:var(--code-bg);color:var(--code-fg);font:12px/1.55 var(--f-mono);padding:12px;border-radius:8px;overflow-x:auto;white-space:pre}
+.discord{background:var(--sunk);border-left:4px solid #5865f2;border-radius:6px;padding:10px 12px;white-space:pre-wrap;font-size:13.5px}
+/* mail preview */
+.letter{background:#f6ecd4;color:#3a2a14;border-radius:8px;padding:16px;display:grid;gap:10px;box-shadow:0 1px 0 rgba(0,0,0,.08) inset}
+.letter .lh{display:flex;gap:10px;align-items:center}
+.letter .lh svg{width:44px;height:40px;flex:none}
+.letter b{font:700 16px/1.2 var(--f-disp)}
+.letter .meta{font-size:12px;color:#7a6440}
+.letter .body{white-space:pre-wrap;font-size:13.5px}
+.letter .gl{display:flex;flex-wrap:wrap;gap:6px}
+.letter .gl span{background:#ead8ad;border-radius:5px;padding:3px 8px;font-size:12px;font-weight:600}
+/* calendar */
+.cal{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cal .m{font-size:11px;font-weight:600;color:var(--mute);padding:5px 0 0 6px;height:92px;border-left:1px solid var(--line)}
+.cal .m:first-child{border-left:0}
+.cal .bar{position:absolute;height:20px;border-radius:5px;font-size:10.5px;font-weight:700;padding:2px 5px;overflow:hidden;white-space:nowrap;color:#fff}
+.cal .bar.new{outline:2px dashed var(--fg);outline-offset:1px}
+.cal .today{position:absolute;top:0;bottom:0;width:2px;background:var(--bad)}
+.cal .today::after{content:"Today";position:absolute;bottom:2px;left:4px;font-size:10px;font-weight:700;color:var(--bad)}
+.calwrap{overflow-x:auto}.calwrap .cal{min-width:560px}
+/* lists */
+.list{display:grid;gap:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .t{font-weight:600}
+.item .s{color:var(--mute);font-size:12.5px;overflow-wrap:anywhere}
+.empty{color:var(--mute);padding:14px;text-align:center;border:1px dashed var(--line);border-radius:8px}
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.stat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:800 24px/1.1 var(--f-disp);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mute)}
+.livebox{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.livebox .big{font:800 22px/1.15 var(--f-disp)}
+/* skins */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;text-align:left;padding:0;font-weight:400}
+.sk .pvw{aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;overflow:hidden}
+.sk .pvw .pv{width:100%;height:100%;display:grid;place-items:center}
+.sk .pvw svg{width:100%;height:100%}
+.sk .cap{padding:8px 10px;display:grid;gap:4px;align-content:start}
+.sk .cap b{font-size:13px;line-height:1.25}
+.sk .cap .chip{justify-self:start}
+@media (max-width:700px){header{position:static}}
+.sk[aria-pressed="true"]{outline:3px solid var(--brass);outline-offset:-3px}
+/* test ship */
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 108px);display:grid;gap:10px;min-width:0}
+@media (max-width:1100px){aside{position:static}}
+.tframe{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0f4a5c;height:min(720px,calc(100vh - 210px));min-height:520px}
+.tframe iframe{width:100%;height:100%;border:0;display:block}
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--panel);padding:10px 16px;border-radius:8px;font-weight:600;z-index:20;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){.toast{animation:rise .2s ease-out}@keyframes rise{from{transform:translate(-50%,8px);opacity:0}}}
+.howto{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.howto code{font-family:var(--f-mono);background:var(--sunk);padding:1px 5px;border-radius:4px;color:var(--fg)}
+.rcp{display:flex;gap:14px;flex-wrap:wrap}.rc input{width:auto;margin:0;flex:none}.rc{display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer}
+#mPick{display:grid;gap:8px;margin-top:8px}#mPick[hidden]{display:none}.plist{max-height:200px;overflow:auto;border:1px solid var(--line,#3a3a3a);border-radius:8px}
+.plist button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:7px 10px;background:none;border:0;border-bottom:1px solid var(--line,#3a3a3a);color:inherit;cursor:pointer;font:inherit}
+.plist button:hover,.plist button.on{background:rgba(255,210,80,.12)}.plist small{opacity:.6}.plist .empty{padding:10px;opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:99px;background:rgba(255,210,80,.18);font-weight:600;font-size:13px}.chips button{background:none;border:0;color:inherit;cursor:pointer;font-size:14px;padding:0 4px}
+.hint{margin:0;font-size:12.5px;opacity:.75}
+.pindlg{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);padding:0;width:min(360px,calc(100vw - 32px));box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.pindlg::backdrop{background:rgba(8,16,20,.55)}
+.pindlg form{padding:18px;display:grid;gap:10px}.pindlg h3{margin:0;font:800 20px/1.15 var(--f-disp)}.pinp{margin:0;color:var(--mute);font-size:13.5px}
+.pindlg label{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px}.pindlg input{width:100%;font:600 20px/1 var(--f-mono);letter-spacing:6px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--sunk);color:var(--fg)}
+.pinmsg{min-height:1.2em;font-size:13px;font-weight:600;color:var(--bad)}.pinbtns{display:flex;justify-content:flex-end;gap:8px}
+.pinchg{font:inherit;font-size:12.5px;font-weight:600;color:var(--sea);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+</style>
+
+</head>
+<body>
+<header><div class="wrap">
+  <div class="hrow">
+    <div class="brand"><h1>Plunder Ops</h1><span>Live ops for Idle Plunder</span></div>
+    <div class="who" id="who" hidden><span>Signed in as <b id="whoE"></b></span><button type="button" class="ghost" id="outB">Sign out</button></div>
+  </div>
+  <nav aria-label="Sections" id="nav" hidden>
+    <a href="#overview" data-v="overview">Overview</a>
+    <a href="#codes" data-v="codes">Gift codes</a>
+    <a href="#mail" data-v="mail">Mail</a>
+    <a href="#events" data-v="events">Events</a>
+    <a href="#msgs" data-v="msgs">Messages<b id="msgN" hidden>0</b></a>
+    <a href="#cup" data-v="cup">Open Sea reward</a>
+    <a href="#skins" data-v="skins">Skins</a>
+    <a href="https://ahhsomegames.com/idleplunder/" target="_blank" rel="noopener" data-x="1">Open the game ↗</a>
+  </nav>
+</div></header>
+
+<div class="wrap"><form class="gate box form" id="gate">
+  <h2>Sign in to Plunder Ops</h2>
+  <p class="lede">Use your Ahhsome Games account. Only developer accounts can get in.</p>
+  <div><label for="gE">Email</label><input id="gE" type="email" autocomplete="email" required></div>
+  <div><label for="gP">Password</label><input id="gP" type="password" autocomplete="current-password" required></div>
+  <div class="msg" id="gMsg" hidden></div>
+  <div class="btns"><button type="submit" class="pri" id="gGo">Sign in</button></div>
+</form></div>
+<div class="wrap"><main id="app" hidden>
+<div>
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+  <div class="box livebox" id="liveNow"><div><h3>Right now</h3><div class="big">Loading the game…</div></div></div>
+  <div class="stat" id="stats"></div>
+  <div class="box"><h3>Event calendar · repeats every year</h3><div class="calwrap"><div class="cal" id="calO"></div></div></div>
+  <div class="two">
+    <div class="box"><h3>Coming up</h3><div class="list" id="upcoming"></div></div>
+    <div class="box"><h3>Mail every player has</h3><div class="list" id="mailList"></div></div>
+  </div>
+</section>
+
+<!-- GIFT CODES -->
+<section class="view" id="v-codes" hidden>
+  <div><h2>Gift codes</h2><p class="lede">Make a code to post in Discord. Players type it in the Shop tab under Redeem a code. It works the moment you make it live. Each account can use it once.</p></div>
+  <div class="two">
+    <form class="box form" id="codeF">
+      <div><label for="cCode">Code <small>letters and numbers, 4 to 32</small></label>
+        <div class="row"><input id="cCode" class="mono" maxlength="32" value="AHOY-BETA" autocomplete="off" spellcheck="false" style="flex:1 1 160px"><button type="button" id="cRand">Random</button></div></div>
+      <div><label>What it gives</label><div class="gifts" id="cGifts"></div></div>
+      <div class="row lim"><div class="fld"><label for="cExp">Stops working after <small>optional</small></label><input id="cExp" type="date"></div><div class="fld"><label for="cMax">Total uses <small>optional</small></label><input id="cMax" type="number" min="1" step="1" placeholder="Unlimited"></div></div>
+      <div><label for="cNote">Note to self <small>only you see this</small></label><input id="cNote" value="Discord open beta launch"></div>
+      <div class="msg" id="cMsg">Players will type: <b class="mono" id="cNorm"></b></div>
+      <div class="btns"><button type="button" class="sea" id="cTest">Test in game</button><button type="submit" class="pri">Make code live</button></div>
+    </form>
+    <div class="form">
+      <div class="box form"><h3>Discord post</h3><div class="discord" id="cDisc"></div><div class="btns"><button type="button" id="cCopyD">Copy post</button></div></div>
+    </div>
+  </div>
+  <div class="box"><h3>Live codes</h3><div class="list" id="codeList"></div></div>
+</section>
+
+<!-- MAIL -->
+<section class="view" id="v-mail" hidden>
+  <div><h2>Mail</h2><p class="lede">Write news, patch notes or a gift. It lands in every player's mailbox, with the envelope dressed in the theme you pick. Sending asks for your send PIN. <button type="button" class="pinchg" id="pinChg">Change send PIN</button></p></div>
+  <div class="two">
+    <form class="box form" id="mailF">
+      <div class="row"><div class="fld"><label for="mTheme">Envelope</label><select id="mTheme"></select></div><div class="fld"><label for="mFrom">From</label><input id="mFrom" value="Noah, the developer"></div></div>
+      <div><label for="mTitle">Subject</label><input id="mTitle" value="Patch notes: smoother seas"></div>
+      <div><label for="mBody">Message</label><textarea id="mBody">Ahoy, Captain!
+
+This update makes the beta ship's sails orange, adds a lightning bolt to the Stormwater card, and fixes a few bugs you reported.
+
+Thanks for testing with us. Here's a few pearls for your trouble.</textarea></div>
+      <div><label>Gifts <small>optional</small></label><div class="gifts" id="mGifts"></div></div>
+      <div><label>Send to</label><div class="rcp"><label class="rc"><input type="radio" name="mTo" value="all" checked> Everyone</label><label class="rc"><input type="radio" name="mTo" value="some"> Specific players</label></div>
+        <div id="mPick" hidden><input id="mFind" type="search" placeholder="Search players by name" autocomplete="off" aria-label="Search players"><div class="plist" id="mFound"></div><div class="chips" id="mChosen"></div><p class="hint" id="mPickHint">Pick one or more players. Each gets their own copy.</p></div></div>
+      <div class="row"><div class="fld"><label for="mDate">Shows up on <small>today, or a later date</small></label><input id="mDate" type="date"></div><div class="fld"><label for="mExp">Disappears after <small>optional</small></label><input id="mExp" type="date"></div></div>
+      <div><label for="mId">Mail ID <small>must be unique; players who claimed it once can't claim it again</small></label><input id="mId" class="mono"></div>
+      <div class="btns"><button type="button" class="sea" id="mTest">Test in game</button><button type="submit" class="pri" id="mSend">Send to players</button></div>
+    </form>
+    <div class="form">
+      <div class="box form"><h3>Preview</h3><div id="mPrev"></div></div>
+      <div class="box"><h3>Mail players have</h3><div class="list" id="mList"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="view" id="v-events" hidden>
+  <div><h2>Events</h2><p class="lede">Events come back on the same dates every year. While one runs, its free gift arrives by mail and its shop items sit at the top of the Shop. Saved changes reach players within a few minutes.</p></div>
+  <div class="box"><h3>Calendar with your draft</h3><div class="calwrap"><div class="cal" id="calE"></div></div></div>
+  <div class="two">
+    <form class="box form" id="evF">
+      <div class="row"><div class="fld"><label for="eName">Event name</label><input id="eName" value="Summer Splash"></div><div class="fld"><label for="eId">Event ID</label><input id="eId" class="mono" value="summer"></div></div>
+      <div class="row"><div class="fld"><label for="eTheme">Theme</label><select id="eTheme"></select></div></div>
+      <div class="row"><div class="fld"><label for="eStart">Starts</label><input id="eStart" type="date"></div><div class="fld"><label for="eEnd">Ends <small>last day</small></label><input id="eEnd" type="date"></div></div>
+      <div><label>Free gifts by mail</label><div class="gifts" id="eGifts"></div></div>
+      <div><label for="eBlurb">Shop banner text</label><input id="eBlurb" value="Your free summer gift is waiting in your mail."></div>
+      <div><label for="eMT">Mail subject</label><input id="eMT" value="Surf's up, Captain!"></div>
+      <div><label for="eMB">Mail message</label><textarea id="eMB">The sun's out and the sea is warm. The crew packed ye a little something for the summer.
+
+It's only here for Summer Splash, so claim it before the tide goes out.
+
+The Crew</textarea></div>
+      <div class="msg" id="eMsg"></div>
+      <div class="btns"><button type="button" class="sea" id="eTest">Test in game</button><button type="submit" class="pri">Save event</button></div>
+    </form>
+    <div class="form">
+      <div class="box"><h3>Events in the game</h3><div class="list" id="evList"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+<section class="view" id="v-msgs" hidden>
+  <div><h2>Messages from players</h2><p class="lede">Bugs, ideas, suggestions and questions sent from Idle Plunder and the Comments tab on the playtest page. Reply to a signed-in player and it lands in their in-game mail.</p></div>
+  <div class="filters" id="msgF"></div>
+  <div class="box"><div class="list" id="msgList"></div></div>
+</section>
+
+<!-- OPEN SEA REWARD -->
+<section class="view" id="v-cup" hidden>
+  <div><h2>Open Sea reward</h2><p class="lede">Every Saturday (midnight to midnight, Eastern) the Open Sea runs the Weekly Cup. The captain with the most sinks wins this reward by mail. It stays the prize every week until you change it here. A change applies to every Cup that hasn't started yet.</p></div>
+  <div class="two">
+    <form class="box form" id="cupF">
+      <div class="row"><div class="fld"><label for="cupKind">Reward type</label><select id="cupKind"><option value="boat">Ship skin</option><option value="isl">Island skin</option></select></div>
+        <div class="fld"><label for="cupMin">Captains needed <small>to hand out the prize</small></label><input id="cupMin" type="number" min="2" max="100" step="1" value="5"></div></div>
+      <div><label for="cupItem">Reward</label><select id="cupItem"></select></div>
+      <div id="cupPv"></div>
+      <div class="msg" id="cupMsg"></div>
+      <div class="btns"><button type="submit" class="pri">Save reward</button></div>
+    </form>
+    <div class="box"><h3>Weekly Cups</h3><div class="list" id="cupList"></div></div>
+  </div>
+</section>
+
+<!-- SKINS -->
+<section class="view" id="v-skins" hidden>
+  <div><h2>Skins</h2><p class="lede">Every ship, island and decoration in the game, including the hidden holiday ones. Pick one to see it live on the test ship for five minutes.</p></div>
+  <div class="ahead"><div class="filters" id="skF"></div><button type="button" id="skStop">Stop preview</button></div>
+  <div class="grid" id="skGrid"><div class="empty">Loading the game…</div></div>
+</section>
+
+</div>
+
+<aside aria-label="Test ship">
+  <div class="ahead"><h3 style="margin:0">Test ship</h3><div class="btns"><button type="button" class="ghost" id="tReset">Reset test save</button></div></div>
+  <div class="tframe"><iframe id="game" src="game.html" title="Idle Plunder test copy"></iframe></div>
+  <p style="font-size:12px;color:var(--mute)">A private copy of the game with its own save. Nothing you do here reaches players.</p>
+</aside>
+</main></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,G=null; // game data + game window
+const gEval=s=>{try{return G?G.__opsEval(s):undefined}catch(e){console.warn('game eval',e);return undefined}};
+
+/* same hashing as the game */
+const codeHash=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+
+let toastT;function toast(t){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2600)}
+async function copy(text,el){try{await navigator.clipboard.writeText(text);toast('Copied')}catch(e){if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Press Ctrl+C or ⌘C to copy the selected text')}}
+
+/* ---------- dates ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const today=new Date();const tStr=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mdNice=md=>{const [m,d]=md.split('-').map(Number);return MON[m-1]+' '+d};
+const doy=md=>{const [m,d]=md.split('-').map(Number);return Math.round((new Date(2025,m-1,d)-new Date(2025,0,1))/864e5)}; // 0..364
+const tMD=tStr.slice(5);
+function evRange(e){const s=doy(e.start),en=doy(e.end);return en>=s?[[s,en]]:[[s,364],[0,en]]}
+function evLive(e){return evRange(e).some(([a,b])=>doy(tMD)>=a&&doy(tMD)<=b)}
+function daysUntil(md){let y=today.getFullYear();let d=new Date(y,+md.slice(0,2)-1,+md.slice(3));const t0=new Date(y,today.getMonth(),today.getDate());if(d<t0)d=new Date(y+1,+md.slice(0,2)-1,+md.slice(3));return Math.round((d-t0)/864e5)}
+const THC={xmas:'#c8302c',spooky:'#7a3fa8',hearts:'#d0416e',clover:'#2f8a4a',newyear:'#2e3a8a',default:'#a86f12'};
+const thColor=t=>THC[t]||'#11697c';
+
+/* ---------- Supabase ---------- */
+const SB_URL='https://noerurgaynpptcvdurad.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5vZXJ1cmdheW5wcHRjdmR1cmFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1MjA2MjksImV4cCI6MjExMDA5NjYyOX0.G0nxwzdYBw882KIazB63mgUihuL7WO7f5VazY5-BgOE';
+let SB=null,ADM=false,LM=[],LC=[],LE=[],ST=null,CFG=null,CUPS=[],FB=[],fbFilter='new';
+function gmsg(t,c){const m=$('gMsg');m.hidden=!t;m.className='msg'+(c?' '+c:'');m.textContent=t||''}
+async function sbBoot(){try{await new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+  catch(e){gmsg("Couldn't load the sign-in system. Check your connection and reload.",'bad');return}
+  SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'ahhsome-auth',persistSession:true,autoRefreshToken:true}});
+  const {data}=await SB.auth.getSession();if(data&&data.session)await enter(data.session.user)}
+async function enter(u){const {data,error}=await SB.rpc('is_admin');
+  if(error||data!==true){gmsg(error?"Couldn't check your account. Try again.":`${u.email} isn't a developer account, so it can't open Plunder Ops.`,'bad');$('gate').hidden=false;$('app').hidden=true;$('nav').hidden=true;$('who').hidden=true;return}
+  ADM=true;let nm=null;try{const r=await SB.from('profiles').select('username').eq('user_id',u.id).maybeSingle();nm=r.data&&r.data.username}catch(e){}$('whoE').textContent=nm||u.email||'';$('who').hidden=false;$('gate').hidden=true;$('app').hidden=false;$('nav').hidden=false;route();await refreshLive()}
+$('gate').addEventListener('submit',async e=>{e.preventDefault();if(!SB)return;gmsg('Signing in…');$('gGo').disabled=true;
+  const {data,error}=await SB.auth.signInWithPassword({email:$('gE').value.trim(),password:$('gP').value});$('gGo').disabled=false;
+  if(error){gmsg(/invalid login/i.test(error.message)?"That email and password don't match.":error.message,'bad');return}gmsg('');enter(data.user)});
+$('outB').onclick=async()=>{try{await SB.auth.signOut()}catch(e){}ADM=false;$('app').hidden=true;$('nav').hidden=true;$('who').hidden=true;$('gate').hidden=false;gmsg('Signed out.')};
+async function refreshLive(){if(!ADM)return;try{const [cf,tu]=await Promise.all([SB.from('cup_config').select('*').eq('id',1).maybeSingle(),SB.from('tourney').select('*').order('starts_at',{ascending:false}).limit(12)]);CFG=cf.data||CFG;CUPS=tu.data||[];const fb=await SB.from('feedback').select('*').order('created_at',{ascending:false}).limit(200);FB=fb.data||FB}catch(e){}
+  const [m,c,e,st]=await Promise.all([SB.from('mail').select('*').order('t',{ascending:false}),SB.from('gift_codes').select('*').order('created_at',{ascending:false}),SB.from('events').select('*'),SB.rpc('ops_stats',{p_game:'iip'})]);
+  if(m.error||c.error||e.error){toast("Couldn't load live data: "+((m.error||c.error||e.error).message))}
+  LM=m.data||[];LC=c.data||[];LE=e.data||[];ST=st.data||null;renderAll()}
+setInterval(refreshLive,60000);
+const isMailWrite=p=>{try{const u=String((p&&p.url&&(p.url.pathname||p.url))||'').split('?')[0];return /\/rest\/v1\/mail$/.test(u)&&!!p.method&&p.method!=='GET'&&p.method!=='DELETE'}catch(e){return false}};
+async function act(p,ok){const mw=isMailWrite(p);if(mw&&!(await needPin()))return false;const {error}=await p;if(mw)try{SB.rpc('ops_lock').then(()=>{},()=>{})}catch(e){}
+  if(error){toast(mw&&/row-level security/i.test(error.message)?'Not sent: the send PIN check failed. Try again.':"That didn't work: "+error.message);return false}if(ok)toast(ok);await refreshLive();return true}
+/* the send PIN window: create a PIN the first time, then type it for every send. 5 wrong tries locks sending for 15 minutes. */
+function pinDialog(mode){return new Promise(res=>{const d=$('pinDlg'),f=$('pinF'),m=$('pinMsg');const show=(id,on)=>{$(id).hidden=!on;$(id).querySelector('input').value=''};
+  $('pinH').textContent=mode==='new'?'Create a send PIN':mode==='change'?'Change your send PIN':'Enter your send PIN';
+  $('pinP').textContent=mode==='new'?'Pick a 4 to 8 digit PIN. You will type it every time you send mail to players.':mode==='change'?'Type your current PIN, then the new one twice.':'Type your PIN to send this.';
+  show('pinOldR',mode==='change');show('pinNewR',true);show('pinConfR',mode!=='enter');$('pinNewR').querySelector('label').textContent=mode==='enter'?'PIN':'New PIN';
+  $('pinGo').textContent=mode==='enter'?'Send':'Save PIN';m.textContent='';let done=false;const end=v=>{if(done)return;done=true;d.close();res(v)};
+  $('pinX').onclick=()=>end(false);d.oncancel=e=>{e.preventDefault();end(false)};
+  f.onsubmit=async e=>{e.preventDefault();const o=$('pinOld').value.trim(),n=$('pinNew').value.trim(),c=$('pinConf').value.trim();
+    if(!/^[0-9]{4,8}$/.test(n)){m.textContent='Use 4 to 8 digits.';return}if(mode!=='enter'&&n!==c){m.textContent="The two PINs don't match.";return}
+    $('pinGo').disabled=true;m.textContent='Checking…';let r='err';try{const q=mode==='enter'?await SB.rpc('ops_unlock',{p_pin:n}):await SB.rpc('ops_set_pin',{p_old:mode==='change'?o:null,p_new:n});r=q.error?'err':q.data}catch(x){}$('pinGo').disabled=false;
+    if(r==='ok'){end(true);return}
+    m.textContent=r==='wrong'?(mode==='change'?'Your current PIN is wrong.':'Wrong PIN.'):r==='locked'?'Too many wrong tries. Sending is locked for 15 minutes.':r==='format'?'Use 4 to 8 digits.':r==='denied'?'Only admins can send.':"Couldn't check the PIN. Try again.";
+    if(r==='wrong'){const i=mode==='change'?$('pinOld'):$('pinNew');i.value='';i.focus()}};
+  d.showModal();setTimeout(()=>{const i=mode==='change'?$('pinOld'):$('pinNew');i.focus()},30)})}
+async function needPin(){let st='set';try{const q=await SB.rpc('ops_pin_status');if(!q.error)st=q.data}catch(e){}if(st==='denied'){toast('Only admins can send.');return false}
+  if(st==='none'){const made=await pinDialog('new');if(made)toast('Send PIN saved.');return made}return pinDialog('enter')}
+setTimeout(()=>{const c=document.getElementById('pinChg');if(c)c.addEventListener('click',async()=>{let st='set';try{const q=await SB.rpc('ops_pin_status');if(!q.error)st=q.data}catch(e){}const ok=await pinDialog(st==='none'?'new':'change');try{SB.rpc('ops_lock').then(()=>{},()=>{})}catch(e){}if(ok)toast('Send PIN saved.')})},0);
+
+/* ---------- gift editor ---------- */
+const KINDS=[['pearls','Pearls'],['emeralds','Emeralds'],['gold','Doubloons'],['packs','Card packs'],['card','Captain card'],['mystery','Mystery captain'],['boat','Ship skin'],['isl','Island skin'],['decor','Decoration']];
+const NUMK={pearls:100,emeralds:50,gold:1000,packs:3};
+const PETS=[['parrots','Parrots'],['eagles','Bald Eagles'],['flamingos','Flamingos'],['orca','Orca'],['gator','Alligators']];
+function optsFor(k,val){if(!D)return '';
+  if(k==='card'){return D.rar.slice(0,7).map((r,ri)=>`<optgroup label="${esc(r)}">${D.caps.filter(c=>c.r===ri).map(c=>`<option value="${c.id}"${c.id===val?' selected':''}>${esc(c.n)}</option>`).join('')}</optgroup>`).join('')}
+  if(k==='mystery')return D.rar.slice(0,6).map((r,i)=>`<option value="${i}"${+val===i?' selected':''}>${esc(r)}</option>`).join('');
+  if(k==='boat')return D.boats.map(b=>`<option value="${b.id}"${b.id===val?' selected':''}>${esc(b.n)}${b.ev?' (holiday)':b.gift?' (beta)':''}</option>`).join('');
+  if(k==='isl')return D.isls.map(v=>`<option value="${v.id}"${v.id===val?' selected':''}>${esc(v.n)}</option>`).join('');
+  if(k==='decor')return [...D.decor.filter(d=>!['sharks','gulls'].includes(d.id)).map(d=>[d.id,d.n]),...PETS].map(([id,n])=>`<option value="${id}"${id===val?' selected':''}>${esc(n)}</option>`).join('');
+  return ''}
+function giftEditor(el,init,onChange){let L=init.map(g=>({...g}));
+  function draw(){el.innerHTML=L.map((g,i)=>{const num=g.k in NUMK;const v=g.k==='mystery'?g.r:g.id;
+    return `<div class="gift" data-i="${i}"><select aria-label="Gift type" data-f="k">${KINDS.map(([k,n])=>`<option value="${k}"${k===g.k?' selected':''}>${n}</option>`).join('')}</select>
+      ${num?`<input type="number" min="1" step="1" aria-label="Amount" data-f="n" value="${g.n}">`:`<select aria-label="Which one" data-f="v">${optsFor(g.k,v)||'<option>Loading…</option>'}</select>`}
+      <button type="button" class="ghost" data-f="x" aria-label="Remove gift">✕</button></div>`}).join('')+`<div><button type="button" class="ghost" data-f="add">+ Add a gift</button></div>`;
+    el.querySelectorAll('select[data-f="v"]').forEach((s,j)=>{})}
+  function sync(){L=[...el.querySelectorAll('.gift')].map(r=>{const k=r.querySelector('[data-f="k"]').value,n=r.querySelector('[data-f="n"]'),v=r.querySelector('[data-f="v"]');
+      if(k in NUMK)return {k,n:Math.max(1,Math.round(+n.value||1))};if(k==='mystery')return {k,r:+(v&&v.value)||0};return {k,id:v?v.value:''}});onChange()}
+  el.addEventListener('change',e=>{const f=e.target.dataset.f;if(f==='k'){const i=+e.target.closest('.gift').dataset.i,k=e.target.value;L[i]=k in NUMK?{k,n:NUMK[k]}:k==='mystery'?{k,r:2}:{k,id:''};draw();sync()}else sync()});
+  el.addEventListener('input',e=>{if(e.target.dataset.f==='n')sync()});
+  el.addEventListener('click',e=>{const f=e.target.dataset.f;if(f==='x'){L.splice(+e.target.closest('.gift').dataset.i,1);draw();onChange()}if(f==='add'){L.push({k:'pearls',n:100});draw();onChange()}});
+  draw();return {get:()=>L.filter(g=>g.k in NUMK?g.n>0:g.k==='mystery'||g.id).map(g=>({...g})),redraw(){draw();sync()}}}
+function giftLabel(g){const v=gEval(`giftLabel(${JSON.stringify(g)})`);if(v)return v;const n={pearls:'pearls',emeralds:'emeralds',gold:'doubloons',packs:'card packs'}[g.k];return n?g.n+' '+n:g.k+' '+(g.id??g.r)}
+const giftText=gs=>gs.length?gs.map(giftLabel).join(', '):'nothing';
+const js=o=>JSON.stringify(o).replace(/"([a-zA-Z_]\w*)":/g,'$1:');
+
+/* ---------- gift codes ---------- */
+let cG;
+function codeState(){const c=normCode($('cCode').value),h=codeHash(c),gifts=cG.get();return {c,h,gifts,note:$('cNote').value.trim(),label:$('cCode').value.trim().toUpperCase()}}
+const discord=(code,gifts,exp)=>`🏴‍☠️ New gift code for Idle Plunder!\n\nOpen the Shop tab, scroll to Redeem a code and type:\n${code||'CODE'}\n\nYou'll get ${giftText(gifts)}. One use per captain.${exp?`\nWorks until ${new Date(exp+'T12:00').toLocaleDateString(undefined,{month:'long',day:'numeric'})}.`:''}\nPlay: ahhsomegames.com/idleplunder`;
+function renderCode(){const {c,h,gifts,note}=codeState();
+  const m=$('cMsg');const live=LC.some(x=>x.code===c),q=false;
+  m.className='msg'+(c.length<4?' bad':live||q?' warn':'');
+  m.innerHTML=c.length<4?'Codes need at least 4 letters or numbers.':`Players can type <b class="mono">${esc($('cCode').value.trim().toUpperCase()||c)}</b> (dashes and spaces don't matter)${live?'. This code already exists; making it live again replaces its gifts.':''}`;
+  $('cDisc').textContent=discord($('cCode').value.trim().toUpperCase()||c,gifts,$('cExp').value)}
+function codeStatus(x){if(!x.active)return ['','Off'];if(x.expires_at&&new Date(x.expires_at)<new Date())return ['warn','Expired'];if(x.max_uses&&x.uses>=x.max_uses)return ['warn','Used up'];return ['ok','Live']}
+function renderCodeList(){const el=$('codeList');
+  el.innerHTML=LC.length?LC.map(x=>{const st=codeStatus(x);return `<div class="item"><div><div class="t mono">${esc(x.label)}</div><div class="s">${esc(giftText(x.gifts||[]))} · used ${x.uses}${x.max_uses?' of '+x.max_uses:''} time${x.uses===1?'':'s'}${x.expires_at?' · until '+new Date(x.expires_at).toLocaleDateString():''}${x.note?' · '+esc(x.note):''}</div></div>
+    <div class="btns"><span class="chip ${st[0]}">${st[1]}</span><button type="button" data-d="${esc(x.code)}">Copy post</button><button type="button" class="ghost" data-tg="${esc(x.code)}">${x.active?'Turn off':'Turn on'}</button><button type="button" class="ghost" data-del="${esc(x.code)}">Delete</button></div></div>`}).join('')
+   :'<div class="empty">No codes yet. Make one above and it works right away.</div>';
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const x=LC.find(q=>q.code===b.dataset.d);copy(discord(x.label,x.gifts||[],x.expires_at&&x.expires_at.slice(0,10)))});
+  el.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const x=LC.find(q=>q.code===b.dataset.tg);act(SB.from('gift_codes').update({active:!x.active}).eq('code',x.code),x.active?'Code turned off':'Code turned on')});
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.arm){act(SB.from('gift_codes').delete().eq('code',b.dataset.del),'Code deleted')}else{b.dataset.arm=1;b.textContent='Tap again to delete'}})}
+$('cRand').onclick=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',w=['AHOY','PLUNDER','LOOT','PEARL','ANCHOR','KRAKEN','PARLEY','BOOTY'];let s='';for(let i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];$('cCode').value=w[Math.floor(Math.random()*w.length)]+'-'+s;renderCode()};
+$('cCode').oninput=renderCode;$('cNote').oninput=renderCode;$('cExp').oninput=renderCode;
+$('cCopyD').onclick=()=>copy($('cDisc').textContent,$('cDisc'));
+$('codeF').onsubmit=e=>{e.preventDefault();const {c,h,gifts,note}=codeState();if(c.length<4){toast('Codes need at least 4 letters or numbers');return}if(!gifts.length){toast('Add at least one gift');return}
+  const mx=parseInt($('cMax').value,10),ex=$('cExp').value;
+  act(SB.from('gift_codes').upsert({code:c,label:$('cCode').value.trim().toUpperCase()||c,gifts,note:note||null,expires_at:ex?new Date(ex+'T23:59:59').toISOString():null,max_uses:mx>0?mx:null,active:true}),'Code is live. Copy the Discord post and share it.')};
+$('cTest').onclick=()=>{if(!G){toast('The test ship is still loading');return}const {c,h,gifts}=codeState();if(c.length<4)return;
+  const r=gEval(`(()=>{GIFT_CODES[${JSON.stringify(h)}]=${JSON.stringify(gifts)};S.codes=S.codes||{};delete S.codes[${JSON.stringify(h)}];document.getElementById('tabX').click();redeemCode(${JSON.stringify(c)});const m=document.getElementById('codeMsg');try{m.scrollIntoView({block:'center'})}catch(e){}return m.textContent})()`);
+  toast(r||'Tried the code in the test ship')};
+
+/* ---------- mail ---------- */
+let mG;const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,32);
+let mIdTouched=false;
+function mailObj(){const m={id:$('mId').value.trim()||('mail-'+$('mDate').value),t:$('mDate').value||tStr,theme:$('mTheme').value,from:$('mFrom').value.trim()||'The Crew',title:$('mTitle').value.trim(),body:$('mBody').value.replace(/\r/g,''),gifts:mG.get()};if($('mExp').value)m.exp=$('mExp').value;return m}
+function renderMail(){if(!mIdTouched)$('mId').value=slug($('mTitle').value)+'-'+($('mDate').value||tStr);const m=mailObj();
+  const ico=gEval(`mailIcon(${JSON.stringify(m.theme)})`)||'';const dup=(D&&D.mail.some(x=>x.id===m.id))||LM.some(x=>x.id===m.id);
+  $('mPrev').innerHTML=`<div class="letter"><div class="lh">${ico}<div><b>${esc(m.title||'(no subject)')}</b><div class="meta">From ${esc(m.from)} · ${esc(m.t)}${m.exp?' · gone after '+esc(m.exp):''}</div></div></div><div class="body">${esc(m.body)}</div>${m.gifts.length?`<div class="gl">${m.gifts.map(g=>`<span>${esc(giftLabel(g))}</span>`).join('')}</div>`:''}</div>${m.t>tStr?`<div class="msg">Players will see this on ${esc(m.t)}.</div>`:''}${dup?'<div class="msg warn">Mail with this ID already exists. Sending replaces it, and players who already claimed its gift will not get it again.</div>':''}`;
+  $('mSend').textContent=m.t>tStr?'Schedule for '+m.t:'Send to players';try{const r=document.querySelector('input[name="mTo"]:checked');if(r&&r.value!=='all')renderPick()}catch(e){}}
+function renderMailList(){const nm=u=>{const p=(PL||[]).find(x=>x.user_id===u);return p?p.username:'one player'};if(!PL&&LM.some(x=>x.user_id))loadPlayers().then(()=>renderMailList());
+  const rows=[...LM.map(x=>({live:1,id:x.id,title:x.title+(x.user_id?' → '+nm(x.user_id):''),from:x.from_name,t:x.t,gifts:x.gifts||[],active:x.active})),...(D?D.mail.map(x=>({id:x.id,title:x.title,from:x.from,t:x.t,gifts:x.gifts||[]})):[])];
+  $('mList').innerHTML=rows.length?rows.map(x=>`<div class="item"><div><div class="t">${esc(x.title)}</div><div class="s">From ${esc(x.from)} · ${esc(x.t)}${x.gifts.length?' · '+esc(giftText(x.gifts)):''}</div></div><div class="btns">${x.live?(x.t>tStr?'<span class="chip brass">Scheduled</span>':'<span class="chip ok">Sent</span>')+`<button type="button" class="ghost" data-rm="${esc(x.id)}">Unsend</button>`:'<span class="chip">Built into the game</span>'}</div></div>`).join(''):'<div class="empty">No mail yet.</div>';
+  $('mList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{if(b.dataset.arm)act(SB.from('mail').delete().eq('id',b.dataset.rm),'Mail removed from mailboxes');else{b.dataset.arm=1;b.textContent='Tap again to unsend'}})}
+['mTheme','mFrom','mTitle','mBody','mDate','mExp'].forEach(id=>$(id).addEventListener('input',renderMail));
+$('mId').addEventListener('input',()=>{mIdTouched=true;renderMail()});
+/* recipients: everyone, or players picked from a searchable list (profiles) */
+let PL=null,PICK=new Map();const toAll=()=>document.querySelector('input[name="mTo"]:checked').value==='all';
+async function loadPlayers(){if(PL)return PL;try{const r=await SB.from('profiles').select('user_id,username,created_at').order('username');PL=(r.data||[]).filter(p=>p.username)}catch(e){PL=[]}return PL}
+function renderPick(){const q=$('mFind').value.trim().toLowerCase(),L=(PL||[]).filter(p=>!q||p.username.toLowerCase().includes(q)).slice(0,60);
+  $('mFound').innerHTML=PL==null?'<div class="empty">Loading players…</div>':L.length?L.map(p=>`<button type="button" class="${PICK.has(p.user_id)?'on':''}" data-u="${esc(p.user_id)}"><span>${esc(p.username)}</span><small>${PICK.has(p.user_id)?'Added ✓':'Add'}</small></button>`).join(''):'<div class="empty">No players match.</div>';
+  $('mFound').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const p=PL.find(x=>x.user_id===b.dataset.u);if(PICK.has(p.user_id))PICK.delete(p.user_id);else PICK.set(p.user_id,p.username);renderPick()});
+  $('mChosen').innerHTML=[...PICK].map(([u,n])=>`<span>${esc(n)}<button type="button" data-x="${esc(u)}" aria-label="Remove ${esc(n)}">✕</button></span>`).join('');
+  $('mChosen').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{PICK.delete(b.dataset.x);renderPick()});
+  $('mPickHint').textContent=PICK.size?`Sending to ${PICK.size} player${PICK.size>1?'s':''}. Each gets their own copy.`:'Pick one or more players. Each gets their own copy.';
+  $('mSend').textContent=toAll()?'Send to players':PICK.size?`Send to ${PICK.size} player${PICK.size>1?'s':''}`:'Pick players first'}
+document.querySelectorAll('input[name="mTo"]').forEach(r=>r.onchange=async()=>{$('mPick').hidden=toAll();if(!toAll()){renderPick();await loadPlayers();renderPick();$('mFind').focus()}else renderMail()});
+$('mFind').addEventListener('input',renderPick);
+$('mailF').onsubmit=async e=>{e.preventDefault();const m=mailObj();if(!m.title){toast('Add a subject');return}const id=m.id.toLowerCase().replace(/[^a-z0-9-]/g,'-').slice(0,80);
+  const row={t:m.t,theme:m.theme,from_name:m.from,title:m.title,body:m.body,gifts:m.gifts,exp:m.exp||null,active:true};
+  if(toAll()){act(SB.from('mail').upsert({id,...row,user_id:null}),m.t>tStr?'Mail scheduled for '+m.t:'Sent! Players get it within a few minutes.').then(ok=>{if(ok){mIdTouched=false;renderMail()}});return}
+  if(!PICK.size){toast('Pick at least one player');return}
+  const rows=[...PICK.keys()].map(u=>({id:(id+'-'+u.slice(0,8)).slice(0,96),...row,user_id:u}));const n=rows.length;
+  const ok=await act(SB.from('mail').upsert(rows),`Sent to ${n} player${n>1?'s':''}! They get it within a few minutes.`);if(ok){mIdTouched=false;PICK.clear();renderPick();renderMail()}};
+$('mTest').onclick=()=>{if(!G){toast('The test ship is still loading');return}const m=mailObj();m.t=tStr;delete m.exp;
+  gEval(`(()=>{const m=${JSON.stringify(m)};const i=MAIL_BUILTIN.findIndex(x=>x.id===m.id);if(i>=0)MAIL_BUILTIN.splice(i,1);MAIL_BUILTIN.unshift(m);const mb=mailbox();delete mb.read[m.id];delete mb.got[m.id];mailKey='';renderMailBtn();openMail(m.id)})()`);toast('Sent to the test ship')};
+
+/* ---------- events ---------- */
+let eG;
+const toMD=v=>v?v.slice(5):'';
+function evObj(){return {id:$('eId').value.trim().toLowerCase().replace(/[^a-z0-9]/g,''),theme:$('eTheme').value,n:$('eName').value.trim(),start:toMD($('eStart').value),end:toMD($('eEnd').value),gift:eG.get(),blurb:$('eBlurb').value.trim(),mail:{title:$('eMT').value.trim(),body:$('eMB').value.replace(/\r/g,'')}}}
+function drawCal(el,list,draft){el.innerHTML=MON.map(m=>`<div class="m">${m}</div>`).join('');const rows=[];
+  const all=[...list.map(e=>({e,nw:false})),...(draft&&draft.start&&draft.end?[{e:draft,nw:true}]:[])];
+  all.forEach(({e,nw})=>{const rs=evRange(e);let row=0;while(rows[row]&&rows[row].some(([a,b])=>rs.some(([c,d])=>c<=b&&d>=a)))row++;(rows[row]=rows[row]||[]).push(...rs);
+    rs.forEach(([a,b])=>{const d=document.createElement('div');d.className='bar'+(nw?' new':'');d.style.left=(a/365*100)+'%';d.style.width=Math.max(1.2,(b-a+1)/365*100)+'%';d.style.top=(24+row*24)+'px';d.style.background=thColor(e.theme);d.title=`${e.n}: ${mdNice(e.start)} to ${mdNice(e.end)}`;d.textContent=e.n;el.appendChild(d)})});
+  const t=document.createElement('div');t.className='today';t.style.left=(doy(tMD)/365*100)+'%';el.appendChild(t);el.style.minHeight=(40+Math.max(1,rows.length)*24)+'px'}
+function overlaps(e,list){const r=evRange(e);return list.filter(x=>x.id!==e.id&&evRange(x).some(([a,b])=>r.some(([c,d])=>c<=b&&d>=a)))}
+function renderEvents(){const e=evObj(),list=allEvents();drawCal($('calE'),list.filter(x=>x.id!==e.id),e);const m=$('eMsg');const ov=e.start&&e.end?overlaps(e,list):[];const exists=list.some(x=>x.id===e.id);
+  const probs=[];if(!e.id)probs.push(['bad','Give the event an ID.']);if(!e.start||!e.end)probs.push(['bad','Pick a start and end date.']);
+  if(ov.length)probs.push(['warn',`Overlaps ${ov.map(x=>x.n).join(' and ')}. Both would run at once and share the mail banner.`]);if(exists)probs.push(['warn','An event with this ID exists. Saving replaces it for players.']);
+  if(e.start&&e.end){const len=evRange(e).reduce((s,[a,b])=>s+b-a+1,0);probs.push(['',`Runs ${mdNice(e.start)} to ${mdNice(e.end)} every year (${len} day${len>1?'s':''}). ${evLive(e)?'It would be running today.':'Next start in '+daysUntil(e.start)+' days.'}`])}
+  m.className='msg'+(probs.some(p=>p[0]==='bad')?' bad':probs.some(p=>p[0]==='warn')?' warn':'');m.innerHTML=probs.map(p=>esc(p[1])).join('<br>');
+  $('evList').innerHTML=list.map(x=>`<div class="item"><div><div class="t"><span class="chip" style="background:${thColor(x.theme)};color:#fff">${esc(x.theme)}</span> ${esc(x.n)}</div><div class="s">${mdNice(x.start)} to ${mdNice(x.end)} · gives ${esc(giftText(x.gift||[]))}</div></div><div class="btns">${evLive(x)?'<span class="chip ok">Running</span>':`<span class="chip">in ${daysUntil(x.start)} days</span>`}${x.src==='live'?'<span class="chip sea">Added by you</span>':x.src==='edited'?'<span class="chip sea">Edited</span>':''}<button type="button" class="ghost" data-ed="${esc(x.id)}">Edit</button>${x.src==='builtin'?`<button type="button" class="ghost" data-off="${esc(x.id)}">Turn off</button>`:`<button type="button" class="ghost" data-rv="${esc(x.id)}">${x.src==='edited'?'Undo edits':'Delete'}</button>`}</div></div>`).join('')+
+  offEvents().map(x=>`<div class="item"><div><div class="t">${esc(x.n)}</div><div class="s">Turned off. Players won't see it until you turn it back on.</div></div><div class="btns"><span class="chip">Off</span><button type="button" class="ghost" data-rv="${esc(x.id)}">Turn back on</button></div></div>`).join('');
+  const L=$('evList');L.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>loadEvent(list.find(x=>x.id===b.dataset.ed)));
+  L.querySelectorAll('[data-off]').forEach(b=>b.onclick=()=>{if(b.dataset.arm)act(SB.from('events').upsert({id:b.dataset.off,data:{off:true},active:true}),'Event turned off');else{b.dataset.arm=1;b.textContent='Tap again to turn off'}});
+  L.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>act(SB.from('events').delete().eq('id',b.dataset.rv),'Done'))}
+function loadEvent(e){if(!e)return;$('eName').value=e.n;$('eId').value=e.id;$('eTheme').value=e.theme;const y=today.getFullYear();$('eStart').value=y+'-'+e.start;$('eEnd').value=(e.end<e.start?y+1:y)+'-'+e.end;
+  $('eBlurb').value=e.blurb||'';$('eMT').value=(e.mail||{}).title||'';$('eMB').value=(e.mail||{}).body||'';eG=giftEditor($('eGifts'),e.gift||[],renderEvents);renderEvents();$('evF').scrollIntoView({behavior:'smooth',block:'start'});toast('Loaded '+e.n+' into the form')}
+function offEvents(){return LE.filter(r=>r.active&&r.data&&r.data.off).map(r=>({id:r.id,n:((D&&D.events.find(e=>e.id===r.id))||{n:r.id}).n}))}
+['eName','eTheme','eStart','eEnd','eBlurb','eMT','eMB'].forEach(id=>$(id).addEventListener('input',renderEvents));
+$('eId').addEventListener('input',renderEvents);
+$('evF').onsubmit=ev=>{ev.preventDefault();const e=evObj();if(!e.id||!e.start||!e.end){toast('The event needs an ID and dates');return}const {id,...data}=e;act(SB.from('events').upsert({id,data,active:true,updated_at:new Date().toISOString()}),'Event saved. Players get it within a few minutes.')};
+$('eTest').onclick=()=>{if(!G){toast('The test ship is still loading');return}const e=evObj();if(!e.id||!e.start||!e.end){toast('The event needs an ID and dates');return}
+  gEval(`(()=>{const e=${JSON.stringify(e)};const i=EVENTS.findIndex(x=>x.id===e.id);if(i>=0)EVENTS.splice(i,1);EVENTS.push(e);const mb=mailbox();for(const k in mb.got)if(k.startsWith('ev-'+e.id))delete mb.got[k];for(const k in mb.read)if(k.startsWith('ev-'+e.id))delete mb.read[k];__ev(e.id);renderShopSkins&&renderShopSkins();openMail()})()`);toast('Event switched on in the test ship')};
+function allEvents(){const base=D?D.events.map(e=>({...e,src:'builtin'})):[];for(const r of LE){if(!r.active)continue;const i=base.findIndex(b=>b.id===r.id);if(r.data&&r.data.off){if(i>=0)base.splice(i,1);continue}const v={...r.data,id:r.id,gift:r.data.gift||[],src:i>=0?'edited':'live'};if(i>=0)base[i]=v;else base.push(v)}return base}
+
+/* ---------- skins ---------- */
+let skCat='boat',skOn='';
+const CATS=[['boat','Ships'],['isl','Islands'],['life','Sea life & birds'],['dec','Decorations']];
+function skinItems(){if(!D)return [];const evN=t=>(D.events.find(e=>e.theme===t)||{}).n||t;const tag=(o)=>o.gift?['sea','Beta gift']:o.ev?['bad','Event: '+evN(o.ev)]:o.ach?['sea','Achievement']:o.pr?['brass','Prestige '+o.pr]:o.p>0?['', o.p+' pearls']:['ok','Free'];
+  if(skCat==='boat')return D.boats.map(b=>({it:{k:'boat',id:b.id},n:b.n,tag:tag(b)}));
+  if(skCat==='isl')return D.isls.map(v=>({it:{k:'isl',id:v.id},n:v.n,tag:tag(v)}));
+  if(skCat==='life')return [{it:{k:'dec',id:'sharks'},n:'Sharks',tag:['ok','Free']},{it:{k:'dec',id:'gulls'},n:'Seagulls',tag:['ok','Free']},...D.sea.map(s=>({it:{k:'sea',id:s.id},n:s.n,tag:['',s.p+' pearls']})),...D.birds.map(s=>({it:{k:'bird',id:s.id},n:s.n,tag:['',s.p+' pearls']}))];
+  return D.decor.filter(d=>!['sharks','gulls'].includes(d.id)).map(d=>({it:{k:'dec',id:d.id},n:d.n,tag:tag(d)}))}
+const pvCache={};
+function thumb(it){const k=it.k+':'+it.id;if(pvCache[k]!=null)return pvCache[k];const h=gEval(`itemPv(${JSON.stringify(it)})`)||'<div class="pv"></div>';pvCache[k]=h;return h}
+function renderSkins(){$('skF').innerHTML=CATS.map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===skCat}">${n}</button>`).join('');
+  $('skF').querySelectorAll('button').forEach(b=>b.onclick=()=>{skCat=b.dataset.c;renderSkins()});
+  const L=skinItems();const g=$('skGrid');if(!D){g.innerHTML='<div class="empty">Loading the game…</div>';return}
+  g.innerHTML=L.map(x=>{const key=x.it.k+':'+x.it.id;return `<button type="button" class="sk" data-k="${esc(JSON.stringify(x.it))}" aria-pressed="${skOn===key}"><div class="pvw">${thumb(x.it)}</div><div class="cap"><b>${esc(x.n)}</b><span class="chip ${x.tag[0]}">${esc(x.tag[1])}</span></div></button>`}).join('');
+  g.querySelectorAll('.sk').forEach(b=>b.onclick=()=>{const it=JSON.parse(b.dataset.k);skOn=it.k+':'+it.id;gEval(`document.getElementById('mailM').hidden=true;startPreview(${JSON.stringify(it)});PREV.until=Date.now()+300000;prevTick()`);renderSkins();if(innerWidth<=1100)document.querySelector('aside').scrollIntoView({behavior:'smooth'});toast('Previewing on the test ship')})}
+$('skStop').onclick=()=>{gEval('endPreview()');skOn='';renderSkins()};
+
+/* ---------- overview + queue ---------- */
+function renderOverview(){const list=allEvents();const live=list.filter(evLive);const nx=[...list].filter(e=>!evLive(e)).sort((a,b)=>daysUntil(a.start)-daysUntil(b.start));
+  $('liveNow').innerHTML=!D?'<div><h3>Right now</h3><div class="big">Loading the game…</div></div>':live.length?live.map(e=>`<div><h3>Running now</h3><div class="big">${esc(e.n)}</div><div class="lede">Until ${mdNice(e.end)} · players get ${esc(giftText(e.gift))}</div></div>`).join(''):
+    `<div><h3>Right now</h3><div class="big">No event running</div><div class="lede">${nx[0]?`${esc(nx[0].n)} starts in ${daysUntil(nx[0].start)} days, on ${mdNice(nx[0].start)}.`:''}</div></div>`;
+  $('stats').innerHTML=[[ST?ST.accounts:'–','player accounts'],[ST?ST.active24h:'–','played in the last 24 hours'],[ST?ST.active7d:'–','played this week'],[ST?ST.redemptions:'–','codes redeemed by accounts']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  drawCal($('calO'),allEvents(),null);
+  $('upcoming').innerHTML=nx.length?nx.slice(0,5).map(e=>`<div class="item"><div><div class="t">${esc(e.n)}</div><div class="s">${mdNice(e.start)} to ${mdNice(e.end)} · ${esc(giftText(e.gift))}</div></div><span class="chip">in ${daysUntil(e.start)} days</span></div>`).join(''):'<div class="empty">No events scheduled.</div>';
+  const ml=[...LM.filter(m=>m.active&&m.t<=tStr).map(m=>({title:m.title,from:m.from_name,t:m.t,gifts:m.gifts||[]})),...(D?D.mail:[])];
+  $('mailList').innerHTML=ml.map(m=>`<div class="item"><div><div class="t">${esc(m.title)}</div><div class="s">From ${esc(m.from)} · ${esc(m.t)}${m.gifts&&m.gifts.length?' · '+esc(giftText(m.gifts)):''}</div></div><span class="chip ok">Live</span></div>`).join('')||'<div class="empty">No mail yet.</div>'}
+/* ---------- Open Sea reward ---------- */
+let cupDirty=false;
+function cupOpts(){const k=$('cupKind').value,cur=$('cupItem').value||(CFG&&CFG.prize_kind===k?CFG.prize_id:'');if(!D){$('cupItem').innerHTML='<option>Loading the game…</option>';return}
+  const L=k==='boat'?D.boats.map(b=>[b.id,b.n+(b.id==='champion'?' (Cup only)':'')]):D.isls.map(v=>[v.id,v.n+(v.id==='champion'?' (Cup only)':'')]);L.sort((a,b)=>(b[0]==='champion')-(a[0]==='champion'));
+  $('cupItem').innerHTML=L.map(([id,n])=>`<option value="${id}">${esc(n)}</option>`).join('');if(L.some(x=>x[0]===cur))$('cupItem').value=cur;cupPv()}
+function cupPv(){const k=$('cupKind').value,id=$('cupItem').value;const h=gEval(`itemPv(${JSON.stringify({k,id})})`)||'';$('cupPv').innerHTML=h?`<div class="sk" style="max-width:220px;pointer-events:none"><div class="pvw">${h}</div></div>`:'';
+  const same=CFG&&CFG.prize_kind===k&&CFG.prize_id===id&&CFG.min_players===+$('cupMin').value;$('cupMsg').className='msg'+(same?' ok':'');$('cupMsg').textContent=same?'This is the current reward.':'Not saved yet. Save to make this the reward for upcoming Cups.'}
+function renderCup(){if(!$('v-cup'))return;if(CFG&&!cupDirty){$('cupKind').value=CFG.prize_kind;$('cupMin').value=CFG.min_players;$('cupItem').value='';}cupOpts();if(CFG&&!cupDirty)$('cupItem').value=CFG.prize_id;cupPv();
+  const nm=(k,id)=>D?(k==='boat'?(D.boats.find(b=>b.id===id)||{}).n:(D.isls.find(v=>v.id===id)||{}).n)||id:id,now=Date.now();
+  $('cupList').innerHTML=CUPS.length?CUPS.map(t=>{const st=new Date(t.starts_at).getTime(),en=new Date(t.ends_at).getTime(),live=now>=st&&now<en&&t.status==='scheduled';
+    const chip=live?'<span class="chip ok">Running now</span>':t.status==='done'?'<span class="chip brass">Finished</span>':t.status==='no_winner'?'<span class="chip">No winner</span>':'<span class="chip sea">Upcoming</span>';
+    const sub=t.status==='done'?`Won by ${esc(t.winner_name||'a captain')} with ${t.winner_sinks} sinks · ${t.players} captains`:t.status==='no_winner'?`${t.players||0} captains joined (needed ${t.min_players})`:`Needs ${t.min_players} captains`;
+    return `<div class="item"><div><div class="t">${new Date(t.starts_at).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',timeZone:'America/New_York'})} · ${esc(nm(t.prize_kind,t.prize_id))}</div><div class="s">${sub}</div></div>${chip}</div>`}).join(''):'<div class="empty">The first Weekly Cup will show up here.</div>'}
+$('cupKind').addEventListener('change',()=>{cupDirty=true;$('cupItem').value='';cupOpts()});$('cupItem').addEventListener('change',()=>{cupDirty=true;cupPv()});$('cupMin').addEventListener('input',()=>{cupDirty=true;cupPv()});
+$('cupF').onsubmit=e=>{e.preventDefault();const k=$('cupKind').value,id=$('cupItem').value,mn=Math.max(2,Math.min(100,parseInt($('cupMin').value,10)||5));
+  act(SB.from('cup_config').update({prize_kind:k,prize_id:id,min_players:mn,updated_at:new Date().toISOString()}).eq('id',1),'Reward saved. Upcoming Cups now give it.').then(ok=>{if(ok)cupDirty=false})};
+function renderMsgs(){if(!$('v-msgs'))return;const n=FB.filter(f=>f.status==='new').length;$('msgN').hidden=!n;$('msgN').textContent=n;
+  const F=[['new','New'],['all','All'],['g:iip','Idle Plunder'],['g:play','Playtests'],['bug','Bugs'],['idea','Ideas'],['suggestion','Suggestions'],['thoughts','Thoughts'],['question','Questions'],['done','Done']];
+  $('msgF').innerHTML=F.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${fbFilter===k}">${l}</button>`).join('');$('msgF').querySelectorAll('button').forEach(b=>b.onclick=()=>{fbFilter=b.dataset.f;renderMsgs()});
+  const L=FB.filter(f=>fbFilter==='all'?true:fbFilter==='new'?f.status!=='done':fbFilter==='done'?f.status==='done':fbFilter==='g:iip'?f.game==='iip':fbFilter==='g:play'?f.game!=='iip':f.kind===fbFilter);const K={bug:['bad','Bug'],suggestion:['sea','Suggestion'],question:['brass','Question'],other:['','Other'],idea:['ok','Idea'],thoughts:['','Thoughts']};
+  const GN={iip:'Idle Plunder',kingdom:'Kingdom Turf Wars'},gName=g=>GN[g]||g;
+  $('msgList').innerHTML=L.length?L.map(f=>{const i=f.info||{};return `<div class="item" style="align-items:start"><div><div class="t"><span class="chip ${(K[f.kind]||K.other)[0]}">${(K[f.kind]||K.other)[1]}</span> <span class="chip">${esc(gName(f.game))}</span> ${esc(f.username||'Guest')} <span class="s">· ${new Date(f.created_at).toLocaleString()}</span></div>
+      <div style="white-space:pre-wrap;margin:6px 0">${esc(f.message)}</div><div class="s">${f.game==='iip'?`Isle ${esc(i.isle||'?')} · Level ${esc(i.level||'?')} · `:i.page==='playtest'?`Playtest page · ${i.touch?'phone/tablet':'computer'} · `:''}${esc(i.screen||'')}${f.contact?' · reply to '+esc(f.contact):''}</div>
+      <div class="reply" data-rbox="${f.id}" hidden style="margin-top:8px;display:grid;gap:6px"><textarea data-rt="${f.id}" rows="3" placeholder="Your reply"></textarea><div class="btns"><button type="button" class="pri" data-rs="${f.id}">Send reply to their mail</button></div></div></div>
+    <div class="btns">${f.status==='new'?'<span class="chip warn">New</span>':f.status==='done'?'<span class="chip ok">Done</span>':''}${f.user_id?`<button type="button" data-r="${f.id}">Reply</button>`:''}<button type="button" class="ghost" data-d="${f.id}">${f.status==='done'?'Reopen':'Mark done'}</button></div></div>`}).join(''):'<div class="empty">No messages here.</div>';
+  const L2=$('msgList');L2.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const f=FB.find(x=>x.id==b.dataset.d);act(SB.from('feedback').update({status:f.status==='done'?'read':'done'}).eq('id',f.id),f.status==='done'?'Reopened':'Marked done')});
+  L2.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const bx=L2.querySelector(`[data-rbox="${b.dataset.r}"]`);bx.hidden=!bx.hidden;if(!bx.hidden)bx.querySelector('textarea').focus()});
+  L2.querySelectorAll('[data-rs]').forEach(b=>b.onclick=async()=>{const f=FB.find(x=>x.id==b.dataset.rs),txt=L2.querySelector(`[data-rt="${f.id}"]`).value.trim();if(txt.length<2){toast('Write a reply first');return}
+    const ok=await act(SB.from('mail').insert({id:'reply-'+f.id+'-'+Date.now().toString(36),t:tStr,theme:'default',from_name:'Noah, the developer',title:'Re: your '+(({bug:'bug report',suggestion:'suggestion',question:'question',other:'message',idea:'idea',thoughts:'thoughts'})[f.kind]||'message')+(f.game!=='iip'?' on '+gName(f.game):''),body:txt+'\n\nYou wrote: "'+f.message.slice(0,300)+(f.message.length>300?'…':'')+'"',gifts:[],user_id:f.user_id,active:true}),'Reply sent to their mail');
+    if(ok)act(SB.from('feedback').update({status:'done'}).eq('id',f.id))})}
+function renderAll(){renderCup();renderMsgs();renderOverview();renderCodeList();if(cG)renderCode();if(eG)renderEvents();if(mG)renderMailList()}
+
+/* ---------- views ---------- */
+const VIEWS=['overview','codes','mail','events','msgs','cup','skins'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a[data-v]').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v==='skins')renderSkins()}
+addEventListener('hashchange',route);route();
+
+/* ---------- defaults ---------- */
+$('mDate').value=tStr;$('eStart').value=today.getFullYear()+'-06-20';$('eEnd').value=today.getFullYear()+'-07-03';
+cG=giftEditor($('cGifts'),[{k:'pearls',n:100},{k:'mystery',r:2}],renderCode);
+mG=giftEditor($('mGifts'),[{k:'pearls',n:50}],renderMail);
+eG=giftEditor($('eGifts'),[{k:'pearls',n:150}],renderEvents);
+renderCode();renderMail();sbBoot();
+
+/* ---------- boot the test ship ---------- */
+const fr=$('game');
+fr.addEventListener('load',()=>{try{G=fr.contentWindow;if(!G||typeof G.__opsEval!=='function'){G=null;return}
+  D=JSON.parse(JSON.stringify(G.__opsEval(`({
+    boats:Object.entries(BSKIN).map(([id,b])=>({id,n:b.n,p:b.p||0,pr:b.pr||0,ev:b.ev||'',free:!!b.free,gift:!!b.gift,ach:!!b.ach})),
+    isls:VARS.map(v=>({id:v.id,n:v.n,p:(ISKIN[v.id]||{}).p||0,pr:(ISKIN[v.id]||{}).pr||0,ev:(ISKIN[v.id]||{}).ev||''})),
+    decor:Object.entries(DECOR).map(([id,k])=>({id,n:k.n,p:k.p||0,gift:!!k.gift})),
+    sea:Object.keys(SEA_N).map(id=>({id,n:SEA_N[id],p:SEA_P[id]})),birds:Object.keys(BIRD_N).map(id=>({id,n:BIRD_N[id],p:BIRD_P[id]})),
+    caps:CAPS.map(c=>({id:c.id,n:c.name,r:c.r})),rar:RAR.map(r=>r.n),
+    events:EVENTS.map(e=>({...e})),mail:MAIL_BUILTIN.map(m=>({...m})),codes:Object.keys(GIFT_CODES),themes:[...Object.keys(MTH),'xmas']})`)));
+  for(const k in pvCache)delete pvCache[k];
+  const th=D.themes,cur=$('mTheme').value;$('mTheme').innerHTML=th.map(t=>`<option value="${t}">${{default:'Envelope with wax seal',xmas:'Christmas present',spooky:'Halloween',hearts:'Valentine',clover:"St. Patrick's",newyear:'New Year'}[t]||t}</option>`).join('');$('mTheme').value=cur||'default';
+  $('eTheme').innerHTML=th.filter(t=>t!=='default').map(t=>`<option value="${t}">${t}</option>`).join('')+'<option value="default">default (plain envelope)</option>';$('eTheme').value='default';
+  cG.redraw();mG.redraw();eG.redraw();renderMail();renderEvents();renderAll();if(!$('v-skins').hidden)renderSkins()}catch(e){console.warn(e)}});
+$('tReset').onclick=()=>{fr.addEventListener('load',function once(){fr.removeEventListener('load',once);try{localStorage.removeItem('pi-opstest-save');localStorage.removeItem('pi-opstest-best')}catch(e){}G=null;fr.src='game.html?'+Date.now()});fr.src='about:blank';toast('Starting a fresh test save')};
+})();
+</script>
+
+<dialog class="pindlg" id="pinDlg" aria-labelledby="pinH"><form id="pinF" autocomplete="off">
+  <h3 id="pinH">Enter your send PIN</h3><p id="pinP" class="pinp"></p>
+  <div id="pinOldR"><label for="pinOld">Current PIN</label><input id="pinOld" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+  <div id="pinNewR"><label for="pinNew">PIN</label><input id="pinNew" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+  <div id="pinConfR"><label for="pinConf">Type it again</label><input id="pinConf" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+  <div class="pinmsg" id="pinMsg" role="status"></div>
+  <div class="pinbtns"><button type="button" class="btn ghost" id="pinX">Cancel</button><button type="submit" class="btn" id="pinGo">Send</button></div>
+</form></dialog>
+</body>
+</html>

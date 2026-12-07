@@ -1,0 +1,15 @@
+{
+  "name": "Idle Plunder",
+  "short_name": "Idle Plunder",
+  "description": "An idle pirate game. Sail, raid islands and grow your crew.",
+  "start_url": "/idleplunder/?app=1",
+  "scope": "/idleplunder/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#140d07",
+  "theme_color": "#140d07",
+  "icons": [
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}
