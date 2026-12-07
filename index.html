@@ -4,11 +4,24 @@
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-3106920376630138">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Ahhsome Games: free games you can play right in your browser, on your phone or computer. One account saves your progress in every game.">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="shortcut icon" href="/favicon.ico?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="description" content="Free games you can play right in your browser, on your phone or computer. Idle Plunder, a pirate idle game, is in open beta. One account saves your progress in every game.">
+<link rel="icon" href="/img/ahhsome-favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/img/ahhsome-favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/img/ahhsome-favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/img/ahhsome-favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/ahhsome-icon-180.png">
+<link rel="canonical" href="https://ahhsomegames.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ahhsome Games">
+<meta property="og:title" content="Ahhsome Games: free games to play in your browser">
+<meta property="og:description" content="Free games you can play right in your browser, on your phone or computer. Idle Plunder, a pirate idle game, is in open beta. One account saves your progress in every game.">
+<meta property="og:url" content="https://ahhsomegames.com/">
+<meta property="og:image" content="https://ahhsomegames.com/img/og-ahhsome-games.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#132a17">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Ahhsome Games", "url": "https://ahhsomegames.com/"}, {"@type": "Organization", "name": "Ahhsome Games", "url": "https://ahhsomegames.com/", "logo": "https://ahhsomegames.com/favicon-32.png", "email": "noah@ahhsomegames.com"}]}</script>
 <title>Ahhsome Games</title>
 <script>try{var t=localStorage.getItem('ahhsome-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -19,17 +32,17 @@
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* Layout: an arcade-shelf home page. Sticky header, featured game hero, a game shelf grid built from one data list, then how-it-works. */
 :root{
-  --bg:#e6eff6; --bg-2:#d6e5f0; --card:#ffffff; --ink:#0e2233; --muted:#4f6a7e; --line:#c3d6e4;
-  --coin:#f0ad1c; --coin-ink:#3a2600; --sea:#127c93; --sea-soft:#d3eef3; --shadow:rgba(14,34,51,.14);
+  --bg:#eef5ea; --bg-2:#ddedd6; --card:#ffffff; --ink:#132a17; --muted:#4b6450; --line:#c6dbc0;
+  --coin:#f7801a; --coin-ink:#2b1200; --sea:#16882f; --sea-soft:#d9f1dc; --shadow:rgba(19,42,23,.14);
   --display:"Lilita One","Arial Black",system-ui,sans-serif;
   --body:"Rubik","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c1822; --bg-2:#112330; --card:#152a39; --ink:#e7f0f6; --muted:#93acbd; --line:#25404f;
-  --coin:#f5c04a; --coin-ink:#2a1b00; --sea:#41b9d0; --sea-soft:#163d4a; --shadow:rgba(0,0,0,.45); color-scheme:dark}}
+  --bg:#0c1a0f; --bg-2:#122416; --card:#17301c; --ink:#e8f4ea; --muted:#9bb8a0; --line:#264a2c;
+  --coin:#ff8c2b; --coin-ink:#2b1200; --sea:#3fd65d; --sea-soft:#173f20; --shadow:rgba(0,0,0,.45); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0c1822; --bg-2:#112330; --card:#152a39; --ink:#e7f0f6; --muted:#93acbd; --line:#25404f;
-  --coin:#f5c04a; --coin-ink:#2a1b00; --sea:#41b9d0; --sea-soft:#163d4a; --shadow:rgba(0,0,0,.45); color-scheme:dark}
+  --bg:#0c1a0f; --bg-2:#122416; --card:#17301c; --ink:#e8f4ea; --muted:#9bb8a0; --line:#264a2c;
+  --coin:#ff8c2b; --coin-ink:#2b1200; --sea:#3fd65d; --sea-soft:#173f20; --shadow:rgba(0,0,0,.45); color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
 a{color:inherit}
@@ -40,7 +53,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo svg{width:34px;height:34px;flex:none}
+.logo img.lg{display:block;height:66px;width:auto;flex:none;filter:drop-shadow(0 2px 3px rgba(19,42,23,.18));transition:transform .15s}.logo:hover img.lg{transform:rotate(-3deg) scale(1.04)}
 .logo b{font-family:"Press Start 2P",monospace;font-weight:400;font-size:16px;letter-spacing:0;line-height:1.2}
 .acct{margin-left:auto;font-size:13px;font-weight:700;color:var(--sea);background:var(--sea-soft);padding:5px 11px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
 .acct+.nav{margin-left:8px}
@@ -79,16 +92,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 .hero p.lede{font-size:18px;color:var(--muted);max-width:30em;margin:0 0 22px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.play{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;background:var(--coin);color:var(--coin-ink);padding:13px 24px;border-radius:14px;box-shadow:0 4px 0 #b47a06}
+.play{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;background:var(--coin);color:var(--coin-ink);padding:13px 24px;border-radius:14px;box-shadow:0 4px 0 #b5540a}
 .play:hover{filter:brightness(1.05)}
-.play:active{transform:translateY(3px);box-shadow:0 1px 0 #b47a06}
+.play:active{transform:translateY(3px);box-shadow:0 1px 0 #b5540a}
 .play svg{width:16px;height:16px}
 .ghost{text-decoration:none;font-weight:700;font-size:15px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);color:var(--ink)}
 .ghost:hover{border-color:var(--sea)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
 .tag{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--sea-soft);color:var(--sea)}
 .shot{position:relative}
-.shot .frame{border-radius:18px;overflow:hidden;border:4px solid var(--card);box-shadow:0 18px 40px var(--shadow);transform:rotate(1.2deg);background:#0f4a5c}
+.shot .frame{border-radius:18px;overflow:hidden;border:4px solid var(--card);box-shadow:0 18px 40px var(--shadow);transform:rotate(1.2deg);background:#17401f}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:1200/840;object-fit:cover}
 
 .coin{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 35%,#ffe9a3,#e2a91c 58%,#8f6d2f);box-shadow:0 0 0 2px #6b4c12 inset}
@@ -101,10 +114,10 @@ section.block{padding-block:56px 8px}
 .shead p{margin:0;color:var(--muted);font-size:15px}
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .game{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px var(--shadow);min-width:0}
-.game .thumb{position:relative;aspect-ratio:16/10;background:#0f4a5c;overflow:hidden}
+.game .thumb{position:relative;aspect-ratio:16/10;background:#17401f;overflow:hidden}
 .game .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .game:hover .thumb img{transform:scale(1.04)}
-.status{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#2fbf71;color:#05301a}
+.status{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#18c038;color:#04260b}
 .game .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .game h3{margin:0;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.05;letter-spacing:.3px}
 .game p{margin:0;font-size:14.5px;color:var(--muted)}
@@ -135,7 +148,7 @@ footer .wrap{padding-block:22px 30px;display:flex;justify-content:space-between;
   .seas{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
-  .logo b{font-size:12px}
+  .logo img.lg{height:54px}
   .nav{display:none}
   .shelf,.how{grid-template-columns:minmax(0,1fr)}
   .hero{padding-block:26px 20px}
@@ -153,7 +166,7 @@ footer .wrap{padding-block:22px 30px;display:flex;justify-content:space-between;
 .acc .prof{display:flex;justify-content:center;text-decoration:none;font-weight:800;font-size:15px;padding:11px 16px;border-radius:12px;border:2px solid var(--sea);color:var(--sea)}
 .acc .prof:hover{background:var(--sea-soft)}
 dialog.acc{border:0;padding:0;border-radius:18px;background:var(--card);color:var(--ink);width:min(420px,calc(100vw - 32px));box-shadow:0 24px 60px var(--shadow)}
-dialog.acc::backdrop{background:rgba(6,16,24,.55)}
+dialog.acc::backdrop{background:rgba(6,20,9,.55)}
 .acc .in{padding:22px;display:grid;gap:14px}
 .acc h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.05;margin:0;letter-spacing:.3px;padding-right:40px;text-wrap:balance}
 .acc p{margin:0;color:var(--muted);font-size:15px}
@@ -161,7 +174,7 @@ dialog.acc::backdrop{background:rgba(6,16,24,.55)}
 .acc input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .acc input:focus{outline:none;border-color:var(--sea)}
 .acc .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.acc .go{font:inherit;font-weight:800;font-size:15px;cursor:pointer;border:0;background:var(--coin);color:var(--coin-ink);padding:11px 18px;border-radius:12px;box-shadow:0 3px 0 #b47a06}
+.acc .go{font:inherit;font-weight:800;font-size:15px;cursor:pointer;border:0;background:var(--coin);color:var(--coin-ink);padding:11px 18px;border-radius:12px;box-shadow:0 3px 0 #b5540a}
 .acc .go:disabled{opacity:.6;cursor:default}
 .acc .lnk{font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:0;background:none;color:var(--sea);padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
 .acc .msg{font-size:14px;font-weight:600;color:var(--sea);min-height:1em}
@@ -176,10 +189,10 @@ dialog.acc::backdrop{background:rgba(6,16,24,.55)}
 .ginfo{flex:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:14px;padding:9px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .ginfo:hover{border-color:var(--sea)}.ginfo svg{width:18px;height:18px}
 dialog.gdlg{border:0;padding:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 70px var(--shadow);overflow:auto}
-dialog.gdlg::backdrop{background:rgba(6,16,24,.7)}
+dialog.gdlg::backdrop{background:rgba(6,20,9,.7)}
 .gdlg .gin{position:relative;padding:0 0 22px}
 .gdlg .x{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
-.gview{position:relative;background:#0b2230;aspect-ratio:1588/1112}
+.gview{position:relative;background:#0c1f10;aspect-ratio:1588/1112}
 .gview img{display:block;width:100%;height:100%;object-fit:contain}
 .gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .gnav.prev{left:10px}.gnav.next{right:10px}.gnav:hover{background:rgba(0,0,0,.7)}
@@ -200,21 +213,36 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 .avo img,.avo .avi{width:100%;height:100%;border-radius:12px;display:grid;place-items:center;object-fit:cover;color:#fff;background:var(--sea);font-weight:800;font-size:22px}
 .avo.on{border-color:var(--sea)}.avo:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
 .avtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.avtab{appearance:none;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent);background:none;color:inherit;font:inherit;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;cursor:pointer}.avtab.on{background:var(--sea);border-color:var(--sea);color:#fff}.avnote{margin:0 0 6px;font-size:13px;opacity:.8}.avempty{margin:6px 0 10px;font-size:14px;opacity:.85}img[src*="/av/ahh/"]{image-rendering:pixelated}
+.more{display:flex;justify-content:center;margin-top:18px}
+.cont{background:var(--sea);color:#fff}
+.cont .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:12px}
+.cont img{width:64px;height:40px;object-fit:cover;border-radius:8px;border:2px solid #ffffff99}
+.cont .ctx{flex:1;min-width:180px;display:flex;flex-direction:column;line-height:1.3}
+.cont .ctx span{opacity:.9;font-size:14.5px}
+.cont .play{padding:9px 18px;font-size:15px}
+.ncols{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:860px){.ncols{grid-template-columns:minmax(0,1fr)}}
+#news .shead p a{color:var(--sea);font-weight:700}
+.news{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px var(--shadow)}
+.news h3{margin:2px 0 4px;font-size:17px;line-height:1.25}.news h3 a{color:inherit;text-decoration:none}.news h3 a:hover{color:var(--sea);text-decoration:underline}
+.news p{margin:0;color:var(--muted);font-size:14.5px}
+.nmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted)}
+.ngame{background:color-mix(in srgb,var(--sea) 15%,transparent);color:var(--sea);border-radius:999px;padding:1px 8px}
+.newsl{display:grid;gap:12px}.nempty{color:var(--muted)}
 </style>
 
+<style>.game h3 a{color:inherit;text-decoration:none}.game h3 a:hover{color:var(--sea)}.game .thumb>a{display:block;height:100%}
+/* phones: page tabs drop to their own row under the logo */
+@media (max-width:560px){.top .wrap{flex-wrap:wrap;row-gap:4px}.top .nav{display:flex;order:9;width:100%;margin-left:0;justify-content:space-around;gap:2px}.top .nav a{flex:1;text-align:center;padding:6px 8px}.top .nav a[aria-current="page"]{background:var(--bg-2);color:var(--ink)}.top .logo{margin-right:auto}}
+.nav a[aria-current="page"]{color:var(--ink)}
+</style>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Ahhsome Games home">
-      <svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect width="10" height="10" rx="1.6" fill="#0e2233"/><path d="M4 1h2v1h-2zM3 2h4v1h-4zM2 3h2v2h-2zM6 3h2v2h-2zM2 5h6v2h-6zM2 7h2v2h-2zM6 7h2v2h-2z" fill="#b47a06" transform="translate(.5 .5)"/><path d="M4 1h2v1h-2zM3 2h4v1h-4zM2 3h2v2h-2zM6 3h2v2h-2zM2 5h6v2h-6zM2 7h2v2h-2zM6 7h2v2h-2z" fill="#f5c04a"/></svg>
-      <b>AHHSOME <span style="color:var(--sea)">GAMES</span></b>
+      <img class="lg" src="/img/ahhsome-logo.png" alt="Ahhsome Games" width="697" height="472">
     </a>
-    <span class="acct" id="acctBadge" hidden></span>
-    <nav class="nav" aria-label="Sections">
-      <a href="#games">Games</a>
-      <a href="#top">Featured</a>
-      <a href="#how">How it works</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="/games/">Games</a>
       <a href="/playtest/">Playtest</a>
-      <a href="/roadmap/">Roadmap</a>
       <a href="/about/">About</a>
     </nav>
     <button type="button" class="thm" id="thmBtn" aria-label="Switch to dark mode"></button>
@@ -223,6 +251,7 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 </header>
 
 <main id="top">
+  <section class="cont" id="cont" aria-label="Continue playing" hidden></section>
   <section class="hero map-iip">
     <div class="wrap">
       <div>
@@ -230,25 +259,33 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
         <h1 class="iip"><img src="/img/iip-title.webp" alt="Idle Plunder" width="620" height="132"></h1>
         <p class="lede">A pirate adventure that keeps going while you&rsquo;re away. Raid tropical islands for treasure, upgrade your ship and sail with other players on the Open Sea.</p>
         <div class="cta">
-          <a class="play" href="/idleplunder/"><span id="heroPlay">Play now</span></a>
-          <a class="ghost" href="#games">All games</a>
+          <a class="play" href="/idleplunder/" data-game="idleplunder"><span id="heroPlay">Play now</span></a>
+          <a class="ghost" href="/games/">All games</a>
         </div>
         <div class="tags"><span class="tag">Idle</span><span class="tag">Pirates</span><span class="tag">Multiplayer</span><span class="tag">Free to play</span><span class="tag">Phone and computer</span></div>
       </div>
       <div class="shot">
-        <div class="frame"><img src="img/iip-cover.jpg" alt="Idle Plunder: Ol' Fishbone holds up a gold IP coin beside treasure chests on a tropical island, with a pirate ship and kraken tentacles in the sea" width="1200" height="840"></div>
+        <div class="frame"><img src="/img/iip-cover.jpg" alt="Idle Plunder: Ol' Fishbone holds up a gold IP coin beside treasure chests on a tropical island, with a pirate ship and kraken tentacles in the sea" width="1200" height="840"></div>
       </div>
     </div>
   </section>
 
   <section class="block" id="games">
     <div class="wrap">
-      <div class="shead"><h2>Game shelf</h2><p>Free games you can play right in your browser. Your progress saves on your device, or sign in to keep it on any device.</p></div>
+      <div class="shead"><h2>Popular games</h2><p>Free games you can play right in your browser. Your progress saves on your device, or sign in to keep it on any device.</p></div>
       <div class="shelf" id="shelf"></div>
-      <div class="wip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg><div class="wtx"><b>Games in the works</b><span>Play early playtests of new games before they reach the shelf, and see what's coming next.</span></div><div class="wbtn"><a class="play" href="/playtest/">Try games in the works</a><a class="ghost" href="/roadmap/">See the roadmap</a></div></div>
+      <div class="more"><a class="ghost" href="/games/">See all games &rarr;</a></div>
+      <div class="wip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg><div class="wtx"><b>Games in the works</b><span>Play early playtests of new games before they reach the shelf, and see what's coming next.</span></div><div class="wbtn"><a class="play" href="/playtest/">Try games in the works</a><a class="ghost" href="/about/#roadmap">See the roadmap</a></div></div>
     </div>
   </section>
 
+
+  <section class="block" id="news">
+    <div class="wrap">
+      <div class="shead"><h2>What&rsquo;s new</h2><p>The latest updates to our games and the site. <a href="/updates/">See all updates</a></p></div>
+      <div class="newsl ncols" id="newsl"></div>
+    </div>
+  </section>
 
   <section class="block" id="how">
     <div class="wrap">
@@ -263,7 +300,7 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 </main>
 
 <footer>
-  <div class="wrap"><span>&copy; <span id="yr">2026</span> Ahhsome Games</span><span>Free games for phone and computer.</span><span class="lgl"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
+  <div class="wrap"><span>&copy; <span id="yr">2026</span> Ahhsome Games</span><span>Free games for phone and computer.</span><span class="lgl"><a href="/updates/">What&rsquo;s new</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
 </footer>
 
 <dialog class="gdlg" id="gdlg" aria-labelledby="gdT"><div class="gin"><button type="button" class="x" id="gdX" aria-label="Close">✕</button>
@@ -271,48 +308,16 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
   <div class="gthumbs" id="gdThumbs"></div>
   <div class="gtext"><h2 id="gdT"></h2><div class="tags" id="gdFacts"></div><div id="gdAbout"></div><a class="play" id="gdPlay" href="#">Play now</a></div></div></dialog>
 <dialog class="acc" id="acc" aria-labelledby="accH"><div class="in" id="accIn"></div><button type="button" class="x" id="accX" aria-label="Close">✕</button></dialog>
-<script src="account.js"></script>
+<script src="/account.js"></script>
 <script src="/ads.js" defer></script>
+<script src="/games.js"></script>
+<script src="/updates.js"></script>
 <script>
-(()=>{
-/* Add a new game by adding one entry here. */
-const GAMES=[
-  {title:'Idle Plunder',soon:false,beta:true,href:'/idleplunder/',img:'img/iip-cover.jpg',alt:'Idle Plunder cover: Ol\' Fishbone with a gold coin and treasure chests on a tropical island',
-   blurb:'A pirate adventure: raid islands for treasure, upgrade your ship and sail with other players.',saveKey:'plunder-isles-v1',
-   about:['Sail around tropical islands with your pirate crew, send them ashore to grab the treasure and outlast the castle guns. Your ship keeps raiding while you are away, so there is always loot waiting when you come back.',
-     'Level up as you loot, then prestige for big permanent boosts and start a stronger voyage. Make the game your own with ship skins, island skins and decorations like string lights, sandcastles and sea life.',
-     'Head out to the Open Sea to battle other players, take on the kraken with friends, and play mini games on the boardwalk.'],
-   facts:['Idle','Pirates','Multiplayer','Free to play','Phone and computer'],
-   shots:[{src:'img/iip-1.jpg',cap:'Raid the Tropic Isles while the castle guns fire back'},{src:'img/iip-2.jpg',cap:'Sail to frozen arctic islands'},{src:'img/iip-3.jpg',cap:'Raid a planet floating in deep space'},{src:'img/iip-4.jpg',cap:'Cherry blossom island with your own ship skin and decorations'},{src:'img/iip-5.jpg',cap:'Pick from ship skins, island skins and decorations'},{src:'img/iip-6.jpg',cap:'Level up, then prestige for permanent boosts'},{src:'img/iip-7.jpg',cap:'Battle other players on the Open Sea'}]},
-];
-const SOON=0;/* playtest games live on /playtest/, not on the home page */
-const fmt=n=>{n=Math.floor(n);if(n<1000)return n.toLocaleString();const u=['K','M','B','T','Qa'];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return (n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u[i]};
-function readSave(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}
-function ago(t){const s=(Date.now()-t)/1000;if(s<90)return 'just now';const m=s/60;if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<36)return Math.round(h)+' h ago';return Math.round(h/24)+' days ago'}
-const shelf=document.getElementById('shelf');
-shelf.innerHTML=GAMES.map(g=>{const s=readSave(g.saveKey);
-  const prog=s&&s.level?`<div class="progress">Your voyage: Isle ${s.level} &middot; Level ${(s.prestiges||0)+1}${s.t?` &middot; played ${ago(s.t)}`:''}</div>`:'';
-  return `<article class="game"><div class="thumb"><img src="${g.img}" alt="${g.alt}" loading="lazy"><span class="status">${g.soon?'Coming soon':g.beta?'Open beta':'Play now'}</span></div>
-    <div class="body"><h3>${g.title}</h3><p>${g.blurb}</p>${g.soon?'':prog+`<div class="gbtns"><a class="play" href="${g.href}">Play now</a><button type="button" class="ginfo" data-g="${GAMES.indexOf(g)}" aria-label="About ${g.title}: screenshots and description"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.6v6.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.5" fill="currentColor"/></svg>Info</button></div>`}</div></article>`}).join('')+
-  Array.from({length:SOON},()=>`<article class="game soon"><div class="thumb"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="32" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 32h8M24 28v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="29" r="2.5" fill="currentColor"/><circle cx="46" cy="35" r="2.5" fill="currentColor"/></svg><span class="status">Coming soon</span></div>
-    <div class="body"><h3>Next game</h3><p>A new game is in the works. Check back soon.</p></div></article>`).join('');
+/* home page: the 3 most popular games (the full list is on /games/) */
+AHH.render(document.getElementById('shelf'),'popular',3);
+AHH.continueBar(document.getElementById('cont'));
+AHH_NEWS(document.getElementById('newsl'),{max:3});
 document.getElementById('yr').textContent=new Date().getFullYear();
-/* game info window: screenshots you can flip through, plus a description */
-(()=>{const d=document.getElementById('gdlg'),$=id=>document.getElementById(id);let G=null,i=0;
-  const show=k=>{i=(k+G.shots.length)%G.shots.length;const sh=G.shots[i];$('gdImg').src=sh.src;$('gdImg').alt=sh.cap;$('gdCap').textContent=sh.cap;$('gdThumbs').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i))};
-  const open=g=>{G=g;$('gdT').textContent=g.title;$('gdFacts').innerHTML=(g.facts||[]).map(f=>`<span class="tag">${f}</span>`).join('');$('gdAbout').innerHTML=(g.about||[g.blurb]).map(t=>`<p>${t}</p>`).join('');$('gdPlay').href=g.href;
-    $('gdThumbs').innerHTML=g.shots.map((sh,j)=>`<button type="button" aria-label="Screenshot ${j+1}: ${sh.cap}"><img src="${sh.src}" alt="" loading="lazy"></button>`).join('');$('gdThumbs').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>show(j));show(0);d.showModal()};
-  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ginfo');if(b&&GAMES[+b.dataset.g]&&GAMES[+b.dataset.g].shots)open(GAMES[+b.dataset.g])});
-  $('gdX').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});$('gdPrev').onclick=()=>show(i-1);$('gdNext').onclick=()=>show(i+1);
-  d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
-  let sx=null;$('gdImg').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('gdImg').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));sx=null})})();
-/* account progress: read this player's saved voyage when they are signed in */
-(async()=>{try{if(GAMES[0].soon)return;if(!window.claude||!window.claude.use)return;const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!user)return;
-  const id=await user.id();if(!id)return;const me=await user.me();const b=document.getElementById('acctBadge');b.textContent=me&&me.name?`Signed in as ${me.name}`:'Signed in';b.hidden=false;
-  const snap=await db.collection('data/users/'+id).doc('plunder-isles-v3').get();const d=snap.exists?snap.data():null;if(!d||!d.isle)return;
-  const card=document.querySelector('.shelf .game');if(!card)return;let pr=card.querySelector('.progress');if(!pr){pr=document.createElement('div');pr.className='progress';card.querySelector('.body p').after(pr)}
-  pr.textContent=`Your voyage: Isle ${d.isle} \u00b7 Level ${d.prestige}${d.t?` \u00b7 saved ${ago(d.t)}`:''}`;}catch(e){}})();
-})();
 
 /* ---------- light / dark mode, remembered on this device (shared with the profile page) ---------- */
 (()=>{const b=document.getElementById('thmBtn'),mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
@@ -387,3 +392,5 @@ A.client().then(async c=>{SB=c;c.auth.onAuthStateChange((ev,ses)=>setTimeout(asy
   const {data}=await c.auth.getSession();U=data&&data.session&&data.session.user||null;await loadName();setBtn();if(dlg.open)draw();else if(WANT)open(U?(NAME?'me':'name'):WANT)}).catch(()=>{btn.hidden=true});
 })();
 </script>
+
+</body></html>

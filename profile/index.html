@@ -6,10 +6,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Your Ahhsome Games profile: the games you're playing, your Trophy Case and your account settings.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="shortcut icon" href="/favicon.ico?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="/img/ahhsome-favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/img/ahhsome-favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/img/ahhsome-favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/img/ahhsome-favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/ahhsome-icon-180.png">
+<meta name="theme-color" content="#132a17">
 <title>Your Profile · Ahhsome Games</title>
 <script>try{var t=localStorage.getItem('ahhsome-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,17 +21,17 @@
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* Layout: a single-column profile. Identity card, a row of quick stats, your games, trophy shelf, invite friends, then settings and help. */
 :root{
-  --bg:#e6eff6; --bg-2:#d6e5f0; --card:#ffffff; --ink:#0e2233; --muted:#4f6a7e; --line:#c3d6e4;
-  --coin:#f0ad1c; --coin-ink:#3a2600; --sea:#127c93; --sea-soft:#d3eef3; --shadow:rgba(14,34,51,.14); --ok:#1f9d5c; --bad:#c2410c;
+  --bg:#eef5ea; --bg-2:#ddedd6; --card:#ffffff; --ink:#132a17; --muted:#4b6450; --line:#c6dbc0;
+  --coin:#f7801a; --coin-ink:#2b1200; --sea:#16882f; --sea-soft:#d9f1dc; --shadow:rgba(19,42,23,.14); --ok:#1f9d5c; --bad:#c2410c;
   --display:"Lilita One","Arial Black",system-ui,sans-serif;
   --body:"Rubik","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c1822; --bg-2:#112330; --card:#152a39; --ink:#e7f0f6; --muted:#93acbd; --line:#25404f;
-  --coin:#f5c04a; --coin-ink:#2a1b00; --sea:#41b9d0; --sea-soft:#163d4a; --shadow:rgba(0,0,0,.45); --ok:#4cd28a; --bad:#ff8a5c; color-scheme:dark}}
+  --bg:#0c1a0f; --bg-2:#122416; --card:#17301c; --ink:#e8f4ea; --muted:#9bb8a0; --line:#264a2c;
+  --coin:#ff8c2b; --coin-ink:#2b1200; --sea:#3fd65d; --sea-soft:#173f20; --shadow:rgba(0,0,0,.45); --ok:#4cd28a; --bad:#ff8a5c; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0c1822; --bg-2:#112330; --card:#152a39; --ink:#e7f0f6; --muted:#93acbd; --line:#25404f;
-  --coin:#f5c04a; --coin-ink:#2a1b00; --sea:#41b9d0; --sea-soft:#163d4a; --shadow:rgba(0,0,0,.45); --ok:#4cd28a; --bad:#ff8a5c; color-scheme:dark}
+  --bg:#0c1a0f; --bg-2:#122416; --card:#17301c; --ink:#e8f4ea; --muted:#9bb8a0; --line:#264a2c;
+  --coin:#ff8c2b; --coin-ink:#2b1200; --sea:#3fd65d; --sea-soft:#173f20; --shadow:rgba(0,0,0,.45); --ok:#4cd28a; --bad:#ff8a5c; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
 a{color:inherit}
@@ -38,7 +40,7 @@ a{color:inherit}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px;max-width:1140px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo svg{width:34px;height:34px;flex:none}
+.logo img.slogo{display:block;height:66px;width:auto;flex:none;filter:drop-shadow(0 2px 3px rgba(19,42,23,.18));transition:transform .15s}.logo:hover img.lg{transform:rotate(-3deg) scale(1.04)}
 .logo b{font-family:"Press Start 2P",monospace;font-weight:400;font-size:16px;letter-spacing:0;line-height:1.2}
 .hdr-r{margin-left:auto;display:flex;gap:8px;align-items:center}
 .pill{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:7px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
@@ -67,15 +69,15 @@ h2{font-size:26px}
 .stat span{font-size:13px;color:var(--muted)}
 .games{display:grid;gap:10px;margin-top:14px}
 .gm{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
-.gm img{width:120px;height:75px;object-fit:cover;border-radius:10px;display:block;background:#0f4a5c}
+.gm img{width:120px;height:75px;object-fit:cover;border-radius:10px;display:block;background:#17401f}
 .gm b{font-size:17px;display:block}
 .gm .meta{font-size:13.5px;color:var(--muted)}
 .st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--bg-2);color:var(--muted);margin-bottom:4px}
 .st i{width:7px;height:7px;border-radius:50%;background:currentColor}
 .st.now{background:rgba(31,157,92,.15);color:var(--ok)}
 .st.act{background:var(--sea-soft);color:var(--sea)}
-.go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-weight:800;font-size:15px;background:var(--coin);color:var(--coin-ink);padding:10px 18px;border-radius:12px;border:0;box-shadow:0 3px 0 #b47a06;cursor:pointer;white-space:nowrap}
-.go:active{transform:translateY(2px);box-shadow:0 1px 0 #b47a06}
+.go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-weight:800;font-size:15px;background:var(--coin);color:var(--coin-ink);padding:10px 18px;border-radius:12px;border:0;box-shadow:0 3px 0 #b5540a;cursor:pointer;white-space:nowrap}
+.go:active{transform:translateY(2px);box-shadow:0 1px 0 #b5540a}
 .go:disabled{opacity:.6;cursor:default}
 .ghost{white-space:nowrap;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;padding:9px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .ghost:hover{border-color:var(--sea)}
@@ -172,7 +174,7 @@ footer .wrap{padding-block:22px 30px;display:flex;justify-content:space-between;
   .gm .go{grid-column:1/-1}
   .share{grid-template-columns:minmax(0,1fr)}
   .flag{display:none}
-  .logo b{font-size:12px}
+  .logo img.slogo{height:54px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 footer .lgl{display:flex;gap:14px;flex-wrap:wrap}
@@ -190,8 +192,7 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Ahhsome Games home">
-      <svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect width="10" height="10" rx="1.6" fill="#0e2233"/><path d="M4 1h2v1h-2zM3 2h4v1h-4zM2 3h2v2h-2zM6 3h2v2h-2zM2 5h6v2h-6zM2 7h2v2h-2zM6 7h2v2h-2z" fill="#b47a06" transform="translate(.5 .5)"/><path d="M4 1h2v1h-2zM3 2h4v1h-4zM2 3h2v2h-2zM6 3h2v2h-2zM2 5h6v2h-6zM2 7h2v2h-2zM6 7h2v2h-2z" fill="#f5c04a"/></svg>
-      <b>AHHSOME <span style="color:var(--sea)">GAMES</span></b>
+      <img class="slogo" src="/img/ahhsome-logo.png" alt="Ahhsome Games" width="697" height="472">
     </a>
     <div class="hdr-r">
       <button type="button" class="pill thm" id="thmBtn" aria-label="Switch to dark mode"></button>
