@@ -1,0 +1,56 @@
+[build]
+  publish = "."
+  command = ""
+
+[[redirects]]
+  from = "/idleplunder"
+  to = "/idleplunder/"
+  status = 301
+
+# the game used to be called Idle Island Plunder: send old links and installed home-screen apps to the new address
+[[redirects]]
+  from = "/idleislandplunder"
+  to = "/idleplunder/"
+  status = 301
+[[redirects]]
+  from = "/idleislandplunder/*"
+  to = "/idleplunder/:splat"
+  status = 301
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/idleplunder/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[redirects]]
+  from = "/ops"
+  to = "/ops/"
+  status = 301
+
+[[headers]]
+  for = "/ops/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+
+[[redirects]]
+  from = "/playtest"
+  to = "/playtest/"
+  status = 301
+[[redirects]]
+  from = "/roadmap"
+  to = "/roadmap/"
+  status = 301
+[[redirects]]
+  from = "/kingdom"
+  to = "/kingdom/"
+  status = 301
+[[headers]]
+  for = "/kingdom/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-cache"
