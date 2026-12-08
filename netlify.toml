@@ -54,3 +54,39 @@
   [headers.values]
     X-Robots-Tag = "noindex"
     Cache-Control = "no-cache"
+
+# Security (Dec 8, 2026 account security review)
+# Every file: browsers must not guess file types, and other sites only learn our domain, not full page addresses.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Website pages with sign-in or account tools can't be shown inside another site's frame (stops click-tricking).
+# Game folders are left out on purpose, so games can still be embedded elsewhere.
+[[headers]]
+  for = "/"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+[[headers]]
+  for = "/profile/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+[[headers]]
+  for = "/playtest/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+[[headers]]
+  for = "/ops/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
