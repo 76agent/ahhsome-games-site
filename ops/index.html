@@ -344,7 +344,7 @@ const thColor=t=>THC[t]||'#11697c';
 const SB_URL='https://noerurgaynpptcvdurad.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5vZXJ1cmdheW5wcHRjdmR1cmFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1MjA2MjksImV4cCI6MjExMDA5NjYyOX0.G0nxwzdYBw882KIazB63mgUihuL7WO7f5VazY5-BgOE';
 let SB=null,ADM=false,LM=[],LC=[],LE=[],ST=null,CFG=null,CUPS=[],FB=[],fbFilter='new';
 function gmsg(t,c){const m=$('gMsg');m.hidden=!t;m.className='msg'+(c?' '+c:'');m.textContent=t||''}
-async function sbBoot(){try{await new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function sbBoot(){try{await new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='/vendor/supabase-js-2.45.4/supabase.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
   catch(e){gmsg("Couldn't load the sign-in system. Check your connection and reload.",'bad');return}
   SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'ahhsome-auth',persistSession:true,autoRefreshToken:true}});
   const {data}=await SB.auth.getSession();if(data&&data.session)await enter(data.session.user)}
