@@ -270,25 +270,25 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 
   <section aria-labelledby="howH">
     <h2 id="howH">How the games are made</h2>
-    <blockquote class="note">
-      <p>Ahhsome Games is a one-person studio. I'm not a programmer. I'm a guy who loves designing games. I come up with the ideas, the gameplay, the upgrades and the balancing, and I make all the music and sound myself. AI writes the code and helps create the artwork. As the games grow, my goal is to bring on human artists to work alongside me.</p>
+    <article class="note">
+      <p>Ahhsome Games is a one-person studio. I'm not a programmer. I'm a guy who loves designing games. I come up with the ideas, the gameplay, the upgrades and the balancing, and I make all the music and sound myself. Right now, AI writes the code and helps create the artwork.</p>
+      <p>That's where you might come in. I'm looking for talented humans to replace the AI we use. I started with AI because it's an easy way into understanding how games are built, but I really don't want to use it forever. Most of all, I'd love for real artists to replace the artwork in the games.</p>
+      <p>I'm also a musician, and I'll be bringing some of my own music into the games. If you make art, music or games, or you're great at finding bugs, I'd like to hear from you. Here's where I could use help:</p>
+      <ul class="roles">
+        <li>Art and animation</li>
+        <li>Music and sound</li>
+        <li>Game ideas and design</li>
+        <li>Playtesting and bug reports</li>
+        <li>Coding</li>
+        <li>Spreading the word</li>
+      </ul>
+      <p>To be upfront: these are unpaid, volunteer roles for now, and I can't guarantee pay or timelines yet. As Ahhsome Games grows, my plan is to add paid roles, starting with the people who helped build it.</p>
+      <p>Interested? Send me a message using the button below. Tell me what you'd like to work on and share a link to anything you've made, if you have one. If you're under 18, please check with a parent or guardian first.</p>
       <cite>Noah, founder of Ahhsome Games</cite>
-    </blockquote>
+    </article>
     <details class="help" id="help">
       <summary class="play">Would you like to help?</summary>
       <div class="hbody">
-        <p>I'm looking for talented humans to replace the AI we use. I started with AI because it's an easy way into understanding how games are built, but I really don't want to use it forever. Most of all, I'd love for real artists to replace the artwork in the games.</p>
-        <p>I make music too, and I'll be bringing some of it into the games. If you make art, music or games, or you're great at finding bugs, I'd like to hear from you.</p>
-        <ul class="roles">
-          <li>Art and animation</li>
-          <li>Music and sound</li>
-          <li>Game ideas and design</li>
-          <li>Playtesting and bug reports</li>
-          <li>Coding</li>
-          <li>Spreading the word</li>
-        </ul>
-        <div class="honest"><b>What to expect</b>These are unpaid, volunteer roles for now, and I can't guarantee pay or timelines yet. As Ahhsome Games grows, my plan is to add paid roles, starting with the people who helped build it.</div>
-        <p>Interested? Send me a message below. Tell me what you'd like to work on and share a link to anything you've made, if you have one. If you're under 18, please check with a parent or guardian first.</p>
         <form class="hform" id="helpForm" name="want-to-help" method="POST" action="/about/?sent=1#help" data-netlify="true" netlify-honeypot="company">
           <input type="hidden" name="form-name" value="want-to-help">
           <p class="hp" aria-hidden="true"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></p>
@@ -339,9 +339,9 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 .ahc h3{margin:0 0 4px;font-size:17px}.ahc p{margin:0}
 .ahc.calm{background:color-mix(in srgb,#18c038 13%,transparent)}.ahc.calm .big{color:var(--sea)}
 .ahc.thrill{background:color-mix(in srgb,#f7801a 14%,transparent)}.ahc.thrill .big{color:#e8700f}
-.pg .note{display:block;margin:0;padding:0;border:0;border-radius:0;background:none;max-width:none;font-size:inherit}
+.pg .note{display:block;max-width:760px;margin:0;padding:0;border:0;border-radius:0;background:none;font-size:inherit}
 .note p{margin:0 0 10px;font-size:17px;line-height:1.55}
-.note cite{font-style:normal;font-weight:700;opacity:.8}
+.note cite{display:block;margin-top:14px;font-style:normal;font-weight:700;opacity:.8}
 .note cite::before{content:"\2014  "}
 .help{margin-top:16px}
 .help>summary{list-style:none;cursor:pointer;width:max-content;max-width:100%}
@@ -349,8 +349,8 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 .help>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-2px);margin-left:2px}
 .help[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 .help .hbody{margin-top:14px}
-.help .roles{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 14px}
-.help .roles li{font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--sea-soft);color:var(--sea)}
+.roles{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 14px}
+.roles li{font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--sea-soft);color:var(--sea)}
 .help .honest{background:var(--card);border:1px dashed var(--sea);border-radius:14px;padding:14px 16px;margin:0 0 14px;max-width:760px;font-size:15px}
 .help .honest b{display:block;margin-bottom:2px}
 .hform{display:grid;gap:12px;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
