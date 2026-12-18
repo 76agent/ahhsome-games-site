@@ -287,7 +287,27 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
           <li>Spreading the word</li>
         </ul>
         <div class="honest"><b>What to expect</b>These are unpaid, volunteer roles for now, and I can't guarantee pay or timelines yet. As Ahhsome Games grows, my plan is to add paid roles, starting with the people who helped build it.</div>
-        <p>Interested? Email <a href="mailto:noah@ahhsomegames.com?subject=Want%20to%20help">noah@ahhsomegames.com</a> with the subject "Want to help". Tell me what you'd like to work on and share a link to anything you've made, if you have one. If you're under 18, please check with a parent or guardian first.</p>
+        <p>Interested? Send me a message below. Tell me what you'd like to work on and share a link to anything you've made, if you have one. If you're under 18, please check with a parent or guardian first.</p>
+        <form class="hform" id="helpForm" name="want-to-help" method="POST" action="/about/?sent=1#help" data-netlify="true" netlify-honeypot="company">
+          <input type="hidden" name="form-name" value="want-to-help">
+          <p class="hp" aria-hidden="true"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></p>
+          <div class="two">
+            <label>Your name<input name="name" maxlength="60" autocomplete="name" required></label>
+            <label>Your email<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
+          </div>
+          <label>What would you like to help with?
+            <select name="role" required>
+              <option value="">Pick one</option>
+              <option>Art and animation</option><option>Music and sound</option><option>Game ideas and design</option>
+              <option>Playtesting and bug reports</option><option>Coding</option><option>Spreading the word</option><option>Something else</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows="5" maxlength="2000" required placeholder="Tell me a little about yourself and what you'd like to work on. Links to your work are welcome."></textarea></label>
+          <p class="fine">I'll only use your name and email to reply to you. Please don't include passwords or other private info.</p>
+          <button class="play" type="submit">Send message</button>
+          <div class="hmsg" id="helpMsg" role="status"></div>
+        </form>
+        <p class="fine">Prefer email? Write to <a href="mailto:noah@ahhsomegames.com?subject=Want%20to%20help">noah@ahhsomegames.com</a> with the subject "Want to help".</p>
       </div>
     </details>
   </section>
@@ -332,6 +352,18 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 .help .roles li{font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--sea-soft);color:var(--sea)}
 .help .honest{background:var(--card);border:1px dashed var(--sea);border-radius:14px;padding:14px 16px;margin:0 0 14px;max-width:760px;font-size:15px}
 .help .honest b{display:block;margin-bottom:2px}
+.hform{display:grid;gap:12px;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.hform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.hform .two{grid-template-columns:1fr}}
+.hform label{display:grid;gap:5px;font-size:13.5px;font-weight:700}
+.hform input,.hform select,.hform textarea{font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.hform textarea{resize:vertical;min-height:110px}
+.hform input:focus,.hform select:focus,.hform textarea:focus{outline:none;border-color:var(--sea)}
+.hform .play{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:800}
+.hform .play:disabled{opacity:.6;cursor:default}
+.hform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fine{font-size:13.5px;color:var(--muted);margin:0}
+.hmsg{font-weight:700;font-size:14.5px}.hmsg.bad{color:#d2402a}.hmsg.ok{color:var(--sea)}
 </style>
 <footer>
   <div class="wrap"><span>&copy; <span id="yr">2026</span> Ahhsome Games</span><span>Free games for phone and computer.</span><span class="lgl"><a href="/updates/">What&rsquo;s new</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
@@ -350,6 +382,16 @@ if(mq&&mq.addEventListener)mq.addEventListener('change',paint);paint()})();
 <script src="/theme-pref.js"></script>
 <script src="/hdr-account.js"></script>
 <script>(()=>{const h=document.getElementById('help');const o=()=>{if(location.hash==='#help'&&h){h.open=true;h.scrollIntoView()}};o();addEventListener('hashchange',o)})()</script>
+<script>
+/* "Want to help" messages go to Netlify Forms (form name: want-to-help). Sent without leaving the page. */
+(()=>{const f=document.getElementById('helpForm'),m=document.getElementById('helpMsg');if(!f)return;
+const done=()=>{f.innerHTML='<p class="hmsg ok">Thanks! Your message was sent. I\'ll get back to you by email.</p>'};
+if(new URLSearchParams(location.search).has('sent'))done();
+f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button[type=submit]');b.disabled=true;m.className='hmsg';m.textContent='Sending…';
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+    if(!r.ok)throw new Error(r.status);done()}
+  catch(x){b.disabled=false;m.className='hmsg bad';m.textContent="That didn't send. Check your connection and try again, or email noah@ahhsomegames.com."}})})();
+</script>
 <script src="/ads.js" defer></script>
 </body>
 </html>
