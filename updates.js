@@ -14,7 +14,7 @@ var AHHL=p=>p;
    ============================================================ */
 window.AHH_UPDATES=[
   {date:'2026-11-30',title:'New Games page',
-   text:'Every game now lives on one Games page. Sort them by most popular, A to Z or what we recommend. The roadmap moved to the About page.',link:'/games/'},
+   text:'Every game now lives on one Games page. Sort them by most popular, A to Z or what we recommend. The roadmap now has its own page.',link:'/games/'},
   {date:'2026-11-30',game:'kingdom',title:'Kingdom Turf Wars playtest v0.4.3',
    text:'Grow your town, build an army and hold off the Gorcs. Practice against 9 bot kingdoms while online play is on the way.',link:'/playtest/'},
   {date:'2026-11-30',game:'idleplunder',title:'Idle Plunder open beta',
