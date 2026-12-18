@@ -169,7 +169,7 @@ html,body{height:100%;overflow:hidden;background:#2f5a26;font-family:'Trebuchet 
 <div id="arrows"></div><div id="upTip" class="hidden"></div><div id="panel"><div id="ctxTitle"></div><div id="content" class="closed"></div></div>
 <div class="overlay" id="startOv">
   <div class="box">
-    <h1>Kingdom<br>Turf Wars</h1><div class="betaTag" style="background:#7a4fd6">PLAYTEST · v0.4.3</div>
+    <h1>Kingdom<br>Turf Wars</h1><div class="betaTag" style="background:#7a4fd6">PLAYTEST · v0.4.4</div>
     <p>You are the King. Grow your town, build an army and defend it from the Gorcs.</p>
     <ul>
       <li>👆 <b>Tap</b> to walk your King · drag to look around</li>
@@ -661,9 +661,9 @@ function inRect(u,f,pad=6){return Math.abs(u.x-f.x)<f.w/2+pad&&Math.abs(u.y-f.y)
 function findZone(K){
   for(const f of fields)if(!f.plowed&&inRect(K,f,4))return{kind:'field',f};
   if(Math.hypot(K.x-CX,K.y-CY)<CASTLE_R+80)return{kind:'castle'};
+  for(const t of towerSlots)if(Math.hypot(K.x-t.zone.x,K.y-t.zone.y)<t.zone.r)return{kind:'tower',t}; // tower spots win: nothing can cover a BUILD circle
   {let best=null,bd=1e9;for(const k in buildings){const b=buildings[k];const d=Math.hypot(K.x-b.x,K.y-(b.y-15));if(d<(b.key==='quarry'?110:95)&&d<bd){bd=d;best=b;}}if(best)return{kind:'bup',b:best};}
   if(K.x>farmRect.x0-30&&K.x<farmRect.x1+30&&K.y>farmRect.y0-30&&K.y<farmRect.y1+30)return{kind:'farm'};
-  for(const t of towerSlots)if(Math.hypot(K.x-t.zone.x,K.y-t.zone.y)<t.zone.r)return{kind:'tower',t};
   return null;}
 function canWork(b,kingIn){
   if(b.key==='market')return G.food>=10+(kingIn?0:25)&&G.coins<coinCap();
@@ -1961,9 +1961,9 @@ function holdingAtKing(){const K=G.king;if(!K||K.dead||G.mode!=='mp')return null
 // what the King is standing next to inside one of his conquered towns
 function holdZone(h){if(G._hzOv)return G._hzOv;const K=G.king,T=TOWNS[h.s];if(!K||!T)return null;
   if(Math.hypot(K.x-T.cx,K.y-T.cy)<CASTLE_R+80)return{kind:'castle',x:T.cx,y:T.cy+10,r:CASTLE_R+70};
+  for(let i=0;i<T.towerSlots.length;i++){const sl=T.towerSlots[i];if(Math.hypot(K.x-sl.x,K.y-sl.y)<34)return{kind:'tw',i,x:sl.x,y:sl.y,r:30};}
   let best=null,bd=1e9;for(const k in T.buildings){const b=T.buildings[k];const d=Math.hypot(K.x-b.x,K.y-(b.y-15));if(d<(k==='quarry'?110:95)&&d<bd){bd=d;best=b;}}
   if(best)return{kind:'b',key:best.key,x:best.x,y:best.y+6,r:best.key==='quarry'?92:80};
-  for(let i=0;i<T.towerSlots.length;i++){const sl=T.towerSlots[i];if(Math.hypot(K.x-sl.x,K.y-sl.y)<34)return{kind:'tw',i,x:sl.x,y:sl.y,r:30};}
   const F=T.farmRect;if(F&&K.x>F.x0-30&&K.x<F.x1+30&&K.y>F.y0-30&&K.y<F.y1+30)return{kind:'farm',x:(F.x0+F.x1)/2,y:(F.y0+F.y1)/2,r:Math.max(F.x1-F.x0,F.y1-F.y0)*.6};
   return{kind:'town'};}
 function troopN(arch){return G?G.knights.filter(k=>!k.dead&&!k.og&&!k.mage&&!!k.arch===arch).length:0;}
