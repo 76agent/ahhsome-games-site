@@ -330,6 +330,8 @@ AHH.render(document.getElementById('shelf'),'popular',3);
 AHH.continueBar(document.getElementById('cont'));
 AHH_NEWS(document.getElementById('newsl'),{max:3});
 document.getElementById('yr').textContent=new Date().getFullYear();
+/* logo: back to the very top of the page (not just the top of main, which sits under the sticky header) */
+document.querySelector('.logo').addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}});
 
 /* hero picture: cover art, then game screenshots, changing every 4.5 seconds (pauses while you hover or if you prefer less motion) */
 (()=>{const f=document.getElementById('heroSlides');if(!f)return;const im=[...f.querySelectorAll('img')],dt=[...f.querySelectorAll('.dots button')];let i=0,t=0,hold=false;
