@@ -274,6 +274,9 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 <style>/* phones: page tabs drop to their own row under the logo */
 @media (max-width:560px){.top .wrap{flex-wrap:wrap;row-gap:4px}.top .nav{display:flex;order:9;width:100%;margin-left:0;justify-content:space-around;gap:2px}.top .nav a{flex:1;text-align:center;padding:6px 8px}.top .nav a[aria-current="page"]{background:var(--bg-2);color:var(--ink)}.top .logo{margin-right:auto}}
 .nav a[aria-current="page"]{color:var(--ink)}
+.pthead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.pthead .back{margin:0}
+.rmbtn{flex:none;font-size:14px;padding:7px 14px;border-radius:12px;box-shadow:0 3px 0 #b5540a}
 </style>
 <header class="top">
   <div class="wrap">
@@ -289,7 +292,7 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
   </div>
 </header>
 <main class="wrap pg" style="display:block">
-  <a class="back" href="/games/">&larr; Back to all games</a>
+  <div class="pthead"><a class="back" href="/games/">&larr; Back to all games</a><a class="play rmbtn" href="/roadmap/">Roadmap</a></div>
   <h1>Games in the works</h1>
   <p class="lede">Get an early look at games that are still being built. Play them, break them, and help shape what they become.</p>
   <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg><div><b>Playtest games are early and rough.</b>Things will be missing, buggy or unbalanced, and progress may be wiped between updates. When a game is ready for more players it moves to the home page as an open beta.</div></div>
@@ -298,18 +301,6 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
       <div class="body"><h3>Kingdom Turf Wars</h3><p>Rule a cartoon kingdom: grow your town, raise knights and archers, hold off the Gorcs, then conquer rival castles to climb the rankings. This playtest is against bots.</p>
       <div class="gbtns"><a class="play" href="/kingdom/" data-game="kingdom">Play the playtest</a></div></div></article>
   </div>
-  <section id="roadmap" style="margin-top:40px;scroll-margin-top:90px" aria-labelledby="roadH">
-    <h2 id="roadH">Roadmap</h2>
-    <p class="lede">What we're building next. Plans can change as games get played and tested.</p>
-    <ul class="stages" aria-label="How a game grows"><li><b>Idea</b> · on the board</li><li><b>In development</b> · being built</li><li><b>Playtest</b> · early, rough, on the playtest page</li><li><b>Open beta</b> · on the home page</li><li><b>Launch</b> · fully released</li></ul>
-  <div class="road">
-    <div class="ri"><div class="dot" style="background:#2fbf71">1</div><div><h3>Idle Plunder <span class="status live">Open beta</span></h3><p>Sail your pirate ship around the isles, raid treasure and build your crew. Playable now on the <a href="/games/">Games page</a>.</p></div></div>
-    <div class="ri"><div class="dot" style="background:#7a4fd6">2</div><div><h3>Kingdom Turf Wars <span class="status pt">Playtest</span></h3><p>A cartoon kingdom builder and turf war: defend your town from the Gorcs and conquer rival castles. Try the playtest above. Next up: online matches, leagues and seasons.</p></div></div>
-    <div class="ri"><div class="dot" style="background:#f7801a">3</div><div><h3>Legend in the Woods <span class="status dev">In development</span></h3><p>Camp in a forest clearing with a hunting rifle while monsters close in from the woods. Never-ending waves and a high-score leaderboard.</p></div></div>
-    <div class="ri"><div class="dot" style="background:#f7801a">4</div><div><h3>Sketchy Defense <span class="status dev">In development</span></h3><p>A stick-figure castle defense game: challenging, but easy to pick up.</p></div></div>
-    <div class="ri"><div class="dot" style="background:#93acbd">5</div><div><h3>Cowboys in Space <span class="status idea">Idea</span></h3><p>Working title. Cowboys defend the frontier from aliens, with laser lassos, deputies, robot horses and a mothership boss.</p></div></div>
-  </div>
-  </section>
 </main>
 <footer>
   <div class="wrap"><span>&copy; <span id="yr">2026</span> Ahhsome Games</span><span>Free games for phone and computer.</span><span class="lgl"><a href="/updates/">What&rsquo;s new</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
