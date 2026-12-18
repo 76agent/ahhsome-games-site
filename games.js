@@ -17,13 +17,13 @@ var AHHL=p=>p;
 window.AHH_GAMES=[
   {id:'idleplunder',title:'Idle Plunder',pop:100,rec:100,added:'2026-11-01',page:AHHL('/games/idle-plunder/'),
    progress:s=>s&&s.level?{line:`Isle ${s.level} \u00b7 Level ${(s.prestiges||0)+1}`,t:s.t}:null,
-   soon:false,beta:true,href:'/idleplunder/',img:AHHB+'img/iip-cover.jpg',alt:'Idle Plunder cover: Ol\' Fishbone with a gold coin and treasure chests on a tropical island',
+   soon:false,beta:true,href:'/idleplunder/',img:AHHB+'img/iip-cover-800.webp',alt:'Idle Plunder cover: Ol\' Fishbone with a gold coin and treasure chests on a tropical island',
    blurb:'A pirate adventure: raid islands for treasure, upgrade your ship and sail with other players.',saveKey:'plunder-isles-v1',
    about:['Sail around tropical islands with your pirate crew, send them ashore to grab the treasure and outlast the castle guns. Your ship keeps raiding while you are away, so there is always loot waiting when you come back.',
      'Level up as you loot, then prestige for big permanent boosts and start a stronger voyage. Make the game your own with ship skins, island skins and decorations like string lights, sandcastles and sea life.',
      'Head out to the Open Sea to battle other players, take on the kraken with friends, and play mini games on the boardwalk.'],
    facts:['Idle','Pirates','Multiplayer','Free to play','Phone and computer'],
-   shots:[{src:AHHB+'img/iip-s1.jpg',cap:'Raid the Tropic Isles with sharks and parrots all around'},{src:AHHB+'img/iip-s4.jpg',cap:'Blossom Bay, with a flock of flamingos'},{src:AHHB+'img/iip-f1.jpg',cap:'Upgrade your ship, looters and sword crew'},{src:AHHB+'img/iip-f2.jpg',cap:'Collect ship skins, island skins and sea life'},{src:AHHB+'img/iip-f3.jpg',cap:'Spend emeralds on skills that boost your whole crew'}]},
+   shots:[{src:AHHB+'img/iip-s1.webp',cap:'Raid the Tropic Isles with sharks and parrots all around'},{src:AHHB+'img/iip-s4.webp',cap:'Blossom Bay, with a flock of flamingos'},{src:AHHB+'img/iip-f1.webp',cap:'Upgrade your ship, looters and sword crew'},{src:AHHB+'img/iip-f2.webp',cap:'Collect ship skins, island skins and sea life'},{src:AHHB+'img/iip-f3.webp',cap:'Spend emeralds on skills that boost your whole crew'}]},
 ];
 
 (()=>{
