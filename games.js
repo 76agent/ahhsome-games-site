@@ -23,7 +23,7 @@ window.AHH_GAMES=[
      'Level up as you loot, then prestige for big permanent boosts and start a stronger voyage. Make the game your own with ship skins, island skins and decorations like string lights, sandcastles and sea life.',
      'Head out to the Open Sea to battle other players, take on the kraken with friends, and play mini games on the boardwalk.'],
    facts:['Idle','Pirates','Multiplayer','Free to play','Phone and computer'],
-   shots:[{src:AHHB+'img/iip-s1.jpg',cap:'Raid the Tropic Isles with sharks and parrots all around'},{src:AHHB+'img/iip-s4.jpg',cap:'Blossom Bay, with flamingos and swans'},{src:AHHB+'img/iip-f1.jpg',cap:'Upgrade your ship, looters and sword crew'},{src:AHHB+'img/iip-f2.jpg',cap:'Collect ship skins, island skins and sea life'},{src:AHHB+'img/iip-f3.jpg',cap:'Spend emeralds on skills that boost your whole crew'},{src:AHHB+'img/iip-f4.jpg',cap:'Beat Daily Raids for beak shards and emeralds'}]},
+   shots:[{src:AHHB+'img/iip-s1.jpg',cap:'Raid the Tropic Isles with sharks and parrots all around'},{src:AHHB+'img/iip-s4.jpg',cap:'Blossom Bay, with a flock of flamingos'},{src:AHHB+'img/iip-f1.jpg',cap:'Upgrade your ship, looters and sword crew'},{src:AHHB+'img/iip-f2.jpg',cap:'Collect ship skins, island skins and sea life'},{src:AHHB+'img/iip-f3.jpg',cap:'Spend emeralds on skills that boost your whole crew'}]},
 ];
 
 (()=>{
