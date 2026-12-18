@@ -103,6 +103,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .shot{position:relative}
 .shot .frame{border-radius:18px;overflow:hidden;border:4px solid var(--card);box-shadow:0 18px 40px var(--shadow);transform:rotate(1.2deg);background:#17401f}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:1200/840;object-fit:cover}
+.slides{position:relative}
+.slides img:not(:first-child){position:absolute;inset:0;height:100%}
+.slides img{opacity:0;transition:opacity .8s ease}
+.slides img.on{opacity:1}
+.slides .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.slides .dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
+.slides .dots button[aria-current="true"]{background:#fff;width:22px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){.slides img{transition:none}}
 
 .coin{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 35%,#ffe9a3,#e2a91c 58%,#8f6d2f);box-shadow:0 0 0 2px #6b4c12 inset}
 
@@ -265,7 +273,7 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
         <div class="tags"><span class="tag">Idle</span><span class="tag">Pirates</span><span class="tag">Multiplayer</span><span class="tag">Free to play</span><span class="tag">Phone and computer</span></div>
       </div>
       <div class="shot">
-        <div class="frame"><img src="/img/iip-cover.jpg" alt="Idle Plunder: Ol' Fishbone holds up a gold IP coin beside treasure chests on a tropical island, with a pirate ship and kraken tentacles in the sea" width="1200" height="840"></div>
+        <div class="frame slides" id="heroSlides"><img src="/img/iip-cover.jpg" alt="Idle Plunder: Ol' Fishbone holds up a gold IP coin beside treasure chests on a tropical island, with a pirate ship and kraken tentacles in the sea" width="1200" height="840" class="on"><img src="/img/iip-1.jpg" alt="Idle Plunder screenshot: raiding the Tropic Isles while the castle guns fire back" width="1200" height="840" decoding="async"><img src="/img/iip-2.jpg" alt="Idle Plunder screenshot: sailing to frozen arctic islands" width="1200" height="840" decoding="async"><img src="/img/iip-3.jpg" alt="Idle Plunder screenshot: raiding a planet floating in deep space" width="1200" height="840" decoding="async"><img src="/img/iip-4.jpg" alt="Idle Plunder screenshot: a cherry blossom island with a ship skin and decorations" width="1200" height="840" decoding="async"><img src="/img/iip-7.jpg" alt="Idle Plunder screenshot: battling other players on the Open Sea" width="1200" height="840" decoding="async"><div class="dots" role="group" aria-label="Pictures"><button type="button" aria-label="Show picture 1" aria-current="true"></button><button type="button" aria-label="Show picture 2"></button><button type="button" aria-label="Show picture 3"></button><button type="button" aria-label="Show picture 4"></button><button type="button" aria-label="Show picture 5"></button><button type="button" aria-label="Show picture 6"></button></div></div>
       </div>
     </div>
   </section>
@@ -319,6 +327,13 @@ AHH.render(document.getElementById('shelf'),'popular',3);
 AHH.continueBar(document.getElementById('cont'));
 AHH_NEWS(document.getElementById('newsl'),{max:3});
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* hero picture: cover art, then game screenshots, changing every 4.5 seconds (pauses while you hover or if you prefer less motion) */
+(()=>{const f=document.getElementById('heroSlides');if(!f)return;const im=[...f.querySelectorAll('img')],dt=[...f.querySelectorAll('.dots button')];let i=0,t=0,hold=false;
+const show=n=>{i=(n+im.length)%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));dt.forEach((d,k)=>d.setAttribute('aria-current',k===i?'true':'false'))};
+const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=()=>{clearInterval(t);if(!still)t=setInterval(()=>{if(!hold&&!document.hidden)show(i+1)},4500)};
+dt.forEach((d,k)=>d.onclick=()=>{show(k);go()});f.onmouseenter=()=>hold=true;f.onmouseleave=()=>hold=false;go()})();
 
 /* ---------- light / dark mode, remembered on this device (shared with the profile page) ---------- */
 (()=>{const b=document.getElementById('thmBtn'),mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
