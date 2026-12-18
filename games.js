@@ -23,7 +23,7 @@ window.AHH_GAMES=[
      'Level up as you loot, then prestige for big permanent boosts and start a stronger voyage. Make the game your own with ship skins, island skins and decorations like string lights, sandcastles and sea life.',
      'Head out to the Open Sea to battle other players, take on the kraken with friends, and play mini games on the boardwalk.'],
    facts:['Idle','Pirates','Multiplayer','Free to play','Phone and computer'],
-   shots:[{src:AHHB+'img/iip-1.jpg',cap:'Raid the Tropic Isles while the castle guns fire back'},{src:AHHB+'img/iip-2.jpg',cap:'Sail to frozen arctic islands'},{src:AHHB+'img/iip-3.jpg',cap:'Raid a planet floating in deep space'},{src:AHHB+'img/iip-4.jpg',cap:'Cherry blossom island with your own ship skin and decorations'},{src:AHHB+'img/iip-5.jpg',cap:'Pick from ship skins, island skins and decorations'},{src:AHHB+'img/iip-6.jpg',cap:'Level up, then prestige for permanent boosts'},{src:AHHB+'img/iip-7.jpg',cap:'Battle other players on the Open Sea'}]},
+   shots:[{src:AHHB+'img/iip-s1.jpg',cap:'Raid the Tropic Isles while the castle guns fire back'},{src:AHHB+'img/iip-s2.jpg',cap:'Sail to icy islands under the Aurora'},{src:AHHB+'img/iip-s3.jpg',cap:'Raid Rust Moon, floating in deep space'},{src:AHHB+'img/iip-s4.jpg',cap:'Blossom Bay with your own ship and island skins'},{src:AHHB+'img/iip-s5.jpg',cap:'Brave Cinder Reach, a volcano in a sea of lava'},{src:AHHB+'img/iip-s6.jpg',cap:'Upgrade your ship, looters and sword crew'}]},
 ];
 
 (()=>{
