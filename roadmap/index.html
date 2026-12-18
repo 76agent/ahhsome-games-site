@@ -112,7 +112,7 @@ section.block{padding-block:56px 8px}
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .game{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px var(--shadow);min-width:0}
 .game .thumb{position:relative;aspect-ratio:16/10;background:#17401f;overflow:hidden}
-.game .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.game .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 0;display:block;transition:transform .4s}
 .game:hover .thumb img{transform:scale(1.04)}
 .status{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#18c038;color:#04260b}
 .game .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
