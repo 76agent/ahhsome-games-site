@@ -264,7 +264,7 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 
   <section aria-labelledby="madeH">
     <h2 id="madeH">Who makes them</h2>
-    <p>Ahhsome Games is a small independent studio in Michigan. Games start on the <a href="/playtest/">playtest page</a>, grow with your feedback, and move to the home page once they're ready. See what's coming on the <a href="#roadmap">roadmap</a> below.</p>
+    <p>Hey, I'm Noah, the creator of Ahhsome Games! It's my small independent studio in Michigan, and I design every game you see here. Games start on the <a href="/playtest/">playtest page</a>, grow with your feedback, and move to the home page once they're ready. See what's coming on the <a href="#roadmap">roadmap</a> below.</p>
     <p>Questions or ideas? Email <a href="mailto:noah@ahhsomegames.com">noah@ahhsomegames.com</a>.</p>
   </section>
 
@@ -274,6 +274,22 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
       <p>Ahhsome Games is a one-person studio. I'm not a programmer. I'm a guy who loves designing games. I come up with the ideas, the gameplay, the upgrades and the balancing, and I make all the music and sound myself. AI writes the code and helps create the artwork. As the games grow, my goal is to bring on human artists to work alongside me.</p>
       <cite>Noah, founder of Ahhsome Games</cite>
     </blockquote>
+    <details class="help" id="help">
+      <summary class="play">Would you like to help?</summary>
+      <div class="hbody">
+        <p>Ahhsome Games is growing, and I'm looking for people to help build it with me. If you make art, music or games, or you're great at finding bugs, I'd like to hear from you.</p>
+        <ul class="roles">
+          <li>Art and animation</li>
+          <li>Music and sound</li>
+          <li>Game ideas and design</li>
+          <li>Playtesting and bug reports</li>
+          <li>Coding</li>
+          <li>Spreading the word</li>
+        </ul>
+        <div class="honest"><b>What to expect</b>These are unpaid, volunteer roles for now, and I can't guarantee pay or timelines yet. As Ahhsome Games grows, my plan is to add paid roles, starting with the people who helped build it.</div>
+        <p>Interested? Email <a href="mailto:noah@ahhsomegames.com?subject=Want%20to%20help">noah@ahhsomegames.com</a> with the subject "Want to help". Tell me what you'd like to work on and share a link to anything you've made, if you have one. If you're under 18, please check with a parent or guardian first.</p>
+      </div>
+    </details>
   </section>
 
   <section id="roadmap" aria-labelledby="roadH">
@@ -306,6 +322,16 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 .note p{margin:0 0 10px;font-size:17px;line-height:1.55}
 .note cite{font-style:normal;font-weight:700;opacity:.8}
 .note cite::before{content:"\2014  "}
+.help{margin-top:16px}
+.help>summary{list-style:none;cursor:pointer;width:max-content;max-width:100%}
+.help>summary::-webkit-details-marker{display:none}
+.help>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-2px);margin-left:2px}
+.help[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.help .hbody{margin-top:14px}
+.help .roles{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 14px}
+.help .roles li{font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--sea-soft);color:var(--sea)}
+.help .honest{background:var(--card);border:1px dashed var(--sea);border-radius:14px;padding:14px 16px;margin:0 0 14px;max-width:760px;font-size:15px}
+.help .honest b{display:block;margin-bottom:2px}
 </style>
 <footer>
   <div class="wrap"><span>&copy; <span id="yr">2026</span> Ahhsome Games</span><span>Free games for phone and computer.</span><span class="lgl"><a href="/updates/">What&rsquo;s new</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
@@ -321,6 +347,8 @@ b.onclick=()=>{const d=!isDark();document.documentElement.dataset.theme=d?'dark'
 if(mq&&mq.addEventListener)mq.addEventListener('change',paint);paint()})();
 </script>
 <script src="/account.js"></script>
+<script src="/hdr-account.js"></script>
+<script>(()=>{const h=document.getElementById('help');const o=()=>{if(location.hash==='#help'&&h){h.open=true;h.scrollIntoView()}};o();addEventListener('hashchange',o)})()</script>
 <script src="/ads.js" defer></script>
 </body>
 </html>
