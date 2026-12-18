@@ -146,6 +146,10 @@ h2{font-size:26px}
 .set{display:grid;gap:2px;margin-top:10px}
 .avnowrow{display:flex;align-items:center;gap:10px;flex:none}.avnow{width:44px;height:44px;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none;box-shadow:0 0 0 2px var(--line)}.avnow img{width:100%;height:100%;object-fit:cover;display:block}.sr{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .sr:first-child{border-top:0}
+.seg{display:inline-flex;flex:none;padding:3px;gap:2px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line)}
+.seg button{font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px}
+.seg button[aria-checked="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px var(--shadow)}
+.seg button:focus-visible{outline:3px solid var(--coin);outline-offset:1px}
 .sr b{display:block;font-size:15px}.sr span{font-size:13.5px;color:var(--muted)}
 .sw{position:relative;width:52px;height:30px;flex:none;cursor:pointer}
 .sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -283,7 +287,7 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
     <section class="card" aria-labelledby="sH">
       <h2 id="sH">Settings</h2>
       <div class="set">
-        <div class="sr"><div><b>Dark mode</b><span id="thmNote">Easier on the eyes at night.</span></div><label class="sw"><input type="checkbox" id="thmSw" aria-label="Dark mode"><i></i></label></div>
+        <div class="sr"><div><b>Theme</b><span>System matches your phone or computer.</span></div><div class="seg" id="thmSeg" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-m="light">Light</button><button type="button" role="radio" data-m="dark">Dark</button><button type="button" role="radio" data-m="system">System</button></div></div>
         <div class="sr"><div><b>Profile picture</b><span>Pick a picture to show next to your name in every game.</span></div><div class="avnowrow"><span class="avnow" id="avNow" aria-hidden="true"></span><button class="ghost" type="button" id="avBtn">Change</button></div></div>
         <div class="inl avpick" id="avForm" hidden><div id="avGrid"></div><div class="msg" id="avMsg" role="status"></div><div class="row"><button class="go" type="button" id="avSave">Save picture</button><button class="ghost" type="button" id="avCancel">Cancel</button></div></div>
         <div class="sr"><div><b>Username</b><span>Other players see <b id="unShow" style="display:inline;font-size:inherit"></b>, never your email.</span></div><button class="ghost" type="button" id="unBtn">Change</button></div>
@@ -313,6 +317,7 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="/account.js"></script>
+<script src="/theme-pref.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -325,9 +330,11 @@ const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':!!(mq&&mq.matches)};
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>';
-function paintTheme(){const d=isDark();$('thmBtn').innerHTML=d?SUN:MOON;$('thmBtn').setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');$('thmSw').checked=d}
-function setTheme(dark){document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('ahhsome-theme',dark?'dark':'light')}catch(e){}paintTheme()}
-$('thmBtn').onclick=()=>setTheme(!isDark());$('thmSw').onchange=e=>setTheme(e.target.checked);
+function paintTheme(){const d=isDark();$('thmBtn').innerHTML=d?SUN:MOON;$('thmBtn').setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');
+  const m=window.AhhTheme?AhhTheme.get():'system';$('thmSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.m===m?'true':'false'))}
+function setTheme(dark){if(window.AhhTheme)AhhTheme.set(dark?'dark':'light');else{document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('ahhsome-theme',dark?'dark':'light')}catch(e){}}paintTheme()}
+$('thmBtn').onclick=()=>setTheme(!isDark());
+$('thmSeg').onclick=e=>{const b=e.target.closest('button[data-m]');if(b&&window.AhhTheme){AhhTheme.set(b.dataset.m);paintTheme()}};
 if(mq&&mq.addEventListener)mq.addEventListener('change',paintTheme);paintTheme();
 
 /* ---------- games on Ahhsome Games: add a new game here ---------- */
