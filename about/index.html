@@ -253,6 +253,20 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
     <p>Ahhsome Games is a small independent studio in Michigan. Games start on the <a href="/playtest/">playtest page</a>, grow with your feedback, and move to the home page once they're ready. See what's coming on the <a href="/roadmap/">roadmap</a>.</p>
     <p>Questions or ideas? Email <a href="mailto:noah@ahhsomegames.com">noah@ahhsomegames.com</a>.</p>
   </section>
+  <section class="help" id="help" aria-labelledby="helpH">
+    <h2 id="helpH">Want to help?</h2>
+    <p>Ahhsome Games is growing, and I'm looking for people to help build it with me. If you make art, music or games, or you're great at finding bugs, I'd like to hear from you.</p>
+    <ul class="roles">
+      <li>Art and animation</li>
+      <li>Music and sound</li>
+      <li>Game ideas and design</li>
+      <li>Playtesting and bug reports</li>
+      <li>Coding</li>
+      <li>Spreading the word</li>
+    </ul>
+    <div class="honest"><b>What to expect</b>These are unpaid, volunteer roles for now, and I can't guarantee pay or timelines yet. As Ahhsome Games grows, my plan is to add paid roles, starting with the people who helped build it.</div>
+    <p>Interested? Email <a href="mailto:noah@ahhsomegames.com?subject=Want%20to%20help">noah@ahhsomegames.com</a> with the subject "Want to help". Tell me what you'd like to work on and share a link to anything you've made, if you have one. If you're under 18, please check with a parent or guardian first.</p>
+  </section>
 </main>
 <style>
 .pg section{margin:28px 0}
@@ -266,9 +280,13 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 .ahc h3{margin:0 0 4px;font-size:17px}.ahc p{margin:0}
 .ahc.calm{background:color-mix(in srgb,#2fa7b8 12%,transparent)}.ahc.calm .big{color:#2a9aab}
 .ahc.thrill{background:color-mix(in srgb,#ff5a3c 12%,transparent)}.ahc.thrill .big{color:#e2482b}
+.help .roles{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 14px}
+.help .roles li{font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--sea-soft);color:var(--sea)}
+.help .honest{background:var(--card);border:1px dashed var(--sea);border-radius:14px;padding:14px 16px;margin:0 0 14px;max-width:760px;font-size:15px}
+.help .honest b{display:block;margin-bottom:2px}
 </style>
 <footer>
-  <div class="wrap"><span>&copy; <span id="yr">2026</span> Ahhsome Games</span><span>Free games for phone and computer.</span><span class="lgl"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
+  <div class="wrap"><span>&copy; <span id="yr">2026</span> Ahhsome Games</span><span>Free games for phone and computer.</span><span class="lgl"><a href="/about/">About</a><a href="/about/#help">Want to help?</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
 </footer>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
