@@ -4,7 +4,7 @@
 (function(){
   const URL='https://noerurgaynpptcvdurad.supabase.co';
   const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5vZXJ1cmdheW5wcHRjdmR1cmFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1MjA2MjksImV4cCI6MjExMDA5NjYyOX0.G0nxwzdYBw882KIazB63mgUihuL7WO7f5VazY5-BgOE';
-  const LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+  const LIB='/vendor/supabase-js-2.45.4/supabase.js'; // served from this site, not a CDN, so nobody else can swap the sign-in code
   let p=null;
   function load(){return new Promise((res,rej)=>{if(window.supabase&&window.supabase.createClient)return res();const s=document.createElement('script');s.src=LIB;s.onload=res;s.onerror=rej;document.head.appendChild(s);setTimeout(()=>rej(new Error('timeout')),15000)})}
   window.AhhsomeAccount={
@@ -14,14 +14,14 @@
       if(/invalid login/i.test(t))return "That email and password don't match. Try again or reset your password.";
       if(/already registered|already been registered/i.test(t))return 'There is already an Ahhsome Games account with that email. Sign in instead.';
       if(/email not confirmed/i.test(t))return 'Confirm your email first. Check your inbox for the link we sent.';
-      if(/password should be|at least 6/i.test(t))return 'Use a password with at least 6 characters.';
+      if(/password should be|at least \d+ char/i.test(t))return 'Use a password with at least 8 characters.';
       if(/rate limit|too many/i.test(t))return 'Too many tries. Wait a few minutes and try again.';
       if(/fetch|network/i.test(t))return "Couldn't reach the server. Check your connection and try again.";
       return t||'Something went wrong. Try again.'},
     /* passwords: every new password is typed twice and can't be saved until both match.
        pwFields() gives the two inputs; pwMatch() wires them to a message line and the submit button. */
-    PW_MIN:6,
-    pwFields(label){return `<label>${label||'Password'} (at least 6 characters)<input id="aP" type="password" autocomplete="new-password" minlength="6" required></label><label>Confirm password<input id="aP2" type="password" autocomplete="new-password" minlength="6" required></label><div class="msg" id="aPM" aria-live="polite"></div>`},
+    PW_MIN:8,
+    pwFields(label){return `<label>${label||'Password'} (at least 8 characters)<input id="aP" type="password" autocomplete="new-password" minlength="8" required></label><label>Confirm password<input id="aP2" type="password" autocomplete="new-password" minlength="8" required></label><div class="msg" id="aPM" aria-live="polite"></div>`},
     pwMatch(a,b,out,btn){const min=this.PW_MIN;const chk=()=>{const x=a.value,y=b.value;let t='',bad=false;const ok=x.length>=min&&x===y;
         if(x&&x.length<min){t=`Use at least ${min} characters.`;bad=true}else if(y&&x!==y){t="Passwords don't match.";bad=true}else if(ok)t='Passwords match.';
         if(out){out.textContent=t;out.className='msg'+(bad?' bad':'')}if(btn)btn.disabled=!ok;b.setCustomValidity(y&&x!==y?"Passwords don't match.":'');return ok};
