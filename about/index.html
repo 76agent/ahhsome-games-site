@@ -203,6 +203,8 @@ dialog.gdlg::backdrop{background:rgba(6,20,9,.7)}
 footer .lgl{display:flex;gap:14px;flex-wrap:wrap}
 footer .lgl a{color:var(--muted);text-decoration:none}
 footer .lgl a:hover{color:var(--sea);text-decoration:underline}
+footer .fmail{color:var(--sea);font-weight:700;text-decoration:none}
+footer .fmail:hover{text-decoration:underline}
 </style>
 
 <style>
@@ -292,7 +294,6 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
           <button class="play" type="submit">Send message</button>
           <div class="hmsg" id="helpMsg" role="status"></div>
         </form>
-        <p class="fine">Prefer email? Write to <a href="mailto:noah@ahhsomegames.com?subject=Want%20to%20help">noah@ahhsomegames.com</a> with the subject "Want to help".</p>
       </div>
     </details>
   </section>
@@ -338,7 +339,7 @@ footer .lgl a:hover{color:var(--sea);text-decoration:underline}
 .hmsg{font-weight:700;font-size:14.5px}.hmsg.bad{color:#d2402a}.hmsg.ok{color:var(--sea)}
 </style>
 <footer>
-  <div class="wrap"><span>&copy; <span id="yr">2026</span> Ahhsome Games</span><span>Free games for phone and computer.</span><span class="lgl"><a href="/updates/">What&rsquo;s new</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
+  <div class="wrap"><span>&copy; <span id="yr">2026</span> Ahhsome Games</span><span>Free games for phone and computer.</span><span>Contact: <a class="fmail" href="mailto:noah@ahhsomegames.com">noah@ahhsomegames.com</a></span><span class="lgl"><a href="/updates/">What&rsquo;s new</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></span></div>
 </footer>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
