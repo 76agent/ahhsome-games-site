@@ -103,7 +103,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .shot{position:relative}
 .shot .frame{border-radius:18px;overflow:hidden;border:4px solid var(--card);box-shadow:0 18px 40px var(--shadow);transform:rotate(1.2deg);background:#17401f}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:1200/840;object-fit:cover}
-.slides{position:relative}
+.slides{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.slides img{-webkit-user-drag:none;pointer-events:none}
 .slides img:not(:first-child){position:absolute;inset:0;height:100%}
 .slides img{opacity:0;transition:opacity .8s ease}
 .slides img.on{opacity:1}
@@ -275,7 +276,7 @@ footer .fmail:hover{text-decoration:underline}
         <div class="tags"><span class="tag">Idle</span><span class="tag">Pirates</span><span class="tag">Multiplayer</span><span class="tag">Free to play</span><span class="tag">Phone and computer</span></div>
       </div>
       <div class="shot">
-        <div class="frame slides" id="heroSlides"><img src="/img/iip-cover.jpg" alt="Idle Plunder: Ol' Fishbone holds up a gold IP coin beside treasure chests on a tropical island, with a pirate ship and kraken tentacles in the sea" width="1200" height="840" class="on"><img src="/img/iip-s1.jpg" alt="Idle Plunder screenshot: raiding a Tropic Isle with a crimson ship while the castle guns fire back" width="1200" height="840" decoding="async"><img src="/img/iip-s2.jpg" alt="Idle Plunder screenshot: an icy Aurora island under the northern lights" width="1200" height="840" decoding="async"><img src="/img/iip-s3.jpg" alt="Idle Plunder screenshot: Rust Moon, an island floating in deep space, with a UFO ship" width="1200" height="840" decoding="async"><img src="/img/iip-s4.jpg" alt="Idle Plunder screenshot: Blossom Bay with cherry blossom trees and a pink ship" width="1200" height="840" decoding="async"><img src="/img/iip-s5.jpg" alt="Idle Plunder screenshot: Cinder Reach, a volcanic island in a sea of lava" width="1200" height="840" decoding="async"><div class="dots" role="group" aria-label="Pictures"><button type="button" aria-label="Show picture 1" aria-current="true"></button><button type="button" aria-label="Show picture 2"></button><button type="button" aria-label="Show picture 3"></button><button type="button" aria-label="Show picture 4"></button><button type="button" aria-label="Show picture 5"></button><button type="button" aria-label="Show picture 6"></button></div></div>
+        <div class="frame slides" id="heroSlides"><img src="/img/iip-cover.jpg" alt="Idle Plunder: Ol' Fishbone holds up a gold IP coin beside treasure chests on a tropical island, with a pirate ship and kraken tentacles in the sea" width="1200" height="840" class="on"><img src="/img/iip-s1.jpg" alt="Idle Plunder screenshot: raiding a Tropic Isle with a crimson ship while the castle guns fire back" width="1200" height="840" decoding="async"><img src="/img/iip-s4.jpg" alt="Idle Plunder screenshot: Blossom Bay with cherry blossom trees and a pink ship" width="1200" height="840" decoding="async"><img src="/img/iip-s7.jpg" alt="Idle Plunder screenshot: Autumn Hollow with red and orange trees and a black ship" width="1200" height="840" decoding="async"><img src="/img/iip-s6.jpg" alt="Idle Plunder screenshot: the game with the ship upgrade panel open" width="1200" height="840" decoding="async"><div class="dots" role="group" aria-label="Pictures"><button type="button" aria-label="Show picture 1" aria-current="true"></button><button type="button" aria-label="Show picture 2" aria-current="false"></button><button type="button" aria-label="Show picture 3" aria-current="false"></button><button type="button" aria-label="Show picture 4" aria-current="false"></button><button type="button" aria-label="Show picture 5" aria-current="false"></button></div></div>
       </div>
     </div>
   </section>
@@ -335,7 +336,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 const show=n=>{i=(n+im.length)%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));dt.forEach((d,k)=>d.setAttribute('aria-current',k===i?'true':'false'))};
 const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const go=()=>{clearInterval(t);if(!still)t=setInterval(()=>{if(!hold&&!document.hidden)show(i+1)},4500)};
-dt.forEach((d,k)=>d.onclick=()=>{show(k);go()});f.onmouseenter=()=>hold=true;f.onmouseleave=()=>hold=false;go()})();
+dt.forEach((d,k)=>d.onclick=()=>{show(k);go()});let sx=null,sy=0;f.addEventListener('pointerdown',e=>{if(e.target.closest('.dots'))return;sx=e.clientX;sy=e.clientY},{passive:true});f.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){show(i+(dx<0?1:-1));go()}});f.addEventListener('pointercancel',()=>{sx=null});f.onmouseenter=()=>hold=true;f.onmouseleave=()=>hold=false;go()})();
 
 /* ---------- light / dark mode, remembered on this device (shared with the profile page) ---------- */
 (()=>{const b=document.getElementById('thmBtn'),mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;

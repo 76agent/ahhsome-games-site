@@ -23,7 +23,7 @@ window.AHH_GAMES=[
      'Level up as you loot, then prestige for big permanent boosts and start a stronger voyage. Make the game your own with ship skins, island skins and decorations like string lights, sandcastles and sea life.',
      'Head out to the Open Sea to battle other players, take on the kraken with friends, and play mini games on the boardwalk.'],
    facts:['Idle','Pirates','Multiplayer','Free to play','Phone and computer'],
-   shots:[{src:AHHB+'img/iip-s1.jpg',cap:'Raid the Tropic Isles while the castle guns fire back'},{src:AHHB+'img/iip-s2.jpg',cap:'Sail to icy islands under the Aurora'},{src:AHHB+'img/iip-s3.jpg',cap:'Raid Rust Moon, floating in deep space'},{src:AHHB+'img/iip-s4.jpg',cap:'Blossom Bay with your own ship and island skins'},{src:AHHB+'img/iip-s5.jpg',cap:'Brave Cinder Reach, a volcano in a sea of lava'},{src:AHHB+'img/iip-s6.jpg',cap:'Upgrade your ship, looters and sword crew'}]},
+   shots:[{src:AHHB+'img/iip-s1.jpg',cap:'Raid the Tropic Isles while the castle guns fire back'},{src:AHHB+'img/iip-s4.jpg',cap:'Blossom Bay with your own ship and island skins'},{src:AHHB+'img/iip-s7.jpg',cap:'Autumn Hollow, with falling leaves and a Black Sails ship'},{src:AHHB+'img/iip-s6.jpg',cap:'Upgrade your ship, looters and sword crew'}]},
 ];
 
 (()=>{
