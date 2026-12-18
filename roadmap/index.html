@@ -291,7 +291,7 @@ footer .fmail:hover{text-decoration:underline}
   </div>
 </header>
 <main class="wrap pg" style="display:block">
-  <a class="back" href="/playtest/">&larr; Back to playtest games</a>
+  <a class="back" id="backLnk" href="/">&larr; Back</a>
   <section id="roadmap" aria-labelledby="roadH">
     <h1 id="roadH">Roadmap</h1>
     <p class="lede">What we're building next. Plans can change as games get played and tested.</p>
@@ -318,6 +318,7 @@ const paint=()=>{const d=isDark();b.innerHTML=d?SUN:MOON;b.setAttribute('aria-la
 b.onclick=()=>{const d=!isDark();document.documentElement.dataset.theme=d?'dark':'light';try{localStorage.setItem('ahhsome-theme',d?'dark':'light')}catch(e){}paint()};
 if(mq&&mq.addEventListener)mq.addEventListener('change',paint);paint()})();
 </script>
+<script>(()=>{const a=document.getElementById('backLnk');let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname!==location.pathname}catch(e){}a.onclick=e=>{if(same&&history.length>1){e.preventDefault();history.back()}}})()</script>
 <script src="/account.js"></script>
 <script src="/theme-pref.js"></script>
 <script src="/hdr-account.js"></script>
