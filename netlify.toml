@@ -54,3 +54,14 @@
   [headers.values]
     X-Robots-Tag = "noindex"
     Cache-Control = "no-cache"
+
+# Speed: let browsers keep fonts and images. Fonts never change under the same name; images refresh within a day.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
