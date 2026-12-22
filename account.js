@@ -37,6 +37,12 @@
     ageCheck(v){v=String(v).trim();const n=+v;if(!/^\d{1,3}$/.test(v)||n<1||n>120)return 'bad';if(n>=this.AGE_MIN)return 'ok';
       this._young=true;try{localStorage.setItem(this.AGE_KEY,Date.now()+864e5)}catch(e){}return 'young'},
     youngHtml(){return `<h2 id="accH">You can still play!</h2><p>We can't make an account for you right now, but you don't need one. Every game is free to play without an account, and your progress saves on this device.</p><div class="row"><a class="go" href="/games/" style="text-decoration:none">See the games</a><button class="lnk" type="button" id="aSw">Back to sign in</button></div>`},
+    /* birthday: month and day only, never the year. It lives in its own table that nobody can read directly; these functions only reach the signed-in player's own.
+       get() gives {} or {m,d,can_change}. set() gives 'ok', 'signin', 'date', 'locked' (already changed once) or 'error'; set(c,null,null) removes it. */
+    birthday:{
+      async get(c){const {data,error}=await c.rpc('my_birthday');if(error)throw error;return data||{}},
+      async set(c,m,d){try{const {data,error}=await c.rpc('birthday_set',{p_m:m,p_d:d});if(error)throw error;return data&&data.ok?'ok':data&&data.reason||'error'}catch(e){return 'error'}}},
+    birthdayMsg(code){return {signin:'Sign in again to save your birthday.',date:"That isn't a real date. Pick another one.",locked:"You've already changed your birthday once, so it can't be changed again. You can still remove it."}[code]||"Couldn't save that. Check your connection and try again."},
     /* usernames: what other players see instead of your email */
     NAME_RULE:'3 to 20 letters, numbers or underscores',
     nameMsg(code){return {ok:'Available!',taken:'That name is taken. Try another.',blocked:"That name isn't allowed. Try another.",format:'Use 3 to 20 letters, numbers or underscores, with no spaces.'}[code]||"Couldn't check that name. Try again."},

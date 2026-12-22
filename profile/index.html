@@ -299,7 +299,7 @@ footer .fmail:hover{text-decoration:underline}
         <div class="sr"><div><b>Username</b><span>Other players see <b id="unShow" style="display:inline;font-size:inherit"></b>, never your email.</span></div><button class="ghost" type="button" id="unBtn">Change</button></div>
         <form class="inl" id="unForm" hidden><input id="unIn" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required autocomplete="username" aria-label="New username"><div class="msg" id="unMsg" role="status"></div><div class="row"><button class="go" type="submit">Save username</button><button class="ghost" type="button" id="unCancel">Cancel</button></div></form>
         <div class="sr"><div><b>Email</b><span id="emShow">Only you can see this.</span></div></div>
-        <div class="sr" id="bdRow" hidden><div><b id="bdH">Birthday</b><span id="bdShow" style="color:var(--ink);font-weight:700" hidden></span><span id="bdNote" style="display:block">Optional. Add your birthday to get special birthday rewards in our games. Without it, you'll miss out on those. We never ask for the year, and other players can't see it.</span></div><div class="row bdbt" id="bdBtns"><button class="ghost" type="button" id="bdBtn">Add</button><button class="ghost" type="button" id="bdRm" hidden>Remove</button></div></div>
+        <div class="sr" id="birthday" hidden><div><b id="bdH">Birthday</b><span id="bdShow" style="color:var(--ink);font-weight:700" hidden></span><span id="bdNote" style="display:block">Optional. Add your birthday to get special birthday rewards in our games. Without it, you'll miss out on those. We never ask for the year, and other players can't see it.</span></div><div class="row bdbt" id="bdBtns"><button class="ghost" type="button" id="bdBtn">Add</button><button class="ghost" type="button" id="bdRm" hidden>Remove</button></div></div>
         <form class="inl" id="bdForm" hidden>
           <div class="bdpick" id="bdPick"><label>Month<select id="bdM" required></select></label><label>Day<select id="bdD" required></select></label></div>
           <p class="bdask" id="bdAsk" tabindex="-1" hidden></p>
@@ -455,7 +455,7 @@ async function render(){
   $('emShow').textContent=`${U.email} · only you can see this`;
   const since=new Date(U.created_at||Date.now());$('sSince').textContent=since.toLocaleDateString(undefined,{month:'short',year:'numeric'});
   const url=`${location.origin}/?join=1${NAME?'&from='+encodeURIComponent(NAME):''}`;$('invUrl').value=url;
-  show('in');loadBd();
+  show('in');const bdReady=loadBd();
   /* games */
   let docs=[];try{const {data}=await SB.from('player_docs').select('game,doc,data,updated_at').eq('user_id',U.id);docs=data||[]}catch(e){}
   let beta=false;try{beta=!!localStorage.getItem('iip-beta-tester')}catch(e){}
@@ -470,7 +470,7 @@ async function render(){
   let tr=null;try{const r=await SB.rpc('my_trophies');tr=r.data}catch(e){}
   const lg=tr&&tr.league||null,list=tr&&tr.trophies||[];
   $('sTroph').textContent=list.length;$('sLeague').textContent=lg?LGC[lg][3]:'–';
-  loadMySc();drawFriends();drawLb();
+  Promise.allSettled([bdReady,loadMySc(),drawFriends(),drawLb()]).then(()=>{tcFit();toBd()});
   const chips=[];/* no badges here, just the joined date */chips.push(`<span class="chip">Joined ${since.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</span>`);
   $('pChips').innerHTML=chips.join('');
 }
@@ -495,15 +495,16 @@ let unT=0;$('unIn').addEventListener('input',()=>{clearTimeout(unT);const v=$('u
   unT=setTimeout(async()=>{const r=await A.checkName(SB,v);if($('unIn').value.trim()!==v)return;m.textContent=A.nameMsg(r);m.className='msg'+(r==='ok'?'':' bad')},400)});
 $('unForm').onsubmit=async e=>{e.preventDefault();const v=$('unIn').value.trim(),m=$('unMsg');if(v===NAME){$('unForm').hidden=true;return}m.className='msg';m.textContent='Saving…';
   const r=await A.setName(SB,U.id,v);if(r!=='ok'){m.textContent=A.nameMsg(r);m.className='msg bad';return}$('unForm').hidden=true;toast('Username saved');render()};
-/* birthday: month and day only, never the year. Only the owner can read it. A.birthday does the reading and saving;
-   the row stays hidden if birthdays aren't available. State: {month,day,canChange}, with month null when none is saved */
+/* birthday: month and day only, never the year. Only the owner can see it. The row stays hidden until the database has birthdays.
+   BD is {} when none is saved, or {m,d,can_change}. Games link here with /profile/#birthday */
 const BD_M=['January','February','March','April','May','June','July','August','September','October','November','December'],BD_LEN=[31,29,31,30,31,30,31,31,30,31,30,31];
 let BD=null,bdStep='';
-const bdText=(m,d)=>`${BD_M[m-1]} ${d}`,bdHas=()=>!!(BD&&BD.month);
-async function loadBd(){bdClose();BD=null;$('bdRow').hidden=true;if(!A.birthday||!U)return;const id=U.id;
-  try{const b=await A.birthday.get(SB);if(!U||U.id!==id)return;BD=b||{month:null,day:null,canChange:true};paintBd()}catch(e){}}
-function paintBd(){const h=bdHas();$('bdRow').hidden=false;$('bdShow').hidden=!h;$('bdShow').textContent=h?bdText(BD.month,BD.day):'';
-  $('bdBtn').textContent=h?'Change':'Add';$('bdBtn').hidden=!BD.canChange;$('bdRm').hidden=!h}
+const bdText=(m,d)=>`${BD_M[m-1]} ${d}`;
+async function loadBd(){bdClose();BD=null;$('birthday').hidden=true;const id=U.id;
+  try{const b=await A.birthday.get(SB);if(!U||U.id!==id)return;BD=b;paintBd()}
+  catch(e){if(!U||U.id!==id||(e&&e.code==='PGRST202'))return;$('birthday').hidden=false;$('bdShow').hidden=true;$('bdRm').hidden=true;$('bdBtn').hidden=false;$('bdBtn').textContent='Try again'}}
+function paintBd(){const h=!!BD.m;$('birthday').hidden=false;$('bdShow').hidden=!h;$('bdShow').textContent=h?bdText(BD.m,BD.d):'';
+  $('bdBtn').textContent=h?'Change':'Add';$('bdBtn').hidden=h&&!BD.can_change;$('bdRm').hidden=!h}
 function bdClose(){bdStep='';$('bdForm').hidden=true;$('bdBtns').hidden=false}
 function bdDays(){const m=+$('bdM').value,keep=+$('bdD').value,n=m?BD_LEN[m-1]:31;
   $('bdD').innerHTML='<option value="">Day</option>'+Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');$('bdD').value=keep&&keep<=n?keep:''}
@@ -511,18 +512,20 @@ function bdDays(){const m=+$('bdM').value,keep=+$('bdD').value,n=m?BD_LEN[m-1]:3
 function bdGoTo(step){bdStep=step;const pick=step==='pick',rm=step==='remove',m=+$('bdM').value,d=+$('bdD').value;$('bdForm').hidden=false;$('bdBtns').hidden=true;$('bdMsg').textContent='';$('bdMsg').className='msg';
   $('bdPick').hidden=!pick;$('bdAsk').hidden=pick;$('bdM').disabled=$('bdD').disabled=!pick;
   $('bdGo').textContent=pick?'Save birthday':rm?'Yes, remove it':'Yes, save it';$('bdBack').textContent=step==='confirm'?'Go back':'Cancel';
-  if(!pick){$('bdAsk').innerHTML=rm?`Remove your birthday (<b>${bdText(BD.month,BD.day)}</b>)? You won't get birthday rewards without it.`
-    :`Is your birthday <b>${bdText(m,d)}</b>? ${bdHas()?"This is your one change, so you won't be able to change it again.":'You can change it once later, and remove it any time.'}`;$('bdAsk').focus()}}
+  if(!pick){$('bdAsk').innerHTML=rm?`Remove your birthday, <b>${bdText(BD.m,BD.d)}</b>? You won't get birthday rewards without it. You can add it again later.`
+    :`<b>${bdText(m,d)}</b>, is that right? ${BD.m?"This is your one change, so you can't change it again after this.":'You can change it once later.'}${m===2&&d===29?" In years without a February 29, your gift comes on February 28.":''}`;$('bdAsk').focus()}}
 $('bdM').innerHTML='<option value="">Month</option>'+BD_M.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');$('bdM').onchange=bdDays;bdDays();
-$('bdBtn').onclick=()=>{$('bdM').value=bdHas()?BD.month:'';bdDays();$('bdD').value=bdHas()?BD.day:'';bdGoTo('pick');$('bdM').focus()};
+$('bdBtn').onclick=()=>{if(!BD){loadBd();return}$('bdM').value=BD.m||'';bdDays();$('bdD').value=BD.d||'';bdGoTo('pick');$('bdM').focus()};
 $('bdRm').onclick=()=>bdGoTo('remove');
 $('bdBack').onclick=()=>{if(bdStep==='confirm'){bdGoTo('pick');$('bdM').focus()}else bdClose()};
 $('bdForm').onsubmit=async e=>{e.preventDefault();const m=+$('bdM').value,d=+$('bdD').value,rm=bdStep==='remove';
-  if(bdStep==='pick'){if(!m||!d)return;if(bdHas()&&m===BD.month&&d===BD.day){bdClose();return}bdGoTo('confirm');return}
+  if(bdStep==='pick'){if(!m||!d)return;if(m===BD.m&&d===BD.d){bdClose();return}bdGoTo('confirm');return}
   $('bdGo').disabled=true;$('bdMsg').className='msg';$('bdMsg').textContent=rm?'Removing…':'Saving…';
-  try{BD=rm?await A.birthday.remove(SB):await A.birthday.save(SB,m,d);bdClose();paintBd();toast(rm?'Birthday removed':'Birthday saved')}
-  catch(x){$('bdMsg').textContent=rm?"Couldn't remove that. Try again.":"Couldn't save that. Try again.";$('bdMsg').className='msg bad'}
-  $('bdGo').disabled=false};
+  const r=rm?await A.birthday.set(SB,null,null):await A.birthday.set(SB,m,d);$('bdGo').disabled=false;
+  if(r==='ok'){toast(rm?'Birthday removed':'Birthday saved');await loadBd();return}
+  $('bdMsg').textContent=rm&&r==='error'?"Couldn't remove that. Check your connection and try again.":A.birthdayMsg(r);$('bdMsg').className='msg bad'};
+/* /profile/#birthday: the page grows while your games and friends load, so go to the row once everything above it is in place */
+function toBd(){if(location.hash==='#birthday'&&!$('birthday').hidden)$('birthday').scrollIntoView({block:'center'})}
 /* password */
 /* changing a password goes through email: we send a reset link, and the new password (typed twice) is picked after opening it */
 $('pwBtn').onclick=()=>{$('pwForm').hidden=false;$('pwMsg').textContent='';$('pwEm').textContent=U&&U.email||'your email';$('pwSend').disabled=false;$('pwSend').focus()};
