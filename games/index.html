@@ -343,12 +343,14 @@ async function draw(){
     $('aBack').onclick=()=>{mode='in';draw()};
     $('accF').onsubmit=async e=>{e.preventDefault();msg('Sending…');const {error}=await SB.auth.resetPasswordForEmail($('aE').value.trim(),{redirectTo:location.origin+'/'});msg(error?A.error(error):'If that email has an account, a reset link is on its way.',!!error)};return}
   const nw=mode==='new';
+  if(nw&&A.ageWait()){box.innerHTML=A.youngHtml();$('aSw').onclick=()=>{mode='in';draw()};return}
   form(nw?'Create your Ahhsome Games account':'Sign in to Ahhsome Games',nw?(INVITER?`${esc(INVITER)} invited you! `:'')+'One free account for every game on Ahhsome Games. Your progress saves to it and follows you to any device.':'Use the same account in every Ahhsome Games game.',
-    (nw?nameField(''):'')+`<label>Email<input id="aE" type="email" autocomplete="email" required></label>`+(nw?A.pwFields():`<label>Password<input id="aP" type="password" autocomplete="current-password" minlength="6" required></label>`),
+    (nw?A.ageField()+nameField(''):'')+`<label>Email<input id="aE" type="email" autocomplete="email" required></label>`+(nw?A.pwFields():`<label>Password<input id="aP" type="password" autocomplete="current-password" minlength="6" required></label>`),
     nw?'Create account':'Sign in',nw?'<button class="lnk" type="button" id="aSw">I already have an account</button>':'<button class="lnk" type="button" id="aSw">Create an account</button><button class="lnk" type="button" id="aFg">Forgot password?</button>');
   if(nw)liveName();const pwOk=nw?A.pwMatch($('aP'),$('aP2'),$('aPM'),box.querySelector('.go')):()=>true;
   $('aSw').onclick=()=>{mode=nw?'in':'new';draw()};if(!nw)$('aFg').onclick=()=>{mode='forgot';draw()};
   $('accF').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('.go');const email=$('aE').value.trim(),password=$('aP').value,name=nw?$('aN').value.trim():'';if(!pwOk()){msg("Passwords don't match.",1);$('aP2').focus();return}
+    if(nw){const g=A.ageCheck($('aG').value);if(g==='bad'){msg('Type your age as a number.',1);$('aG').focus();return}if(g==='young'){draw();return}}
     if(nw){const r=await A.checkName(SB,name);if(r!=='ok'){msg(A.nameMsg(r),1);$('aN').focus();return}}
     b.disabled=true;msg(nw?'Creating your account…':'Signing in…');
     let r;try{r=nw?await SB.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/',data:{username:name}}}):await SB.auth.signInWithPassword({email,password})}catch(x){r={error:x}}b.disabled=false;pwOk();

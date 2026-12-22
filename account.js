@@ -28,6 +28,15 @@
       a.addEventListener('input',chk);b.addEventListener('input',chk);chk();return chk},
     /* changing a password always goes through email: we send a link, and the new password is picked after opening it */
     async sendReset(c,email){const {error}=await c.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/'});return error||null},
+    /* age check at sign-up: a plain question that doesn't hint at the cutoff. The answer is only checked on this device; it is never sent or saved.
+       If someone is too young, this device remembers that (not the age) for a day, so the form can't just be tried again with another number. */
+    AGE_MIN:13,AGE_KEY:'ahhsome-age-wait',
+    ageField(){return '<label>How old are you?<input id="aG" type="text" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" autocomplete="off" required title="Type your age as a number"></label>'},
+    ageWait(){try{return Date.now()<(+localStorage.getItem(this.AGE_KEY)||0)}catch(e){return !!this._young}},
+    /* 'ok', 'bad' (not a real age) or 'young' */
+    ageCheck(v){v=String(v).trim();const n=+v;if(!/^\d{1,3}$/.test(v)||n<1||n>120)return 'bad';if(n>=this.AGE_MIN)return 'ok';
+      this._young=true;try{localStorage.setItem(this.AGE_KEY,Date.now()+864e5)}catch(e){}return 'young'},
+    youngHtml(){return `<h2 id="accH">You can still play!</h2><p>We can't make an account for you right now, but you don't need one. Every game is free to play without an account, and your progress saves on this device.</p><div class="row"><a class="go" href="/games/" style="text-decoration:none">See the games</a><button class="lnk" type="button" id="aSw">Back to sign in</button></div>`},
     /* usernames: what other players see instead of your email */
     NAME_RULE:'3 to 20 letters, numbers or underscores',
     nameMsg(code){return {ok:'Available!',taken:'That name is taken. Try another.',blocked:"That name isn't allowed. Try another.",format:'Use 3 to 20 letters, numbers or underscores, with no spaces.'}[code]||"Couldn't check that name. Try again."},
