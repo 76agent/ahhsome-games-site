@@ -181,8 +181,9 @@ dialog.acc::backdrop{background:rgba(6,20,9,.55)}
 .acc h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.05;margin:0;letter-spacing:.3px;padding-right:40px;text-wrap:balance}
 .acc p{margin:0;color:var(--muted);font-size:15px}
 .acc label{display:grid;gap:5px;font-size:13px;font-weight:700}
-.acc input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.acc input:focus{outline:none;border-color:var(--sea)}
+.acc input,.acc select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.acc select{min-height:49px;width:100%}
+.acc input:focus,.acc select:focus{outline:none;border-color:var(--sea)}
 .acc .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .acc .go{font:inherit;font-weight:800;font-size:15px;cursor:pointer;border:0;background:var(--coin);color:var(--coin-ink);padding:11px 18px;border-radius:12px;box-shadow:0 3px 0 #b5540a}
 .acc .go:disabled{opacity:.6;cursor:default}
@@ -406,7 +407,7 @@ async function draw(){
   if(nw)liveName();const pwOk=nw?A.pwMatch($('aP'),$('aP2'),$('aPM'),box.querySelector('.go')):()=>true;
   $('aSw').onclick=()=>{mode=nw?'in':'new';draw()};if(!nw)$('aFg').onclick=()=>{mode='forgot';draw()};
   $('accF').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('.go');const email=$('aE').value.trim(),password=$('aP').value,name=nw?$('aN').value.trim():'';if(!pwOk()){msg("Passwords don't match.",1);$('aP2').focus();return}
-    if(nw){const g=A.ageCheck($('aG').value);if(g==='bad'){msg('Type your age as a number.',1);$('aG').focus();return}if(g==='young'){draw();return}}
+    if(nw){const g=A.ageCheck($('aG').value);if(g==='none'){msg('Pick your age first.',1);$('aG').focus();return}if(g==='young'){draw();return}}
     if(nw){const r=await A.checkName(SB,name);if(r!=='ok'){msg(A.nameMsg(r),1);$('aN').focus();return}}
     b.disabled=true;msg(nw?'Creating your account…':'Signing in…');
     let r;try{r=nw?await SB.auth.signUp({email,password,options:{emailRedirectTo:location.origin+'/',data:{username:name}}}):await SB.auth.signInWithPassword({email,password})}catch(x){r={error:x}}b.disabled=false;pwOk();
