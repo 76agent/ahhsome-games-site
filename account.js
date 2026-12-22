@@ -28,16 +28,17 @@
       a.addEventListener('input',chk);b.addEventListener('input',chk);chk();return chk},
     /* changing a password always goes through email: we send a link, and the new password is picked after opening it */
     async sendReset(c,email){const {error}=await c.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/'});return error||null},
-    /* age check at sign-up: a plain question that doesn't hint at the cutoff. The answer is only checked on this device; it is never sent or saved.
-       If someone is too young, this device remembers that (not the age) for a day, so the form can't just be tried again with another number. */
+    /* age check at sign-up: a plain dropdown that doesn't hint at the cutoff. The answer is only checked on this device; it is never sent or saved.
+       If someone is too young, this device keeps the time they can try again (24 hours later, in ms), not the age. The games use the same key, so the wait counts everywhere. */
     AGE_MIN:13,AGE_KEY:'ahhsome-age-wait',
-    ageField(){return '<label>How old are you?<input id="aG" type="text" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" autocomplete="off" required title="Type your age as a number"></label>'},
+    ageField(){let o='<option value="" selected>Choose</option>';for(let i=1;i<100;i++)o+=`<option value="${i}">${i}</option>`;
+      return `<label>Pick your age<select id="aG" autocomplete="off">${o}<option value="100">100 or older</option></select></label>`},
     ageWait(){try{return Date.now()<(+localStorage.getItem(this.AGE_KEY)||0)}catch(e){return !!this._young}},
-    /* 'ok', 'bad' (not a real age) or 'young' */
-    ageCheck(v){v=String(v).trim();const n=+v;if(!/^\d{1,3}$/.test(v)||n<1||n>120)return 'bad';if(n>=this.AGE_MIN)return 'ok';
+    /* 'ok', 'none' (nothing picked) or 'young' (also when the wait already started, for example in another tab) */
+    ageCheck(v){if(this.ageWait())return 'young';const n=+v;if(!v||!(n>=1&&n<=100))return 'none';if(n>=this.AGE_MIN)return 'ok';
       this._young=true;try{localStorage.setItem(this.AGE_KEY,Date.now()+864e5)}catch(e){}return 'young'},
     youngHtml(){return `<h2 id="accH">You can still play!</h2><p>We can't make an account for you right now, but you don't need one. Every game is free to play without an account, and your progress saves on this device.</p><div class="row"><a class="go" href="/games/" style="text-decoration:none">See the games</a><button class="lnk" type="button" id="aSw">Back to sign in</button></div>`},
-    /* birthday: month and day only, never the year. It lives in its own table that nobody can read directly; these functions only reach the signed-in player's own.
+    /* birthday: only the month and day are saved. It lives in its own table that nobody can read directly; these functions only reach the signed-in player's own.
        get() gives {} or {m,d,can_change}. set() gives 'ok', 'signin', 'date', 'locked' (already changed once) or 'error'; set(c,null,null) removes it. */
     birthday:{
       async get(c){const {data,error}=await c.rpc('my_birthday');if(error)throw error;return data||{}},
