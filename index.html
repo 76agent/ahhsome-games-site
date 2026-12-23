@@ -73,22 +73,31 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero h1.iip::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.8) 50%,transparent 58%) 160% 0/250% 100% no-repeat;-webkit-mask:url(/img/iip-title.webp) center/100% 100% no-repeat;mask:url(/img/iip-title.webp) center/100% 100% no-repeat;mix-blend-mode:screen;animation:iipShine 14s ease-in-out infinite}
 /* one slow sweep (about 3 seconds) every 14 seconds */
 @keyframes iipShine{0%,77%{background-position:160% 0}100%{background-position:-60% 0}}
-/* worn treasure-map look, only for the Idle Plunder feature (another featured game gets the plain hero) */
-.hero.map-iip{position:relative;isolation:isolate;margin-top:6px;padding-block:58px 64px;
-  --ink:#3a2410;--muted:#5e4426;--sea:#80501a;--sea-soft:rgba(128,80,26,.13);--line:#b48a52;--card:#f6e8c6;--shadow:rgba(60,32,6,.35);color:var(--ink);
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .27 0 0 0 0 .07 0 0 0 1.1 -.48'/%3E%3C/filter%3E%3Crect width='900' height='600' filter='url(%23b)'/%3E%3C/svg%3E") center/900px 600px,radial-gradient(ellipse at 50% 45%,#f4e4bc 0,#ead29e 60%,#dcbb7c 100%);
-  box-shadow:inset 0 0 110px rgba(110,62,12,.55),inset 0 0 26px rgba(80,40,6,.45);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='14' viewBox='0 0 240 14'%3E%3Cpath d='M0 14 H240 V8 L226 4 L212 9 L197 3 L184 8 L170 2 L156 7 L143 4 L128 9 L114 2 L100 6 L86 3 L71 9 L58 4 L44 8 L30 2 L16 7 L0 4Z'/%3E%3C/svg%3E") top/240px 14px repeat-x,linear-gradient(#000,#000) center/100% calc(100% - 26px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='14' viewBox='0 0 240 14'%3E%3Cpath d='M0 0 H240 V6 L228 9 L214 5 L200 11 L186 7 L171 12 L158 6 L144 10 L129 5 L116 12 L101 7 L88 10 L73 4 L60 11 L45 6 L31 12 L18 7 L0 10Z'/%3E%3C/svg%3E") bottom/240px 14px repeat-x;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='14' viewBox='0 0 240 14'%3E%3Cpath d='M0 14 H240 V8 L226 4 L212 9 L197 3 L184 8 L170 2 L156 7 L143 4 L128 9 L114 2 L100 6 L86 3 L71 9 L58 4 L44 8 L30 2 L16 7 L0 4Z'/%3E%3C/svg%3E") top/240px 14px repeat-x,linear-gradient(#000,#000) center/100% calc(100% - 26px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='14' viewBox='0 0 240 14'%3E%3Cpath d='M0 0 H240 V6 L228 9 L214 5 L200 11 L186 7 L171 12 L158 6 L144 10 L129 5 L116 12 L101 7 L88 10 L73 4 L60 11 L45 6 L31 12 L18 7 L0 10Z'/%3E%3C/svg%3E") bottom/240px 14px repeat-x}
-.hero.map-iip::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='90' viewBox='0 0 1400 90' fill='none'%3E%3Cpath d='M-20 60 C 180 30 300 80 460 58 S 760 20 930 46 S 1150 76 1300 52' stroke='%237a4a14' stroke-width='3' stroke-dasharray='2 13' stroke-linecap='round' opacity='.5'/%3E%3Cpath d='M1312 42 l18 18 m0 -18 l-18 18' stroke='%23a3261c' stroke-width='5' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") center bottom 14px/max(1400px,100%) 90px no-repeat,repeating-linear-gradient(90deg,transparent 0 179px,rgba(122,74,20,.08) 179px 180px),repeating-linear-gradient(0deg,transparent 0 179px,rgba(122,74,20,.08) 179px 180px),
-  linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,248,225,.35) 50%,rgba(90,50,10,.12) calc(50% + 2px),transparent calc(50% + 6px)),
-  linear-gradient(180deg,transparent calc(50% - 1px),rgba(255,248,225,.3) 50%,rgba(90,50,10,.1) calc(50% + 2px),transparent calc(50% + 6px))}
-.hero.map-iip .eyebrow i{background:#a3261c;box-shadow:0 0 0 4px rgba(163,38,28,.2)}
-.hero.map-iip .tag{border:1px solid rgba(128,80,26,.28)}
-.hero.map-iip .ghost{background:rgba(255,248,225,.35)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.map-iip{filter:brightness(.88) saturate(1.05)}}
-:root[data-theme="dark"] .hero.map-iip{filter:brightness(.88) saturate(1.05)}
-@media (max-width:560px){.hero.map-iip{padding-block:40px 48px}}
+/* Idle Plunder's own sea, only for the Idle Plunder feature (another featured game gets the plain hero) */
+.hero.sea-iip{position:relative;isolation:isolate;overflow:hidden;padding-block:92px 72px;
+  --ink:#24140b;--muted:#24140b;--sea:#4a2508;--sea-soft:#fff6dc;--line:#24140b;--card:#fff6dc;--shadow:rgba(8,66,74,.35);color:var(--ink);
+  --sea-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='none' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M123 70h0M170 137h0M172 91h0M38 99h0M4 97h0M125 72h0M166 209h0M119 178h0M223 155h0M60 144h0M2 171h0M161 39h0M114 96h0M43 88h0M233 55h0M17 149h0M211 53h0M21 133h0M177 211h0M88 176h0M105 206h0M217 24h0M6 237h0M17 211h0M236 171h0M132 59h0M25 110h0M115 30h0M171 110h0M36 140h0M82 227h0M161 144h0M43 180h0M228 15h0M144 45h0M131 210h0M23 104h0M157 109h0M173 154h0M122 124h0M157 100h0M140 9h0M166 187h0M23 51h0M203 171h0M68 93h0M94 223h0M178 100h0M174 81h0M31 66h0M62 87h0M95 97h0M132 148h0M209 197h0M130 47h0M9 99h0M212 221h0M112 10h0M134 8h0M58 174h0M111 13h0M101 54h0M199 157h0M28 194h0M142 58h0M47 21h0M180 72h0M11 112h0M72 129h0M90 156h0M165 187h0M15 133h0M119 96h0M55 88h0M74 118h0M123 180h0M221 125h0M63 44h0M120 238h0M142 95h0M48 50h0M198 193h0M58 235h0M157 3h0M70 236h0M199 207h0M89 47h0M63 205h0M4 130h0M12 65h0' stroke='%2396621e' stroke-opacity='.13'/%3E%3Cpath d='M160 31h0M94 141h0M130 41h0M8 84h0M227 203h0M173 214h0M73 165h0M32 60h0M202 136h0M130 124h0M127 162h0M92 69h0M177 115h0M230 191h0M43 116h0M76 159h0M225 13h0M73 86h0M222 133h0M165 180h0M115 182h0M204 56h0M189 74h0M135 67h0M9 176h0M2 179h0M8 35h0M144 228h0M70 109h0M37 63h0M53 113h0M122 17h0M145 147h0M161 186h0M237 68h0M196 12h0M108 112h0M152 25h0M232 105h0M204 52h0M150 144h0M90 96h0M165 190h0M100 146h0M43 6h0M178 183h0M41 233h0M9 206h0M11 231h0M20 235h0M108 138h0M53 204h0M99 204h0M27 183h0M92 50h0M81 71h0M205 178h0M177 140h0M127 161h0M158 33h0' stroke='%23fff7de' stroke-opacity='.25'/%3E%3C/g%3E%3C/svg%3E");
+  --sea-glow:linear-gradient(rgba(239,228,178,.6) 34px,rgba(239,228,178,.32) 70px,rgba(239,228,178,.1) 115px,rgba(239,228,178,0) 150px);
+  /* the still picture: beach, waves and twinkles. It shows until the script starts, or without JavaScript */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='60' viewBox='0 0 900 60' preserveAspectRatio='none'%3E%3Cpath d='M0 43.1L20 45.1L40 44.7L60 41.8L80 38.0L100 35.2L120 34.4L140 34.6L160 34.4L180 32.9L200 30.9L220 29.6L240 30.1L260 31.8L280 33.0L300 32.3L320 29.9L340 27.5L360 26.6L380 28.0L400 30.4L420 32.5L440 33.6L460 34.4L480 36.4L500 39.9L520 44.1L540 47.0L560 46.9L580 44.2L600 40.3L620 36.8L640 34.3L660 31.9L680 28.4L700 24.1L720 20.4L740 19.1L760 21.1L780 25.3L800 29.8L820 33.0L840 35.1L860 37.1L880 39.9L900 43.1' fill='none' stroke='%23fff' stroke-opacity='.35' stroke-width='11'/%3E%3Cpath d='M0 43.1L20 45.1L40 44.7L60 41.8L80 38.0L100 35.2L120 34.4L140 34.6L160 34.4L180 32.9L200 30.9L220 29.6L240 30.1L260 31.8L280 33.0L300 32.3L320 29.9L340 27.5L360 26.6L380 28.0L400 30.4L420 32.5L440 33.6L460 34.4L480 36.4L500 39.9L520 44.1L540 47.0L560 46.9L580 44.2L600 40.3L620 36.8L640 34.3L660 31.9L680 28.4L700 24.1L720 20.4L740 19.1L760 21.1L780 25.3L800 29.8L820 33.0L840 35.1L860 37.1L880 39.9L900 43.1' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='6'/%3E%3Cpath d='M0 43.1L20 45.1L40 44.7L60 41.8L80 38.0L100 35.2L120 34.4L140 34.6L160 34.4L180 32.9L200 30.9L220 29.6L240 30.1L260 31.8L280 33.0L300 32.3L320 29.9L340 27.5L360 26.6L380 28.0L400 30.4L420 32.5L440 33.6L460 34.4L480 36.4L500 39.9L520 44.1L540 47.0L560 46.9L580 44.2L600 40.3L620 36.8L640 34.3L660 31.9L680 28.4L700 24.1L720 20.4L740 19.1L760 21.1L780 25.3L800 29.8L820 33.0L840 35.1L860 37.1L880 39.9L900 43.1V0H0Z' fill='%23f6d891'/%3E%3C/svg%3E") 0 0/var(--sea-curve,900px) 60px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='420'%3E%3Cpath d='M123.5 290.7A5.1 5.1 0 0 1 132.5 290.7M320.8 375.4A5.8 5.8 0 0 1 331.2 375.4M362.2 218.6A5.4 5.4 0 0 1 371.8 218.6M312.5 142.7A5.1 5.1 0 0 1 321.5 142.7M50.2 225.1A6.5 6.5 0 0 1 61.8 225.1M196.7 182.3A6.0 6.0 0 0 1 207.3 182.3M56.4 367.2A6.3 6.3 0 0 1 67.6 367.2M184.7 89.3A5.9 5.9 0 0 1 195.3 89.3M364.6 62.8A7.2 7.2 0 0 1 377.4 62.8M172 372.4A7.9 7.9 0 0 1 186 372.4M102.4 31.2A8.5 8.5 0 0 1 117.6 31.2M268.7 253.3A8.2 8.2 0 0 1 283.3 253.3M249.7 42.3A6.0 6.0 0 0 1 260.3 42.3' fill='none' stroke='%23fff' stroke-opacity='.42' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M445 132q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4M46 70q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4M416 271q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4M88 144q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4M451 353q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4M448 20q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4M268 323q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4' fill='%23fff' fill-opacity='.6'/%3E%3C/svg%3E") 50% 60px/480px 420px,var(--sea-glow),var(--sea-grain),#82d7be}
+.hero.sea-iip.sea-live{background:var(--sea-glow),var(--sea-grain),#82d7be}
+.sea-cv{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:none}
+.sea-live .sea-cv{display:block}
+/* dark mode: only the sea gets a little darker, the words stay as they are */
+.hero.sea-iip::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.sea-iip::before{background:rgba(4,40,52,.14)}}
+:root[data-theme="dark"] .hero.sea-iip::before{background:rgba(4,40,52,.14)}
+.hero.sea-iip .eyebrow i{background:#b3261e;box-shadow:0 0 0 4px rgba(179,38,30,.22)}
+.hero.sea-iip .lede{font-weight:500}
+/* the logo's shine blends only with the logo, and rests while the section is off screen */
+.hero.sea-iip h1.iip{isolation:isolate}
+.hero.sea-iip.sea-off h1.iip::after{animation-play-state:paused}
+.hero.sea-iip .tag{border:1.5px solid #24140b;color:#24140b}
+.hero.sea-iip .ghost{background:#fff6dc}
+.hero.sea-iip .ghost:hover{background:#fff}
+@media (max-width:560px){.hero.sea-iip{padding-block:76px 56px}}
+/* wide screens: the shore is stretched, for long gentle curves like on a phone */
+@media (min-width:861px){.hero.sea-iip{--sea-curve:2160px}}
 @media (prefers-reduced-motion:reduce){.hero h1.iip::after{animation:none}}
 
 .hero p.lede{font-size:18px;color:var(--muted);max-width:30em;margin:0 0 22px}
@@ -102,16 +111,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
 .tag{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--sea-soft);color:var(--sea)}
 .shot{position:relative}
-.shot .frame{border-radius:18px;overflow:hidden;border:4px solid var(--card);box-shadow:0 18px 40px var(--shadow);transform:rotate(1.2deg);background:#17401f}
+.shot .frame{transform:rotate(1.2deg);aspect-ratio:1200/890}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:1200/840;object-fit:cover}
 .slides{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .slides img{-webkit-user-drag:none;pointer-events:none}
-.slides img:not(:first-child){position:absolute;inset:0;height:100%}
+.slides img,.slides::before{position:absolute;left:4.58%;top:6.97%;width:91.17%;height:86.07%}
+.slides::before{content:"";background:#2a8a99}
+.slides::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(/img/iip-frame.webp) center/100% 100% no-repeat;filter:drop-shadow(5px 12px 14px var(--shadow))}
 .slides img{opacity:0;transition:opacity .8s ease}
 .slides img.on{opacity:1}
-.slides .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
-.slides .dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:pointer}
-.slides .dots button[aria-current="true"]{background:#fff;width:22px;border-radius:999px}
+.slides .dots{position:absolute;left:0;right:0;z-index:1;bottom:4.3%;transform:translateY(50%);display:flex;justify-content:center;gap:6px}
+.slides .dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(56,18,0,.5);cursor:pointer}
+.slides .dots button[aria-current="true"]{background:#381200;width:22px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){.slides img{transition:none}}
 
 .coin{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 35%,#ffe9a3,#e2a91c 58%,#8f6d2f);box-shadow:0 0 0 2px #6b4c12 inset}
@@ -265,7 +276,7 @@ footer .fmail:hover{text-decoration:underline}
 
 <main id="top">
   <section class="cont" id="cont" aria-label="Continue playing" hidden></section>
-  <section class="hero map-iip">
+  <section class="hero sea-iip">
     <div class="wrap">
       <div>
         <span class="eyebrow"><i></i>Featured game &middot; Open beta</span>
@@ -278,7 +289,7 @@ footer .fmail:hover{text-decoration:underline}
         <div class="tags"><span class="tag">Idle</span><span class="tag">Pirates</span><span class="tag">Multiplayer</span><span class="tag">Free to play</span><span class="tag">Phone and computer</span></div>
       </div>
       <div class="shot">
-        <div class="frame slides" id="heroSlides"><img src="/img/iip-cover.webp" srcset="/img/iip-cover-800.webp 800w, /img/iip-cover.webp 1200w" sizes="(max-width:820px) 94vw, 640px" fetchpriority="high" alt="Idle Plunder: Ol' Fishbone holds up a gold IP coin beside treasure chests on a tropical island, with a pirate ship and kraken tentacles in the sea" width="1200" height="840" class="on"><img data-src="/img/iip-s1.webp" data-srcset="/img/iip-s1-800.webp 800w, /img/iip-s1.webp 1200w" sizes="(max-width:820px) 94vw, 640px" alt="Idle Plunder screenshot: a Tropic Isle with sharks, a flock of parrots and a crimson ship" width="1200" height="840" decoding="async"><img data-src="/img/iip-s4.webp" data-srcset="/img/iip-s4-800.webp 800w, /img/iip-s4.webp 1200w" sizes="(max-width:820px) 94vw, 640px" alt="Idle Plunder screenshot: Blossom Bay with cherry blossom trees, a flock of flamingos, a kraken and a pink ship" width="1200" height="840" decoding="async"><img data-src="/img/iip-f1.webp" data-srcset="/img/iip-f1-800.webp 800w, /img/iip-f1.webp 1200w" sizes="(max-width:820px) 94vw, 640px" alt="Idle Plunder screenshot: the Ship tab with upgrades for looters and crew" width="1200" height="840" decoding="async"><img data-src="/img/iip-f2.webp" data-srcset="/img/iip-f2-800.webp 800w, /img/iip-f2.webp 1200w" sizes="(max-width:820px) 94vw, 640px" alt="Idle Plunder screenshot: the Skins tab with ship and island skins" width="1200" height="840" decoding="async"><img data-src="/img/iip-f3.webp" data-srcset="/img/iip-f3-800.webp 800w, /img/iip-f3.webp 1200w" sizes="(max-width:820px) 94vw, 640px" alt="Idle Plunder screenshot: the Skills tab" width="1200" height="840" decoding="async"><div class="dots" role="group" aria-label="Pictures"><button type="button" aria-label="Show picture 1" aria-current="true"></button><button type="button" aria-label="Show picture 2" aria-current="false"></button><button type="button" aria-label="Show picture 3" aria-current="false"></button><button type="button" aria-label="Show picture 4" aria-current="false"></button><button type="button" aria-label="Show picture 5" aria-current="false"></button><button type="button" aria-label="Show picture 6" aria-current="false"></button></div></div>
+        <div class="frame slides" id="heroSlides"><img src="/img/iip-cover-scene.webp" srcset="/img/iip-cover-scene-800.webp 800w, /img/iip-cover-scene.webp 1200w" sizes="(max-width:820px) 94vw, 640px" fetchpriority="high" alt="Idle Plunder: a pirate ship sails between tropical islands with parrots, fish and a shark" width="1200" height="840" class="on"><img data-src="/img/iip-s1.webp" data-srcset="/img/iip-s1-800.webp 800w, /img/iip-s1.webp 1200w" sizes="(max-width:820px) 94vw, 640px" alt="Idle Plunder screenshot: a Tropic Isle with sharks, a flock of parrots and a crimson ship" width="1200" height="840" decoding="async"><img data-src="/img/iip-s4.webp" data-srcset="/img/iip-s4-800.webp 800w, /img/iip-s4.webp 1200w" sizes="(max-width:820px) 94vw, 640px" alt="Idle Plunder screenshot: Blossom Bay with cherry blossom trees, a flock of flamingos, a kraken and a pink ship" width="1200" height="840" decoding="async"><img data-src="/img/iip-f1.webp" data-srcset="/img/iip-f1-800.webp 800w, /img/iip-f1.webp 1200w" sizes="(max-width:820px) 94vw, 640px" alt="Idle Plunder screenshot: the Ship tab with upgrades for looters and crew" width="1200" height="840" decoding="async"><img data-src="/img/iip-f2.webp" data-srcset="/img/iip-f2-800.webp 800w, /img/iip-f2.webp 1200w" sizes="(max-width:820px) 94vw, 640px" alt="Idle Plunder screenshot: the Skins tab with ship and island skins" width="1200" height="840" decoding="async"><img data-src="/img/iip-f3.webp" data-srcset="/img/iip-f3-800.webp 800w, /img/iip-f3.webp 1200w" sizes="(max-width:820px) 94vw, 640px" alt="Idle Plunder screenshot: the Skills tab" width="1200" height="840" decoding="async"><div class="dots" role="group" aria-label="Pictures"><button type="button" aria-label="Show picture 1" aria-current="true"></button><button type="button" aria-label="Show picture 2" aria-current="false"></button><button type="button" aria-label="Show picture 3" aria-current="false"></button><button type="button" aria-label="Show picture 4" aria-current="false"></button><button type="button" aria-label="Show picture 5" aria-current="false"></button><button type="button" aria-label="Show picture 6" aria-current="false"></button></div></div>
       </div>
     </div>
   </section>
@@ -415,6 +426,108 @@ async function draw(){
     U=r.data.user;await loadName();if(nw&&!NAME){const s2=await A.setName(SB,U.id,name);if(s2==='ok')NAME=name}setBtn();mode=NAME?'me':'name';draw()}}
 A.client().then(async c=>{SB=c;c.auth.onAuthStateChange((ev,ses)=>setTimeout(async()=>{const nu=ses&&ses.user||null;const changed=(nu&&nu.id)!==(U&&U.id);U=nu;if(changed)await loadName();setBtn();if(ev==='PASSWORD_RECOVERY')open('reset');else if(dlg.open&&changed)draw()},0));
   const {data}=await c.auth.getSession();U=data&&data.session&&data.session.user||null;await loadName();setBtn();if(dlg.open)draw();else if(WANT)open(U?(NAME?'me':'name'):WANT)}).catch(()=>{btn.hidden=true});
+})();
+</script>
+<script>
+/* Idle Plunder's own sea behind the featured game: waves that fade in and out, sun twinkles, foam that rolls up
+   the little beach at the top, one shark that swims around under the water, and a pair of macaws that fly by now and then.
+   The water color, sand glow and grain are plain CSS (.sea-iip). This only draws what moves, about 30 times a second, and it stops when the section
+   is off screen or the tab is hidden. With reduced motion on, it draws one still picture. Without JavaScript, the still picture in the CSS shows instead. */
+(function(){
+  /* the game's own art in one small picture: two macaws in three wing positions, and the shark with its tail fin, already tinted by the water */
+  var LIFE='data:image/webp;base64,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';
+  var hero=document.querySelector('.hero.sea-iip');
+  if(!hero||!window.ResizeObserver||!window.IntersectionObserver)return;
+  var cv=document.createElement('canvas'),c=cv.getContext('2d');
+  if(!c)return;
+  cv.className='sea-cv';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
+  var TAU=Math.PI*2,calm=matchMedia('(prefers-reduced-motion: reduce)'),W=0,H=0,D=1,beachPts=[],text=null,grain=null,waves=[],seen=false,raf=0,last=0,
+    art=null,dark=null,pose=null,fish=null,shot=null,small=false;
+  function rnd(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  /* the beach's edge, the same curve as the still picture. On wide screens it's stretched sideways, so its curves stay as long and gentle as on a phone */
+  function edge(x){var a=x/900*TAU;return 34+8*Math.sin(a*2+.6)+5*Math.sin(a*3+2)+2*Math.sin(a*7)}
+  /* the beach: a row of points, each at its own place in the wave, so the foam never moves all at once */
+  function shore(){var n=Math.ceil(W/8)+3,k=matchMedia('(min-width:861px)').matches?2.4:1,p=[],i,x,q;for(i=0;i<n;i++){x=(i-1)*8;q=x/k;p.push({x:x,y:edge(q),h:.2*Math.sin(q/71+1)+.17*Math.sin(q/131+2.2)+q/900+20,b:.6*Math.sin(q/26+1)+.4*Math.sin(q/14+2)})}return p}
+  function sandGrain(){var t=document.createElement('canvas'),N=240,x,r=rnd(7341);t.width=t.height=N*D;x=t.getContext('2d');x.scale(D,D);
+    [['rgba(150,98,30,.26)',260],['rgba(255,247,222,.5)',150]].forEach(function(g){x.fillStyle=g[0];for(var i=0;i<g[1];i++){x.beginPath();x.arc(2+r()*(N-4),2+r()*(N-4),.6+r()*.37,0,TAU);x.fill()}});
+    var p=c.createPattern(t,'repeat');if(p.setTransform)p.setTransform(new DOMMatrix().scale(1/D));return p}
+  function size(){
+    var b=hero.getBoundingClientRect(),w=Math.round(b.width),d=Math.min(w<=560?1.5:2,window.devicePixelRatio||1),h=Math.round(b.height),i,r,q;
+    if(!w||!h||(w===W&&h===H&&d===D))return;
+    W=w;H=h;D=d;cv.width=W*D;cv.height=H*D;grain=sandGrain();beachPts=shore();swim();
+    r=rnd(38);waves=[];for(i=Math.round(W*H/11000);i>0;i--)waves.push({ph:r()*TAU,s:.6+r()*.8});
+    q=hero.querySelector('.wrap > div');if(q){q=q.getBoundingClientRect();text=[q.left-b.left-8,q.top-b.top-8,q.right-b.left+8,q.bottom-b.top+8]}
+    redraw()}
+  /* birds and shark. Sunlight comes from the top left, so every shadow falls to the lower right */
+  function canvas(w,h){var o=document.createElement('canvas');o.width=w;o.height=h;return o}
+  /* cuts a piece out of the picture, which is saved at 85% size */
+  function piece(o,im,x,y,w,h,dx,dy){o.drawImage(im,x*.85,y*.85,w*.85,h*.85,dx,dy,w,h)}
+  function shadeOf(im,o){var x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='copy';x.drawImage(im,0,0,o.width,o.height);x.globalCompositeOperation='source-in';x.fillStyle='#0a4650';x.fillRect(0,0,o.width,o.height);return o}
+  /* where the shark starts: in open water, head toward the lower left. From there it swims wherever it likes */
+  function swim(){small=W<=560;var b=hero.getBoundingClientRect(),s=hero.querySelector('.shot'),k=hero.querySelector('.cta'),R,p;if(!s||!k)return;s=s.getBoundingClientRect();k=k.getBoundingClientRect();
+    shot=[s.left-b.left+70,s.top-b.top+70,s.right-b.left-70,s.bottom-b.top-70];
+    if(s.top>k.bottom)p=[W-(small?62:120),k.top-b.top+k.height/2];else{R=s.right-b.left;p=W-R<70?[s.left-b.left-36,s.bottom-b.top-30]:[(R+W)/2,s.top-b.top+s.height*.25]}
+    if(!fish||calm.matches)fish={x:p[0],y:p[1],h:2.36,w:0,t:0,a:Math.random()*9,b:Math.random()*9};
+    else{fish.x=Math.min(W-40,fish.x);fish.y=Math.min(H-40,fish.y)}}
+  /* a calm, wandering swim. Near an edge it turns back toward the middle, always in a smooth curve */
+  function roam(t){var f=fish,dt=Math.min(.1,Math.max(0,t-f.t)),x=f.x+Math.cos(f.h)*70,y=f.y+Math.sin(f.h)*70,want=.22*Math.sin(t*.31+f.a)+.2*Math.sin(t*.17+f.b);f.t=t;if(calm.matches)return;
+    if(x<30||x>W-30||y<80||y>H-30){var g=turn(f.h,Math.atan2(H*.55-f.y,W/2-f.x));want=(Math.abs(g)>2.8?(f.w<0?-1:1):g<0?-1:1)*.6}
+    f.w+=(want-f.w)*Math.min(1,dt*1.6);f.h+=f.w*dt;f.x+=Math.cos(f.h)*26*dt;f.y+=Math.sin(f.h)*26*dt}
+  function turn(a,b){return Math.atan2(Math.sin(b-a),Math.cos(b-a))}
+  function shark(t){
+    if(!fish)return;roam(t);var b=fish,h=b.h,bend=b.w*1.5;if(b.x>shot[0]&&b.x<shot[2]&&b.y>shot[1]&&b.y<shot[3])return;/* hidden behind the picture */
+    var k=small?.6:.9;if(!pose||pose[0].width!==300*k)pose=[canvas(300*k,260*k),canvas(75,65)];/* small on purpose: less work, and the shadow comes out soft */
+    var x=pose[0].getContext('2d'),N=16,w=222/N,IH=105,PX=129,KB=Math.max(-1,Math.min(1,bend*1.1))/PX,i,s=small?.36:.5,
+      off=function(u){return Math.sin(t*4.4-u*3.2)*9*Math.pow(1-u,1.6)},
+      spot=function(c){var q=PX-c;if(q<=0||Math.abs(KB)<1e-4)return[c,0,0];q*=KB;return[PX-Math.sin(q)/KB,(1-Math.cos(q))/KB,-q]};
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,300*k,260*k);x.imageSmoothingQuality='high';
+    for(i=0;i<N;i++){var u=(i+.5)/N,p=spot((i+.5)*w),l=Math.max(0,i*w-1),r=Math.min(222,(i+1)*w+1);x.setTransform(k,0,0,k,k*(39+p[0]),k*(130+p[1]+off(u)));x.rotate(p[2]);piece(x,art,289+l,0,r-l,IH,l-(i+.5)*w,-IH/2)}
+    /* the upright tail fin follows the tail a little late */
+    var T=spot(31),v=t*4.4-.45;x.setTransform(k,0,0,k,k*(39+T[0]),k*(130+T[1]+off(.14)));x.rotate(T[2]+Math.cos(v-.9)*.16);x.transform(1,0,0,.12+.3*Math.abs(Math.cos(v-.9)),0,0);piece(x,art,289,118,60,78,-60,-44);
+    shadeOf(pose[0],pose[1]);
+    c.save();c.globalAlpha=.17;c.translate(b.x+9,b.y+14);c.rotate(h);c.scale(s,s);c.drawImage(pose[1],-150,-130,300,260);c.restore();
+    c.save();c.globalAlpha=.55+.37*clear(b.x,b.y);c.translate(b.x,b.y);c.rotate(h);c.scale(s,s);c.drawImage(pose[0],-150,-130,300,260);c.restore()}
+  /* 0 behind the words, 1 away from them, with a soft change between */
+  function clear(x,y){if(!text)return 1;return Math.max(0,Math.min(1,Math.max(text[0]-x,x-text[2],text[1]-y,y-text[3])/40))}
+  /* the pair of macaws: every 24 seconds or so they fly over together, each time from another side and at another angle */
+  function birds(t,still){
+    var n=Math.floor(t/24),r=rnd(n*131+7),e=t-n*24-(n?r()*4:0),h=n?n*2.4+.15+r()*.6:.12,tx=n?W*(.25+r()*.5):W*(small?.62:.45),ty=n?H*(.2+r()*.5):small?42:62,C=Math.cos(h),S=Math.sin(h),L=small?40:50,z=L/96,i,
+      far=Math.min(C>0?tx/C:C<0?(tx-W)/C:1e9,S>0?ty/S:S<0?(ty-H)/S:1e9)+L*.7,d=still?0:e*(small?62:92)-far;
+    if(e<0||d>W+H)return;
+    [1,0].forEach(function(pass){for(i=0;i<2;i++){
+      var u=d-i*L*1.25,q=t+i*1.9,v=(i?L*.4:-L*.1)+Math.sin(u/170)*6+Math.sin(q*.9)*2,x=tx+C*u-S*v,y=ty+S*u+C*v,g=(q*.42)%1,f=still||g>.36?0:[1,2,1,0][Math.floor(g/.09)],hh=i?121:142;
+      if(x<-90||x>W+90||y<-90||y>H+90)continue;
+      c.save();c.globalAlpha=pass?.13:.5+.5*clear(x,y);c.translate(x+(pass?20:0),y+(pass?30:0));c.rotate(h+Math.cos(u/170)*.035);c.scale(z,z);piece(c,pass?dark:art,f*96,i?143:0,96,hh,-48,-hh/2);c.restore()}})}
+  /* waves are fainter behind the words, so the text stays easy to read */
+  function faint(x,y){return text&&x>text[0]&&x<text[2]&&y>text[1]&&y<text[3]?.35:1}
+  function line(p,k,add,back){for(var j=0;j<p.length;j++){var q=p[back?p.length-1-j:j];c.lineTo(q.x,q.y+q[k]+add)}}
+  function band(p,k1,a1,k2,a2,col){c.fillStyle=col;c.beginPath();line(p,k1,a1);line(p,k2,a2,true);c.closePath();c.fill()}
+  function beach(p,t){
+    var U=.4;
+    p.forEach(function(q){var u=t/7.5+q.h,a=u-Math.floor(u),w=a<U?.5-.5*Math.cos(Math.PI*a/U):.5+.5*Math.cos(Math.PI*(a-U)/(1-U)),r=11*(1+.16*q.b),z=a<U?a+1:a,dry=z<U+.95?.5+.5*Math.cos(Math.PI*(z-U)/.95):0;
+      q.f=1.4-w*r+(1-w)*.7*q.b;q.s=q.f+3.3+2*w+.5*q.b;q.w=1.4-Math.max(w,dry)*r});
+    [['#f6d891'],[grain]].forEach(function(f){c.fillStyle=f[0];c.beginPath();c.moveTo(p[0].x,-2);line(p,'f',.5);c.lineTo(p[p.length-1].x,-2);c.closePath();c.fill()});
+    band(p,'w',0,'f',.5,'rgba(96,62,20,.17)');
+    [[4,.16],[2,.32],[0,.55]].forEach(function(l){band(p,'f',0,'s',l[0],'rgba(255,255,255,'+l[1]+')')})}
+  function draw(t){
+    c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
+    if(art)shark(t);
+    c.lineWidth=2.2;c.lineCap='round';c.strokeStyle='rgba(255,255,255,.6)';
+    waves.forEach(function(q,i){var u=t/10+q.ph/TAU,n=Math.floor(u),e=(u-n)*10,r=rnd(n*7919+i*104729+13),x=r()*W+e*3*q.s,y=62+r()*(H-76)+Math.sin(t*.8+q.ph)*2.5,a=Math.min(1,e/1.5,(10-e)/2.5),g=Math.sin(t*2.1+q.ph*3),l=Math.sin(t*1.7+q.ph)*.05;
+      if(a<=0)return;c.globalAlpha=a*faint(x,y);c.beginPath();c.arc(x,y+g*.4,7*q.s*(1+.05*g),Math.PI*(1.15+l),Math.PI*(1.85+l));c.stroke()});
+    c.fillStyle='rgba(255,255,255,.7)';
+    waves.forEach(function(q,i){var u=t/3.4+i*.61,n=Math.floor(u),r=rnd(n*331+i*977+5),x=r()*W,y=60+r()*(H-70),z=2.4*Math.sin((u-n)*Math.PI),k=z*1.8;
+      if(z<.4)return;c.globalAlpha=faint(x,y);c.beginPath();c.moveTo(x,y-k);c.quadraticCurveTo(x,y,x+k,y);c.quadraticCurveTo(x,y,x,y+k);c.quadraticCurveTo(x,y,x-k,y);c.quadraticCurveTo(x,y,x,y-k);c.fill()});
+    c.globalAlpha=1;beach(beachPts,t);if(art)birds(t,calm.matches)}
+  /* one picture right away, also the still one for reduced motion */
+  function redraw(){if(W)draw(calm.matches?4:performance.now()/1000)}
+  function tick(now){if(calm.matches){raf=0;redraw();return}raf=requestAnimationFrame(tick);if(now-last<30)return;last=now;draw(now/1000)}
+  function go(){var on=seen&&!document.hidden&&!calm.matches;hero.classList.toggle('sea-live',W>0);if(on&&!raf)raf=requestAnimationFrame(tick);else if(!on&&raf){cancelAnimationFrame(raf);raf=0}if(calm.matches)redraw()}
+  var im=new Image();im.onload=function(){dark=shadeOf(im,canvas(im.width,im.height));art=im;redraw()};im.src=LIFE;
+  new ResizeObserver(function(){size();go()}).observe(hero);
+  new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;hero.classList.toggle('sea-off',!seen);go()}).observe(hero);
+  document.addEventListener('visibilitychange',go);
+  if(calm.addEventListener)calm.addEventListener('change',go);
 })();
 </script>
 

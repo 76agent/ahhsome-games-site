@@ -17,7 +17,7 @@ var AHHL=p=>p;
 window.AHH_GAMES=[
   {id:'idleplunder',title:'Idle Plunder',pop:100,rec:100,added:'2026-11-01',page:AHHL('/games/idle-plunder/'),
    progress:s=>s&&s.level?{line:`Isle ${s.level} \u00b7 Level ${(s.prestiges||0)+1}`,t:s.t}:null,
-   soon:false,beta:true,href:'/idleplunder/',img:AHHB+'img/iip-cover-800.webp',alt:'Idle Plunder cover: Ol\' Fishbone with a gold coin and treasure chests on a tropical island',
+   soon:false,beta:true,href:'/idleplunder/',img:AHHB+'img/iip-cover-card-frame.webp',framed:true,alt:'Idle Plunder cover: a pirate ship sailing between tropical islands, inside a gold frame',
    blurb:'A pirate adventure: raid islands for treasure, upgrade your ship and sail with other players.',saveKey:'plunder-isles-v1',
    about:['Sail around tropical islands with your pirate crew, send them ashore to grab the treasure and outlast the castle guns. Your ship keeps raiding while you are away, so there is always loot waiting when you come back.',
      'Level up as you loot, then prestige for big permanent boosts and start a stronger voyage. Make the game your own with ship skins, island skins and decorations like string lights, sandcastles and sea life.',
@@ -52,7 +52,7 @@ function sorted(by){const list=GAMES.slice();
 
 function card(g){const p=prog(g);
   const pr=p?`<div class="progress">Your progress: ${p.line}${p.t?` &middot; played ${ago(p.t)}`:''}</div>`:'';
-  return `<article class="game"><div class="thumb">${g.page?`<a href="${g.page}" tabindex="-1" aria-hidden="true">`:''}<img src="${g.img}" alt="${g.alt}" loading="lazy">${g.page?'</a>':''}<span class="status">${g.soon?'Coming soon':g.beta?'Open beta':'Play now'}</span></div>
+  return `<article class="game"><div class="thumb"${g.framed?' style="background:none;aspect-ratio:auto;padding:8px 8px 0"':''}>${g.page?`<a href="${g.page}" tabindex="-1" aria-hidden="true">`:''}<img src="${g.img}" alt="${g.alt}"${g.framed?' width="800" height="500" style="height:auto;transform:none"':''} loading="lazy">${g.page?'</a>':''}<span class="status"${g.framed?' style="top:30px;left:30px"':''}>${g.soon?'Coming soon':g.beta?'Open beta':'Play now'}</span></div>
     <div class="body"><h3>${g.page?`<a href="${g.page}">${g.title}</a>`:g.title}</h3><p>${g.blurb}</p>${g.soon?'':pr+`<div class="gbtns"><a class="play" href="${g.href}" data-game="${g.id}">${p?'Continue':'Play now'}</a><button type="button" class="ginfo" data-g="${g.id}" aria-label="About ${g.title}: screenshots and description"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.6v6.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.2" r="1.5" fill="currentColor"/></svg>Info</button></div>`}</div></article>`}
 
 /* draw games into a grid. by = sort order, max = how many to show (home page shows a few) */
