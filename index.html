@@ -83,8 +83,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero.sea-iip.sea-live{background:var(--sea-glow),var(--sea-grain),#82d7be}
 .sea-cv{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:none}
 .sea-live .sea-cv{display:block}
-/* the birds fly above the water: their own layer, over the dark mode shade and still behind the words */
-.sea-cv.sea-air{z-index:-1}
+/* the birds fly in front of everything in this section. Clicks and taps go through them (pointer-events:none above) */
+.sea-cv.sea-air{z-index:2}
 /* dark mode: only the sea gets a little darker, the words stay as they are */
 .hero.sea-iip::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero.sea-iip::before{background:rgba(4,40,52,.14)}}
@@ -492,7 +492,7 @@ A.client().then(async c=>{SB=c;c.auth.onAuthStateChange((ev,ses)=>setTimeout(asy
   /* 0 behind the words, 1 away from them, with a soft change between */
   function clear(x,y){if(!text)return 1;return Math.max(0,Math.min(1,Math.max(text[0]-x,x-text[2],text[1]-y,y-text[3])/40))}
   /* the pair of macaws: every 24 seconds or so they fly over together, each time from another side and at another angle.
-     They're above the water, so they keep their full color everywhere */
+     They're in front of the words, buttons and picture, always in full color */
   function birds(t,still){
     if(flew){sky.setTransform(1,0,0,1,0,0);sky.clearRect(0,0,air.width,air.height);flew=false}
     var n=Math.floor(t/24),r=rnd(n*131+7),e=t-n*24-(n?r()*4:0),h=n?n*2.4+.15+r()*.6:.12,tx=n?W*(.25+r()*.5):W*(small?.62:.45),ty=n?H*(.2+r()*.5):small?42:62,C=Math.cos(h),S=Math.sin(h),L=small?40:50,z=L/96,i,
