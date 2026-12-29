@@ -3844,8 +3844,9 @@ const RAID_ART={reef:"data:image/webp;base64,UklGRpT3AABXRUJQVlA4WAoAAAAQAAAASwQ
  Beating a new raid raises your best. Auto Raid instantly pays your best raid's reward again; only beating new raids earns more. */
 const RAIDS={reef:{n:'Shipwreck Reef',img:'reef',cur:'sh',cn:'Beak Shards',rw:N=>4+2*N},grotto:{n:'Emerald Grotto',img:'grotto',cur:'m',cn:'Emeralds',rw:N=>1+N}};
 const RAID_FREE=2,RAID_ADS=2,RAID_T=60,RAID_UNLOCK=10;
+/* raids are switched off for now (Dec 2026): set to true to bring them back */const RAIDS_ON=false;
 const RAID_IMG={};for(const [k,u] of Object.entries(RAID_ART)){const im=new Image();im.src=u;RAID_IMG[k]=im}
-const raidUnlocked=()=>(S.stats&&S.stats.bestIsle||1)>=RAID_UNLOCK;
+const raidUnlocked=()=>RAIDS_ON&&(S.stats&&S.stats.bestIsle||1)>=RAID_UNLOCK;
 function raidS(){const day=new Date().toDateString();if(!S.raids||typeof S.raids!=='object')S.raids={};const R=S.raids;for(const k of Object.keys(RAIDS))R[k]=Object.assign({best:0},R[k]||{});
   if(R.day!==day){R.day=day;R.use={};R.ads={}}R.use=R.use||{};R.ads=R.ads||{};return R}
 const raidLeft=k=>{const R=raidS();return RAID_FREE+(R.ads[k]||0)-(R.use[k]||0)};
