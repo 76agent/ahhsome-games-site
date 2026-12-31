@@ -3953,6 +3953,13 @@ html.appmode body.port:has(#moreM.phmore:not([hidden])) .adock.adock>#moreBtn#mo
 html.appmode body.port:has(#moreM.phmore:not([hidden])) .adock.adock>#moreBtn#moreBtn#moreBtn#moreBtn .pmb.pmb{display:none!important}
 html.appmode body.port.dotscap:has(#moreM.phmore:not([hidden])) #capslot#capslot{opacity:0!important;pointer-events:none!important}
 </style>
+<style id="dotsFollow">
+html.appmode body.port :is(#capslot#capslot#capslot,#raidBtn#raidBtn#raidBtn){transition:transform .12s,translate .26s cubic-bezier(.3,.75,.35,1)!important}
+html.appmode body.port.dotscap:has(#moreM.phmore:not([hidden])) :is(#capslot#capslot#capslot,#raidBtn#raidBtn#raidBtn){translate:0 -62px!important;opacity:1!important}
+@media (prefers-reduced-motion:reduce){html.appmode body.port :is(#capslot#capslot#capslot,#raidBtn#raidBtn#raidBtn){transition:none!important}}
+/* no yellow box after a tap; it only shows for people moving with the Tab key */
+html:not(.tabkey) body.port :is(.adock button,#moreM .mtile,#capslot button,#capOpen,#raidBtn,#osBtn):not(#a#b#c#d#e#f):is(:focus,:focus-visible){outline:none!important}
+</style>
 <style id="logoCounter">
 html body.dkl:not(.port) .hubback.hubback{position:fixed!important;left:var(--hbl,172px)!important;top:var(--hbt,84px)!important;margin:0!important;z-index:31;background:#6B3819!important;border:2px solid #2E1409!important;color:#EFE6D0!important;box-shadow:inset 0 2px 0 #8A4C24,inset 0 -3px 0 #4D2510!important;padding:6px 11px 7px 7px!important}
 html body.dkl:not(.port) .hubback.hubback:focus-visible{outline:2px solid #FFC928;outline-offset:2px}
@@ -4345,7 +4352,7 @@ html body #achv:not(.sconly) #scCloseB:not(#a#b#c#d#e#f#g#h#i#j){display:none!im
           </div>
         <p class="help">For testing. Players never see this section.</p>
       </section>
-      <p class="glegal"><a href="https://ahhsomegames.com/privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="https://ahhsomegames.com/terms/" target="_blank" rel="noopener">Terms</a> · <a href="https://ahhsomegames.com/refunds/" target="_blank" rel="noopener">Refunds</a></p><p class="gver">Idle Plunder · v1.0.0</p><p class="bstamp" style="margin:2px 0 0;text-align:center;font-size:11px;color:#9c8a6c;opacity:.85">Build Dec 31 · 10:46</p>
+      <p class="glegal"><a href="https://ahhsomegames.com/privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="https://ahhsomegames.com/terms/" target="_blank" rel="noopener">Terms</a> · <a href="https://ahhsomegames.com/refunds/" target="_blank" rel="noopener">Refunds</a></p><p class="gver">Idle Plunder · v1.0.0</p><p class="bstamp" style="margin:2px 0 0;text-align:center;font-size:11px;color:#9c8a6c;opacity:.85">Build Dec 31 · 10:57</p>
     </div>
   </div>
   <div class="grid">
@@ -13945,7 +13952,7 @@ function plLock(b,open,why,news){const was=b.classList.contains('tlock');if(b.hi
 function skOpen(){return (S.asc|0)>0||osOpen()}
 function osBtn(){const b=$('osBtn');if(b)plLock(b,osOpen(),'Finish the guide to unlock the Open Sea.',tutBest()<3&&'New: Open Sea unlocked!');osPlace()}
 /* raids above the captain, the Open Sea across from it on the right side (Noah, Dec 23). The captain sits somewhere else on phones, tablets and computers, so both buttons follow it */
-function osPlace(){const st=$('stage'),cp=$('capslot'),L=$('ledger');for(const i of ['raidBtn','osBtn']){const e=$(i);if(e&&e.parentNode!==st)st.appendChild(e)}if(!cp||document.body.classList.contains('raiding'))return;const s=st.getBoundingClientRect(),c=cp.getBoundingClientRect();if(!c.width||!s.width||c.top<s.top||c.top>s.bottom)return;
+function osPlace(){const st=$('stage'),cp=$('capslot'),L=$('ledger');for(const i of ['raidBtn','osBtn']){const e=$(i);if(e&&e.parentNode!==st)st.appendChild(e)}if(!cp||document.body.classList.contains('raiding'))return;const s=st.getBoundingClientRect(),c=(r=>{const y=parseFloat((getComputedStyle(cp).translate||'').split(' ')[1])||0;return y?new DOMRect(r.x,r.y-y,r.width,r.height):r})(cp.getBoundingClientRect());if(!c.width||!s.width||c.top<s.top||c.top>s.bottom)return;
   const l=Math.round(c.left-s.left),dk=document.body.classList.contains('dkl')&&L,V={sbB:Math.round(s.bottom-c.top)+12,sbL:l,sbR:l+(dk?Math.max(0,Math.round(s.right-L.getBoundingClientRect().left)):0)};
   /* the Open Sea button goes down into the corner when nothing is there (Noah, Dec 24) */V.osB=V.sbB;const o=$('osBtn').getBoundingClientRect(),q=$('sbar').getBoundingClientRect();if(dk&&q.width){if(s.right-V.sbR-(o.width||140)>=q.right+14)V.osB=Math.round(s.bottom-(q.top+q.bottom)/2-(o.height||60)/2)}else if(!document.body.classList.contains('port'))V.osB=Math.round(s.bottom-c.bottom);
   if(dk){V.sbL=18+AWI[0];V.sbR=18+Math.max(0,Math.round(s.right-L.getBoundingClientRect().left));const rb=$('raidBtn').getBoundingClientRect(),h=rb.height||60,B=q.width?Math.round(s.bottom-(q.top+q.bottom)/2-h/2):18,up=q.width?Math.round(s.bottom-q.top)+12:90,w=rb.width||120;V.sbB=q.width&&V.sbL+w>q.left-s.left-10?up:B;V.osB=q.width&&s.right-V.sbR-(o.width||140)<q.right+14?up:B;const tr=$('dkTR'),t=tr&&tr.getBoundingClientRect(),br=document.querySelector('.brand svg'),z=br&&br.getBoundingClientRect(),pu=document.querySelector('.grid>.purses'),y=pu&&pu.getBoundingClientRect();if(V.sbB!==V.osB)V.sbB=V.osB=up;if(document.body.classList.contains('dkn'))V.arT=y?Math.round(y.bottom-s.top)+9:46;else if(t&&t.width)V.arT=Math.round(t.bottom-s.top)+12;V.cnT=Math.round((z&&z.width?z.bottom:y?y.bottom:60)-s.top)+10}/*corners*/for(const k in V){const v=V[k]+'px';if(st.style.getPropertyValue('--'+k)!==v)st.style.setProperty('--'+k,v)}}
@@ -14654,7 +14661,7 @@ function tutTick(){if(!tutInited)tutInit();if(downHelpOn){tutPlace();return}cons
   if(t==='4w'){if((S.level||1)>=2)tutGo('5');return}
   /* 7. wrap up: where help lives and what the locks mean */
   if(t==='5'){if(!tutB){const gb=$('guideHdr')||$('guideBtn'),mb=$('moreBtn'),shown=e=>!!e&&e.isConnected&&e.getBoundingClientRect().width>0,a=shown(gb)?gb:shown(mb)?mb:null;if(a)a.classList.add('tuthi');
-      tutMain('<b class="t">That’s the basics, Captain!</b>Buttons with a lock open as you reach new isles. '+(a&&a===mb?'For help anytime, tap the <b>three dots</b>, then <b>Game guide</b>.':'Tap the <b>question mark</b> anytime for help.'),a,'Let’s go!',()=>tutGo('done'));const sk=tutB&&tutB.el.querySelector('.tskip');if(sk)sk.remove();tutPlace()}else tutPlace();
+      tutMain('<b class="t">That’s the basics, Captain!</b>Buttons with a lock open as you reach new isles. '+(a&&a===mb?'For help anytime, tap the <b>three dots</b>, then the <b>question mark</b>.':'Tap the <b>question mark</b> anytime for help.'),a,'Let’s go!',()=>tutGo('done'));const sk=tutB&&tutB.el.querySelector('.tskip');if(sk)sk.remove();tutPlace()}else tutPlace();
     return}}
 /* a main-guide bubble, with a way out for players who already know the game */
 /*guide-spotlight*/
