@@ -17,8 +17,8 @@ var AHHL=p=>p;
 window.AHH_GAMES=[
   {id:'idleplunder',title:'Idle Plunder',pop:100,rec:100,added:'2026-11-01',page:AHHL('/games/idle-plunder/'),
    progress:s=>s&&s.level?{line:`Isle ${s.level} \u00b7 Level ${(s.prestiges||0)+1}`,t:s.t}:null,
-   soon:false,beta:true,href:'/idleplunder/',img:AHHB+'img/iip-cover-card-frame.webp',framed:true,alt:'Idle Plunder cover: a pirate ship sailing between tropical islands, inside a gold frame',
-   blurb:'A pirate adventure: raid islands for treasure, upgrade your ship and sail with other players.',saveKey:'plunder-isles-v1',
+   soon:false,beta:false,href:'/idleplunder/',img:AHHB+'img/iip-cover-card-frame.webp',framed:true,alt:'Idle Plunder cover: a pirate ship sailing between tropical islands, inside a gold frame',
+   blurb:'A pirate adventure: raid islands for treasure, upgrade your ship and sail with other players.',saveKey:'plunder-isles-full1',
    about:['Sail around tropical islands with your pirate crew, send them ashore to grab the treasure and outlast the castle guns. Your ship keeps raiding while you are away, so there is always loot waiting when you come back.',
      'Level up as you loot, then prestige for big permanent boosts and start a stronger voyage. Make the game your own with ship skins, island skins and decorations like string lights, sandcastles and sea life.',
      'Head out to the Open Sea to battle other players, take on the kraken with friends, and play mini games on the boardwalk.'],

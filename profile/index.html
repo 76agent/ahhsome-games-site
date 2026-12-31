@@ -316,7 +316,7 @@ footer .fmail:hover{text-decoration:underline}
       <h2 id="hH">Good to know</h2>
       <div style="margin-top:6px">
         <details><summary>What do other players see?</summary><p>Your username, your profile picture and your Trophy Case, plus anything a game shares, like your Idle Plunder island and Weekly Cup league. Never your email, password or birthday.</p></details>
-        <details><summary>Idle Plunder open beta: will my progress be reset?</summary><p>Yes. Idle Plunder is in open beta, and all game progress resets when the alpha launches. You keep your open beta rewards (the Open Beta ship, Rubber Ducky, Open Beta Tube and Open Beta Flag). Nothing can be bought with real money during the beta.</p></details>
+        <details><summary>Idle Plunder: what happened to my open beta progress?</summary><p>The full game launched on December 31, 2026, and everyone started fresh. Beta players keep their open beta rewards: the Open Beta ship, Tube, Duckies and Lights. Nothing can be bought with real money yet.</p></details>
         <details><summary>How does saving work?</summary><p>While you're signed in, each game saves to your account automatically every few seconds. Sign in on another phone or computer to pick up where you left off.</p></details>
         <details><summary>What is Idle Plunder's Weekly Cup?</summary><p>Every Saturday (Eastern time) Idle Plunder's Open Sea becomes a contest. Sink the most ships in your league. The top 3 win the Cup skin, a trophy and pearls, and move up a league. Captains with fewer than 3 sinks move down. Higher leagues pay more pearls.</p></details>
         <details><summary>I forgot my password</summary><p>Sign out, then choose “Forgot password?” on the sign-in screen and we'll email you a reset link.</p></details>
@@ -351,7 +351,7 @@ $('thmSeg').onclick=e=>{const b=e.target.closest('button[data-m]');if(b&&window.
 if(mq&&mq.addEventListener)mq.addEventListener('change',paintTheme);paintTheme();
 
 /* ---------- games on Ahhsome Games: add a new game here ---------- */
-const GAMES=[{id:'iip',title:'Idle Plunder',href:'/idleplunder/',img:'/img/tropic-320.webp',beta:true,
+const GAMES=[{id:'iip',title:'Idle Plunder',href:'/idleplunder/',img:'/img/tropic-320.webp',beta:false,
   line:d=>d&&d.level?`Isle ${d.level} · Level ${(d.prestiges||0)+1}${d.pearls!=null?` · ${Math.floor(d.pearls).toLocaleString()} pearls`:''}`:''}];
 const LGC={platinum:['#f4fbff','#9fd4ee','#5f9fc0','Platinum'],gold:['#ffe27a','#f2b51f','#a86f12','Gold'],silver:['#f3f5f8','#c3cad3','#7d8794','Silver'],bronze:['#f6b27a','#cd7f3e','#7e4520','Bronze']};
 const ordSfx=n=>n===1?'1st':n===2?'2nd':n===3?'3rd':n+'th';
@@ -461,7 +461,7 @@ async function render(){
   let beta=false;try{beta=!!localStorage.getItem('iip-beta-tester')}catch(e){}
   try{const {data}=await SB.rpc('is_beta_tester');if(data)beta=true}catch(e){}
   let played=0;
-  $('games').innerHTML=GAMES.map(g=>{const rows=docs.filter(d=>d.game===g.id),save=rows.find(d=>d.doc==='save')||rows[0],d=save&&save.data,t=save?new Date(save.updated_at).getTime():0;
+  $('games').innerHTML=GAMES.map(g=>{const rows=docs.filter(d=>d.game===g.id),save=rows.find(d=>d.doc==='save-full1'),d=save&&save.data,t=save?new Date(save.updated_at).getTime():0;
     if(save)played++;const days=t?(Date.now()-t)/864e5:1e9;
     const st=!save?'<span class="st">Not started</span>':days<3?'<span class="st now"><i></i>Playing now</span>':days<30?'<span class="st act"><i></i>Active</span>':'<span class="st">Resting</span>';
     return `<div class="gm"><img src="${g.img}" alt=""><div style="min-width:0">${st}<b>${esc(g.title)}${g.beta?' <span class="chip beta" style="vertical-align:2px;font-size:11px">Open beta</span>':''}</b><div class="meta">${save?`${esc(g.line(d))}${g.line(d)?' · ':''}last played ${ago(t)}`:'You haven’t played this one yet.'}</div></div><a class="go" href="${g.href}">${save?'Continue':'Play free'}</a></div>`}).join('');

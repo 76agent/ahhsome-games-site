@@ -67,7 +67,7 @@
       return this.AVATARS.some(a=>a[0]===id)?'/img/av/'+id+'.webp':null},
     avName(id){for(const c of this.COLLECTIONS()){const f=c.items.find(a=>a[0]===id);if(f)return f[1]}return ''},
     /* which pictures this player has unlocked in each game, read from their own game save */
-    async unlocked(c,uid){const out={ahh:null};try{const {data}=await c.from('player_docs').select('game,doc,data').eq('user_id',uid).in('doc',['save','best']);
+    async unlocked(c,uid){const out={ahh:null};try{const {data}=await c.from('player_docs').select('game,doc,data').eq('user_id',uid).in('doc',['save','best','save-full1','best-full1']);
         const have=new Set();for(const r of data||[]){if(r.game!=='iip')continue;let sv=r.data&&r.data.save;try{if(typeof sv==='string')sv=JSON.parse(sv)}catch(e){sv=null}
           const cards=sv&&sv.cards||{};for(const k in cards)if(cards[k]&&(cards[k].lvl|0)>0)have.add(k)}
         out.iip=have}catch(e){out.iip=new Set()}return out},

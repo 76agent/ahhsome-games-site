@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-3106920376630138">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Free games you can play right in your browser, on your phone or computer. Idle Plunder, a pirate idle game, is in open beta. One account saves your progress in every game.">
+<meta name="description" content="Free games you can play right in your browser, on your phone or computer. Idle Plunder, a pirate idle game, is out now. One account saves your progress in every game.">
 <link rel="icon" href="/img/ahhsome-favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/img/ahhsome-favicon-16.png" type="image/png" sizes="16x16">
 <link rel="icon" href="/img/ahhsome-favicon-48.png" type="image/png" sizes="48x48">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ahhsome Games">
 <meta property="og:title" content="Ahhsome Games: free games to play in your browser">
-<meta property="og:description" content="Free games you can play right in your browser, on your phone or computer. Idle Plunder, a pirate idle game, is in open beta. One account saves your progress in every game.">
+<meta property="og:description" content="Free games you can play right in your browser, on your phone or computer. Idle Plunder, a pirate idle game, is out now. One account saves your progress in every game.">
 <meta property="og:url" content="https://ahhsomegames.com/">
 <meta property="og:image" content="https://ahhsomegames.com/img/og-ahhsome-games.jpg">
 <meta property="og:image:width" content="1200">
@@ -281,7 +281,7 @@ footer .fmail:hover{text-decoration:underline}
   <section class="hero sea-iip">
     <div class="wrap">
       <div>
-        <span class="eyebrow"><i></i>Featured game &middot; Open beta</span>
+        <span class="eyebrow"><i></i>Featured game &middot; Out now</span>
         <h1 class="iip"><img src="/img/iip-title.webp" alt="Idle Plunder" width="620" height="132"></h1>
         <p class="lede">A pirate adventure that keeps going while you&rsquo;re away. Raid tropical islands for treasure, upgrade your ship and sail with other players on the Open Sea.</p>
         <div class="cta">
@@ -406,7 +406,7 @@ async function draw(){
     $('aPic').onclick=()=>{avSel=AV;avTab=AV&&!AV.startsWith('ahh:')?'iip':'ahh';mode='pic';draw()};
     $('aRen').onclick=()=>{mode='name';draw()};
     $('aOut').onclick=async()=>{try{await SB.auth.signOut()}catch(e){}U=null;NAME=null;setBtn();mode='in';draw()};
-    try{const {data}=await SB.from('player_docs').select('data,updated_at').eq('user_id',U.id).eq('game','iip').eq('doc','save').maybeSingle();const sp=document.querySelector('#accG span');
+    try{const {data}=await SB.from('player_docs').select('data,updated_at').eq('user_id',U.id).eq('game','iip').eq('doc','save-full1').maybeSingle();const sp=document.querySelector('#accG span');
       if(sp)sp.textContent=data&&data.data&&data.data.level?`Isle ${data.data.level} · Level ${(data.data.prestiges||0)+1} · saved ${new Date(data.updated_at).toLocaleDateString()}`:"You haven't saved a voyage to this account yet."}catch(e){}
     return}
   if(mode==='forgot'){form('Reset your password',"Type your account's email and we'll send you a link to pick a new password.",'<label>Email<input id="aE" type="email" autocomplete="email" required></label>','Send reset link','<button class="lnk" type="button" id="aBack">Back to sign in</button>');

@@ -337,7 +337,7 @@ async function draw(){
     $('aPic').onclick=()=>{avSel=AV;avTab=AV&&!AV.startsWith('ahh:')?'iip':'ahh';mode='pic';draw()};
     $('aRen').onclick=()=>{mode='name';draw()};
     $('aOut').onclick=async()=>{try{await SB.auth.signOut()}catch(e){}U=null;NAME=null;setBtn();mode='in';draw()};
-    try{const {data}=await SB.from('player_docs').select('data,updated_at').eq('user_id',U.id).eq('game','iip').eq('doc','save').maybeSingle();const sp=document.querySelector('#accG span');
+    try{const {data}=await SB.from('player_docs').select('data,updated_at').eq('user_id',U.id).eq('game','iip').eq('doc','save-full1').maybeSingle();const sp=document.querySelector('#accG span');
       if(sp)sp.textContent=data&&data.data&&data.data.level?`Isle ${data.data.level} · Level ${(data.data.prestiges||0)+1} · saved ${new Date(data.updated_at).toLocaleDateString()}`:"You haven't saved a voyage to this account yet."}catch(e){}
     return}
   if(mode==='forgot'){form('Reset your password',"Type your account's email and we'll send you a link to pick a new password.",'<label>Email<input id="aE" type="email" autocomplete="email" required></label>','Send reset link','<button class="lnk" type="button" id="aBack">Back to sign in</button>');

@@ -272,7 +272,7 @@ const islR=(o,a)=>{let s=1;for(const h of o.h)s+=h.a*Math.sin(h.q*a+h.p);return 
 
 /* ---------- who am I ---------- */
 let SB=null,room=null,roomN=0,me=null;
-const saveSkin=()=>{try{const s=JSON.parse(localStorage.getItem('plunder-isles-v1')||'null');const b=s&&s.boatSkin;return b&&BSKIN[b]?b:'classic'}catch(e){return 'classic'}};
+const saveSkin=()=>{try{const s=JSON.parse(localStorage.getItem('plunder-isles-full1')||'null');const b=s&&s.boatSkin;return b&&BSKIN[b]?b:'classic'}catch(e){return 'classic'}};
 function guestId(){try{let g=sessionStorage.getItem('sea-guest');if(!g){g='g-'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('sea-guest',g)}return g}catch(e){return 'g-'+Math.random().toString(36).slice(2,10)}}
 async function whoAmI(){let id=guestId(),name='Deckhand'+(1000+Math.floor(Math.random()*9000)),guest=true;
   try{if(window.AhhsomeAccount){SB=await window.AhhsomeAccount.client();const {data}=await SB.auth.getSession();const u=data&&data.session&&data.session.user;
