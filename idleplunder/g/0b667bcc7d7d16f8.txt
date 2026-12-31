@@ -982,8 +982,8 @@ html.appmode body.port .pboard .tbar{border-radius:10px}
 .pboard .tbar i{position:absolute;left:0;top:0;height:100%;background:none!important;overflow:hidden;animation:none!important}
 .pboard .tbar i::before{content:'';position:absolute;left:0;top:0;width:100cqw;height:100cqh;border-radius:11.5px;box-shadow:inset 0 calc(-1*var(--rm)) 0 #ffc928}
 html.appmode body.port .pboard .tbar i::before{border-radius:10px}
-@keyframes rimGlow{0%,100%{box-shadow:inset 0 calc(-1*var(--rm)) 0 #ffc928}50%{box-shadow:inset 0 calc(-1*var(--rm)) 0 #ffd643}}
-.pboard .tbar.looting{animation:none}
+@keyframes rimGlow{0%,100%{box-shadow:inset 0 calc(-1*var(--rm)) 0 #ffc928,inset 0 calc(-1*var(--rm) - 5px) 5px -4px rgba(255,214,67,.35)}50%{box-shadow:inset 0 calc(-1*var(--rm)) 0 #ffdc5a,inset 0 calc(-1*var(--rm) - 6px) 5px -4px rgba(255,220,90,.65)}}
+.pboard .tbar.looting{animation:none!important;box-shadow:inset 0 calc(-1*var(--rm)) 0 #45360b!important}
 .pboard .tbar.looting i::before{animation:rimGlow 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.pboard .tbar.looting i::before{animation:none}}
 html body #armPanel#armPanel#armPanel#armPanel .agrid>div.atot b{align-items:baseline;gap:.2em}
@@ -3940,35 +3940,33 @@ html body.wt :is(.tutb:not([data-wt]),.prtip):not(#a#b#c#d#e#f#g#h){visibility:h
 #isbN.on{opacity:1;transform:translate(-50%,-50%);transition:opacity .12s ease-out,transform .32s cubic-bezier(.3,1.6,.5,1)}
 @media (prefers-reduced-motion:reduce){#isbN{transition:opacity .28s;transform:translate(-50%,-50%)}}
 </style>
-<style id="dotsExpand">
+<style id="logoCounter">
+html body.dkl:not(.port) .hubback.hubback{position:fixed!important;left:var(--hbl,172px)!important;top:var(--hbt,84px)!important;margin:0!important;z-index:31;background:#6B3819!important;border:2px solid #2E1409!important;color:#EFE6D0!important;box-shadow:inset 0 2px 0 #8A4C24,inset 0 -3px 0 #4D2510!important;padding:6px 11px 7px 7px!important}
+html body.dkl:not(.port) .hubback.hubback:focus-visible{outline:2px solid #FFC928;outline-offset:2px}
+html body.dkl.dkc:not(.port) .hubback.hubback{display:none!important}
+</style>
+<style id="dotsSlide">
 html.appmode body.port #moreM#moreM#moreM.phmore{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.appmode body.port #moreM#moreM#moreM.phmore>.spanel.spanel{position:fixed!important;left:auto!important;top:auto!important;right:60px!important;bottom:var(--lyDock)!important;width:auto!important;max-width:calc(100vw - 68px)!important;min-width:0!important;height:44px!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0 0 0 7px!important;box-sizing:border-box!important;overflow:visible!important;transform:none!important;display:block!important;background:#6B3819!important;border:2px solid #2E1409!important;border-right:0!important;border-radius:22px 0 0 22px!important;box-shadow:inset 0 3px 0 #8A4C24,inset 0 -4px 0 #4D2510!important;animation:dotsOut .2s ease-out!important}
-@keyframes dotsOut{from{clip-path:inset(-16px 0 -8px 100%)}to{clip-path:inset(-16px 0 -8px 0)}}
-@media (prefers-reduced-motion:reduce){html.appmode body.port #moreM#moreM#moreM.phmore>.spanel.spanel{animation:none!important}}
+html.appmode body.port #moreM#moreM#moreM.phmore.dkeep[hidden]{display:block!important;pointer-events:none!important}
+/* the window the bar slides in: it ends where the dots begin, with room on top for the red numbers */
+html.appmode body.port #moreM#moreM#moreM.phmore>.spanel.spanel{position:fixed!important;left:auto!important;top:auto!important;right:60px!important;bottom:calc(var(--lyDock) - 6px)!important;width:auto!important;max-width:calc(100vw - 68px)!important;min-width:0!important;height:66px!important;min-height:0!important;max-height:none!important;margin:0!important;padding:16px 0 6px!important;box-sizing:border-box!important;overflow:hidden!important;transform:none!important;display:block!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;pointer-events:none!important}
 html.appmode body.port #moreM#moreM#moreM.phmore .shead{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)!important}
-html.appmode body.port #moreM#moreM#moreM.phmore .mtiles.mtiles{display:flex!important;flex-wrap:nowrap!important;gap:0!important;margin:0!important;padding:0!important;height:100%!important;width:auto!important;overflow:visible!important}
+html.appmode body.port #moreM#moreM#moreM.phmore .mtiles.mtiles{display:flex!important;flex-wrap:nowrap!important;gap:0!important;margin:0!important;padding:0 0 0 7px!important;height:44px!important;width:auto!important;box-sizing:border-box!important;overflow:visible!important;background:#6B3819!important;border:var(--dotsb,2px solid #2E1409)!important;border-right:0!important;border-radius:22px 0 0 22px!important;box-shadow:inset 0 3px 0 #8A4C24,inset 0 -4px 0 #4D2510!important;transform:translate3d(101%,0,0);transition:transform .28s cubic-bezier(.3,.55,.35,1)!important;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+html.appmode body.port #moreM#moreM#moreM.phmore.don .mtiles.mtiles{transform:translate3d(0,0,0);pointer-events:auto!important}
 html.appmode body.port #moreM#moreM#moreM.phmore .mtile.mtile.ph{flex:0 1 46px!important;width:46px!important;min-width:0!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;gap:0!important;background:linear-gradient(#2E1409,#2E1409) right 0 top 45%/2px 62% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline-offset:-3px}
 html.appmode body.port #moreM#moreM#moreM.phmore .mtile.mtile.ph .pi{width:29px!important;height:29px!important}
 html.appmode body.port #moreM#moreM#moreM.phmore .mtile.mtile.ph:last-child{background:none!important}
 html.appmode body.port #moreM#moreM#moreM.phmore .mtile.mtile.ph:active .pi{transform:scale(.9)}
 html.appmode body.port #moreM#moreM#moreM.phmore .mtile.mtile.ph span.lb{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
 html.appmode body.port #moreM#moreM#moreM.phmore .mtile.mtile.ph .pmb{top:-9px!important;right:-3px!important}
-html.appmode body.port:has(#moreM.phmore:not([hidden])) .adock.adock>:is(#sp2#sp2#sp2#sp2,#chatDock#chatDock#chatDock#chatDock){visibility:hidden!important}
-html.appmode body.port:has(#moreM.phmore:not([hidden])) .adock.adock>#moreBtn#moreBtn#moreBtn#moreBtn{border-radius:0 22px 22px 0!important;border-left:0!important}
-html.appmode body.port:has(#moreM.phmore:not([hidden])) .adock.adock>#moreBtn#moreBtn#moreBtn#moreBtn .pmb.pmb{display:none!important}
-html.appmode body.port.dotscap:has(#moreM.phmore:not([hidden])) #capslot#capslot{opacity:0!important;pointer-events:none!important}
-</style>
-<style id="dotsFollow">
-html.appmode body.port :is(#capslot#capslot#capslot,#raidBtn#raidBtn#raidBtn){transition:transform .12s,translate .26s cubic-bezier(.3,.75,.35,1)!important}
-html.appmode body.port.dotscap:has(#moreM.phmore:not([hidden])) :is(#capslot#capslot#capslot,#raidBtn#raidBtn#raidBtn){translate:0 -62px!important;opacity:1!important}
-@media (prefers-reduced-motion:reduce){html.appmode body.port :is(#capslot#capslot#capslot,#raidBtn#raidBtn#raidBtn){transition:none!important}}
+html.appmode body.port .adock.adock>#moreBtn#moreBtn#moreBtn#moreBtn[data-open]{border-radius:0 22px 22px 0!important;border-left:0!important}
+html.appmode body.port .adock.adock>#moreBtn#moreBtn#moreBtn#moreBtn[data-open]:not(#a#b#c#d) .pmb.pmb{display:none!important}
+/* Ol' Fishbone and the raid button move up and down with it */
+html.appmode body.port :is(#capslot#capslot#capslot,#raidBtn#raidBtn#raidBtn){transition:transform .12s,translate .28s cubic-bezier(.3,.55,.35,1)!important}
+html.appmode body.port :is(#capslot#capslot#capslot,#raidBtn#raidBtn#raidBtn)[data-dotsup]{translate:0 -62px!important}
+@media (prefers-reduced-motion:reduce){html.appmode body.port #moreM#moreM#moreM.phmore .mtiles.mtiles,html.appmode body.port :is(#capslot#capslot#capslot,#raidBtn#raidBtn#raidBtn){transition:none!important}}
 /* no yellow box after a tap; it only shows for people moving with the Tab key */
 html:not(.tabkey) body.port :is(.adock button,#moreM .mtile,#capslot button,#capOpen,#raidBtn,#osBtn):not(#a#b#c#d#e#f):is(:focus,:focus-visible){outline:none!important}
-</style>
-<style id="logoCounter">
-html body.dkl:not(.port) .hubback.hubback{position:fixed!important;left:var(--hbl,172px)!important;top:var(--hbt,84px)!important;margin:0!important;z-index:31;background:#6B3819!important;border:2px solid #2E1409!important;color:#EFE6D0!important;box-shadow:inset 0 2px 0 #8A4C24,inset 0 -3px 0 #4D2510!important;padding:6px 11px 7px 7px!important}
-html body.dkl:not(.port) .hubback.hubback:focus-visible{outline:2px solid #FFC928;outline-offset:2px}
-html body.dkl.dkc:not(.port) .hubback.hubback{display:none!important}
 </style>
 </head>
 <body>
@@ -4357,7 +4355,7 @@ html body #achv:not(.sconly) #scCloseB:not(#a#b#c#d#e#f#g#h#i#j){display:none!im
           </div>
         <p class="help">For testing. Players never see this section.</p>
       </section>
-      <p class="glegal"><a href="https://ahhsomegames.com/privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="https://ahhsomegames.com/terms/" target="_blank" rel="noopener">Terms</a> · <a href="https://ahhsomegames.com/refunds/" target="_blank" rel="noopener">Refunds</a></p><p class="gver">Idle Plunder · v1.0.0</p><p class="bstamp" style="margin:2px 0 0;text-align:center;font-size:11px;color:#9c8a6c;opacity:.85">Build Dec 31 · 10:57</p>
+      <p class="glegal"><a href="https://ahhsomegames.com/privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="https://ahhsomegames.com/terms/" target="_blank" rel="noopener">Terms</a> · <a href="https://ahhsomegames.com/refunds/" target="_blank" rel="noopener">Refunds</a></p><p class="gver">Idle Plunder · v1.0.0</p><p class="bstamp" style="margin:2px 0 0;text-align:center;font-size:11px;color:#9c8a6c;opacity:.85">Build Dec 31 · 11:23</p>
     </div>
   </div>
   <div class="grid">
@@ -11343,7 +11341,7 @@ for(const b of document.querySelectorAll('.stseg button')){b.addEventListener('c
 /* how long you've been at sea, kept in the save, so closing the game out there still pays the crew's looting, the same way as Leave does */
 const stSea=()=>OS?Math.max(0,Math.round((Date.now()-(PKON&&PKK?PKK.st:OS.st))/1000)):0;
 function stBoot(d,away){let sec=Math.min(3600,Math.max(0,+(d&&d.seaT)||0));if(sec>5){try{while(sec>5){const q=Math.min(59,sec);catchUp(q);sec-=q}}catch(e){}save()}
-  if(stGet()!=='sea'||!stOk()||S.prPend||OS||LR||RD)return;try{osStart()}catch(e){console.error(e);try{osQuit()}catch(x){OS=null}return}
+  if(stGet()!=='sea'||!stOk()||S.prPend||OS||LR||RD)return;try{OSL.stay=1;osStart()}catch(e){console.error(e);try{osQuit()}catch(x){OS=null}return}
   /* the welcome back window waits on the main island, so say what the crew brought in */const aw=awayRes&&(awayRes.last||awayRes);if(away>=60&&aw&&!aw.kept&&aw.gold>=1){osSay(`Your crew looted ${fmt(aw.gold)} doubloons while you were away`);OS.sayT=6}}
 function closeSettings(){$('settings').hidden=true;$('setBtn').focus()}
 $('setBtn').addEventListener('click',openSettings);$('setClose').addEventListener('click',closeSettings);
@@ -12837,7 +12835,7 @@ const PKUP={ex:'Explosive shot',tri:'Triple shot',spd:'Speed boost',fleet:'Fleet
 function pkIn(){if(!OS||LR)return;soShut();if(!PKON)PKK={st:OS.st,x:OS.me.x,y:OS.me.y,h:OS.me.h};osNetOff();osTalkOff();$('osCrew').hidden=true;OS=null;PKON=1;OSW=3000;OSH=2250;document.body.classList.add('pkon');osStart()}
 function pkOff(){PKON=0;OSW=6000;OSH=4500;document.body.classList.remove('pkon');$('pkC').classList.remove('on');$('pkE').hidden=true}
 /* back to the same spot in the big sea */
-function pkOut(){if(!OS||!PKON)return;const k=PKK;PKK=null;OS=null;pkOff();osStart();if(!k)return;OS.st=k.st;const o=OS.me;o.x=OS.cam.x=k.x;o.y=OS.cam.y=k.y;o.h=k.h}
+function pkOut(){if(!OS||!PKON)return;const k=PKK;PKK=null;OS=null;pkOff();OSL.stay=1;osStart();if(!k)return;OS.st=k.st;const o=OS.me;o.x=OS.cam.x=k.x;o.y=OS.cam.y=k.y;o.h=k.h}
 /* the pirates stand on the sand, clear of the palms */
 function pkMen(P,I2,n){const palm=(I2,x,y,m)=>I2.palms.some(p=>{const [a,b]=p.ln&&p.ln.le?leanTip(p):[0,0];return Math.hypot(p.x-x,p.y-y)<m||(a||b)&&Math.hypot(p.x+a-x,p.y+b-y)<m});/* plants the leaning palms now instead of when the isle first comes into view */osTrees(I2,{x0:-1e6,y0:-1e6,x1:-1e6,y1:-1e6});let k=0;for(let t=0;t<1500&&k<n;t++){const x=I2.x0+Math.random()*(I2.x1-I2.x0),y=I2.y0+Math.random()*(I2.y1-I2.y0),d=osLandD(I2.B,x,y);if(d>-12||d<-27||palm(I2,x,y,t<1000?64:38)||P.pi.some(p=>Math.hypot(p.x-x,p.y-y)<80))continue;P.pi.push({ty:P.pi.length%3===2?'tnt':'musk',I2,x,y,hx:x,hy:y,h:Math.random()*TAU,hp:PKF.hp,show:1,st:'on',cd:3+Math.random()*3,fl:0,sw:0,hurt:0,w:Math.random()*4,p:Math.random()*9});k++}}
 function pkInit(){const O=OS,P=O.pk,m=O.me;O.st=PKK.st;Object.assign(P,{t:PKF.t,cd:3.4,cn:0,go:0,over:0,pi:[],sh:[],pu:[],pop:[],nx:4});
@@ -13605,16 +13603,18 @@ function osMapOn(m,mb,W,F){const x=m.getContext('2d'),k=W/OSW,u=m.width/W,o=osWh
 /* ---------- real players in the same sea (Noah, Dec 23: "let's do cloudflare") ---------- */
 /* the server (tools/open-sea/server) puts about ten captains in a sea and passes only their ships around. Accounts, friends and chat stay where they are. Without an address the sea has its practice captains */
 /* copies on Claude can't reach the server */const OSNET=window.claude?'':'https://idle-plunder-sea.ahhsomegames.workers.dev',OSDELAY=520;let OSN=null;
-function osNetOn(){OS.bots=[];OS.ships=[OS.me];OSN={st:'wait',tries:0,by:new Map(),off:null,ls:0,lq:'',look:''};osNetJoin()}
+function osNetOn(){OS.bots=[];OS.ships=[OS.me];OSN={st:'wait',tries:0,by:new Map(),off:null,ls:0,lq:'',look:'',home:!OSL.pick&&!OSL.stay};OSL.stay=0;osNetJoin()}
 function osNetOff(){const N=OSN;OSN=null;if(!N)return;clearTimeout(N.re);clearInterval(N.pg);if(N.ws)try{N.ws.close(1000)}catch(e){}}
 /* what a captain chose for their ship besides the skin: the string lights (which ones, twinkling or not) and the flag from ship ascension */
 const osDec=()=>{const d=S.decor,on=!!(d&&d.on&&d.on.lights);return{lt:on?lightsNorm().opt.lights:'',tw:on&&d.opt.twinkle?1:0,fl:Math.min(9,S.asc|0),pl:lkMine()}},osDecIn=p=>({pl:lkClean(p.pl),lt:Object.prototype.hasOwnProperty.call(LSTY,p.lt)?p.lt:'',tw:p.tw?1:0,fl:Math.max(0,p.fl|0)});
 const osLook=()=>({...osDec(),sz:OS.me.sz,lvl:(S.prestiges||0)+1,skin:BSKIN[boatNow()]?boatNow():'classic'}),osPos=()=>{const o=OS.me;return[+o.x.toFixed(1),+o.y.toFixed(1),+o.h.toFixed(3),Math.round(o.v),Date.now()]};
 function osNetSay(st){const N=OSN;if(!N)return;if(N.st!==st){N.st=st;osCrewN()}}
 /* SEA SERVER CANNOT BE REACHED (its free daily limit, or it's down): three quick tries, then "Just you" and one try a minute */function osNetRetry(){const N=OSN;if(!N)return;const off=N.tries>=3;osNetSay(off?'off':'wait');clearTimeout(N.re);N.re=setTimeout(osNetJoin,(off?60000:1000*2**N.tries)*(.7+Math.random()*.6));N.tries++}
+/* first Shark Reef; when it's full, any sea with room */
+async function osNetAsk(H,B,N){const go=async()=>(await fetch(OSNET+'/join',{method:'POST',headers:H,body:JSON.stringify(B)})).json();if(N.home)B.want=OSHOME;let j=await go();if(B.want&&(j.error==='full'||j.error==='gone')){delete B.want;j=await go()}if(j.ticket)N.home=0;return j}
 async function osNetJoin(){const N=OSN;if(!N)return;const G=window.OSGUEST,H={'content-type':'application/json'},B={ship:{...osLook(),p:osPos()},hd:S.seaHide?1:0};
   try{if(G)Object.assign(B,G);else{const T=SB&&SBU?(await SB.auth.getSession()).data.session:null;if(OSN!==N)return;if(!T){/* sign-in can take a moment after the page opens */osNetSay('signin');N.re=setTimeout(osNetJoin,3000);return}H.authorization='Bearer '+T.access_token}
-    const kept=OSL.go;OSL.go=null;const j=kept&&Date.now()-kept.at<15000?kept:await(await fetch(OSNET+'/join',{method:'POST',headers:H,body:JSON.stringify(B)})).json();if(OSN!==N)return;if(j.error==='signin'||j.error==='name'){osNetSay('signin');N.re=setTimeout(osNetJoin,15000);return}if(!j.ticket)throw 0;
+    const kept=OSL.go;OSL.go=null;const j=kept&&Date.now()-kept.at<15000?kept:await osNetAsk(H,B,N);if(OSN!==N)return;if(j.error==='signin'||j.error==='name'){osNetSay('signin');N.re=setTimeout(osNetJoin,15000);return}if(!j.ticket)throw 0;
     const ws=N.ws=new WebSocket(`${OSNET.replace(/^http/,'ws')}/sea/${j.sea}?t=${j.ticket}`);ws.onmessage=e=>{if(OSN===N&&N.ws===ws&&e.data!=='pong')try{osNetGot(JSON.parse(e.data))}catch(x){}};
     ws.onclose=e=>{if(OSN!==N||N.ws!==ws)return;N.ws=null;clearInterval(N.pg);osNetClear();if(e.code===4001){osNetSay('else');osSay('You opened the sea somewhere else')}else if(e.code===4003){/* away for a long time: the spot went to someone else, sail on to get a new one */osNetSay('idle')}else osNetRetry()};
     N.pg=setInterval(()=>{if(ws.readyState===1)ws.send('ping')},20000)}catch(e){if(OSN===N)osNetRetry()}}
@@ -13874,10 +13874,11 @@ $('capsClose').addEventListener('click',()=>{osFrom=0});
    Every sea has a fixed name from this list: sea 1 is always the first one, so friends can agree on a name. Never change the order, only add at the end, and keep NAMED in open-sea/server/src/lobby.js the same number.
    How many seas there are is up to the server (SEAS there): 2 for now (Noah: "Only have 2 servers for now until more people join"), and one more opens by itself when all are full.
    The list is asked for when it's opened and with Refresh, never in between: the server is on a free plan. It gets counts, and which of your own friends are where; the server checks the friends itself */
-const OSEAS=['Coral Cove','Shark Reef','Kraken Deep','Mermaid Bay','Treasure Tides','Lost Lagoon','Dolphin Bay','Pearl Lagoon','Seashell Sound','Sea Turtle Bay','Starfish Reef','Compass Bay','Lantern Lagoon','Doubloon Deep','Captain’s Cove','Sunken Crown','Siren Strait','Whale Song Bay','Moonlight Bay','Cannonball Cove','Seahorse Sound','Crow’s Nest Bay','Octopus Reef','Foggy Strait','Emerald Tides','Ruby Reef','Sapphire Sound','Hidden Lagoon','Old Salt Strait','Pelican Bay','Barnacle Bay','Jellyfish Deep','Stingray Sound','Skipper’s Strait','Bottle Bay','Windy Passage','Tidepool Bay','Calico Cove','Marlin Deep','Spyglass Bay'];
+const OSEAS=['Yellow Tang','Shark Reef','Kraken Deep','Mermaid Bay','Treasure Tides','Lost Lagoon','Dolphin Bay','Pearl Lagoon','Seashell Sound','Sea Turtle Bay','Starfish Reef','Compass Bay','Lantern Lagoon','Doubloon Deep','Captain’s Cove','Sunken Crown','Siren Strait','Whale Song Bay','Moonlight Bay','Cannonball Cove','Seahorse Sound','Crow’s Nest Bay','Octopus Reef','Foggy Strait','Emerald Tides','Ruby Reef','Sapphire Sound','Hidden Lagoon','Old Salt Strait','Pelican Bay','Barnacle Bay','Jellyfish Deep','Stingray Sound','Skipper’s Strait','Bottle Bay','Windy Passage','Tidepool Bay','Calico Cove','Marlin Deep','Spyglass Bay'];
 const osSeaNm=n=>{n|=0;if(n<1)return'';const k=Math.ceil(n/OSEAS.length);return OSEAS[(n-1)%OSEAS.length]+(k>1?' '+k:'')};
 /* OSL.go = the spot the server keeps for you in the sea you picked. OSL.try = a made-up list, only in test copies (they can't reach the server) */
-const OSL={go:null,tab:0,n:0,busy:0,d:null,try:0,sea:1,meet:0};
+/* the main sea, by number: Shark Reef (Noah, Dec 31 2026). OSL.pick = you chose a sea yourself, OSL.stay = you're only coming back to the one you were in */
+const OSHOME=2,OSL={pick:0,stay:0,go:null,tab:0,n:0,busy:0,d:null,try:0,sea:OSHOME,meet:0};
 const osSeaNo=()=>OSN?OSN.st==='on'?OSN.sea|0:0:OSL.try?OSL.sea:0;
 function osCrewName(B){const n=osSeaNo();B.classList.toggle('two',!!n&&!OS.find&&!PKON);if(!n||OS.find||PKON)return;const b=document.createElement('b'),s=document.createElement('span');b.textContent=osSeaNm(n);s.textContent=B.textContent;B.textContent='';B.append(b,s);B.setAttribute('aria-label',`${b.textContent}, ${s.textContent}. See the captains here and the other seas`)}
 document.querySelector('#osCrew .shead').insertAdjacentHTML('afterend','<div class="plytabs" role="tablist"><button type="button" role="tab" id="osLT0">This sea</button><button type="button" role="tab" id="osLT1">All seas</button></div>');
@@ -13888,17 +13889,17 @@ const osLSay=t=>{$('osLP').textContent=t||''};
 async function osLAsk(path,B){const H={'content-type':'application/json'},G=window.OSGUEST;if(G)Object.assign(B,G);else{const T=SB&&SBU?(await SB.auth.getSession()).data.session:null;if(!T)return{error:'signin'};H.authorization='Bearer '+T.access_token}return(await fetch(OSNET+path,{method:'POST',headers:H,body:JSON.stringify(B)})).json()}
 const OSLW={signin:'Sign in to sail with other captains.',name:'Pick a username first.',slow:'Wait a moment, then try again.',full:'That sea just filled up. Pick another one.',gone:'That sea has closed. Pick another one.'};
 async function osLLoad(){if(OSL.busy)return;if(!OSNET&&!OSL.try){OSL.d=null;osLDraw();osLSay('The sea list is on ahhsomegames.com.');return}const k=++OSL.n;OSL.busy=1;$('osLR').disabled=true;if(!OSL.d)osLSay('Loading…');
-  try{const d=OSNET?await osLAsk('/seas',{}):{max:20,seas:[[1,1],[2,12]],fr:{2:['a']},nm:{a:'Your friend'}};if(k!==OSL.n)return;if(!d.seas){OSL.d=null;osLSay(OSLW[d.error]||'Couldn’t load the list. Try again.')}else{OSL.d=d;osLSay(OSNET?'':'A made-up list for the test copy.')}}catch(e){OSL.d=null;osLSay('Couldn’t load the list. Check your connection and try again.')}finally{OSL.busy=0;osLDraw();setTimeout(()=>{$('osLR').disabled=false},1500)}}
+  try{const d=OSNET?await osLAsk('/seas',{}):{max:20,seas:[[1,12],[2,1]],fr:{1:['a']},nm:{a:'Your friend'}};if(k!==OSL.n)return;if(!d.seas){OSL.d=null;osLSay(OSLW[d.error]||'Couldn’t load the list. Try again.')}else{OSL.d=d;osLSay(OSNET?'':'A made-up list for the test copy.')}}catch(e){OSL.d=null;osLSay('Couldn’t load the list. Check your connection and try again.')}finally{OSL.busy=0;osLDraw();setTimeout(()=>{$('osLR').disabled=false},1500)}}
 /* yours first, then where your friends are, then the busiest with room. Full ones and empty ones last */
 function osLDraw(){const L=$('osSeaL'),d=OSL.d;L.textContent='';if(!d)return;const me=osSeaNo(),F=s=>(d.fr[s]||[]).map(i=>d.nm?d.nm[i]:((frCache||[]).find(f=>f.id===i)||{}).name).filter(Boolean),
-    /* you are in this sea right now, so this count is never behind what you see */cnt=(s,n)=>s===me&&OSN&&OS?OS.ships.length:n,rk=([s,n])=>s===me?0:n>=d.max?3:F(s).length?1:n?2:4;
+    /* you are in this sea right now, so this count is never behind what you see */cnt=(s,n)=>s===me&&OSN&&OS?OS.ships.length:n,rk=([s,n])=>s===OSHOME?-1:s===me?0:n>=d.max?3:F(s).length?1:n?2:4;
   for(const [s,n0] of d.seas.slice().sort((a,b)=>rk(a)-rk(b)||b[1]-a[1]||a[0]-b[0])){const n=cnt(s,n0),here=s===me,full=!here&&n>=d.max,f=F(s),li=document.createElement('li'),q=document.createElement('button'),t=document.createElement('span'),b=document.createElement('b'),c=document.createElement('small'),g=document.createElement('span');q.type='button';q.className=here?'here':full?'full':'';t.className='t';b.textContent=osSeaNm(s);c.textContent=n?`${n} of ${d.max} captains`:'Empty';t.append(b,c);
     if(f.length){const m=document.createElement('small');m.className='mt';m.textContent=(f.length>2?`${f[0]}, ${f[1]} and ${f.length-2} more`:f.join(' and '))+(f.length>1?' are here':' is here');t.append(m)}
     g.className='go';g.textContent=here?'You’re here':full?'Full':'Join';q.append(t,g);q.addEventListener('click',()=>{if(here)return;if(full){osLSay(OSLW.full.replace('just filled up','is full'));return}osLGo(s)});li.append(q);L.append(li)}}
 /* off to another sea: first the server keeps a spot there, only then do you leave the one you're in. You arrive like always, near the middle, where friends find each other */
 async function osLGo(s){if(OSL.busy||!OS||PKON||SWOOSH)return;OSL.busy=1;osLSay(`Sailing to ${osSeaNm(s)}…`);let j=null;try{j=OSNET?await osLAsk('/join',{ship:{...osLook(),p:osPos()},want:s,hd:S.seaHide?1:0}):{sea:s,ticket:1}}catch(e){}OSL.busy=0;if(!OS)return;
   if(!j||!j.ticket){const w=OSLW[j&&j.error]||'Couldn’t get there. Try again.';if(j&&(j.error==='full'||j.error==='gone'))await osLLoad();osLSay(w);return}
-  $('osCrew').hidden=true;swoosh(1,()=>{osQuit();if(OSNET)OSL.go={...j,at:Date.now()};else OSL.sea=s;OSL.meet=1;osStart();osSay(`Welcome to ${osSeaNm(s)}`)})}
+  $('osCrew').hidden=true;swoosh(1,()=>{osQuit();if(OSNET)OSL.go={...j,at:Date.now()};else OSL.sea=s;OSL.pick=s;OSL.meet=1;osStart();osSay(`Welcome to ${osSeaNm(s)}`)})}
 /* a friend is in the sea you picked: the arrow by your ship shows the way, the same one as Find on map */
 function osLMeet(){if(!OSL.meet||!OS)return;OSL.meet=0;const m=OS.me,L=OS.bots.filter(osFriend).sort((a,b)=>Math.hypot(a.x-m.x,a.y-m.y)-Math.hypot(b.x-m.x,b.y-m.y));if(L[0]&&!OS.way){OS.find=L[0];osCrewN()}}
 $('osLT0').addEventListener('click',()=>osLTab(0));$('osLT1').addEventListener('click',()=>osLTab(1));$('osLR').addEventListener('click',osLLoad);
@@ -14977,14 +14978,22 @@ const go=()=>{let L=[];texts(document.body,L);L=L.map(look).filter(Boolean);
 Promise.all([document.fonts.load(F(30),'Ship0'),document.fonts.load(F(30,'IPDigits'),'1').catch(()=>{})]).then(([l])=>l).then(l=>{if(l.length)go()}).catch(()=>{});
 })();
 </script>
-<script id="dotsExpandJs">(()=>{const $=i=>document.getElementById(i),m=$('moreM');function look(){const m=$('moreM');if(!m)return;const b=$('moreBtn'),o=!m.hidden;if(b)b.setAttribute('aria-expanded',o?'true':'false');if(!o||!m.classList.contains('phmore'))return;
- const p=m.querySelector('.spanel'),c=$('capslot');if(!p||!c)return;const r=c.getBoundingClientRect();document.body.classList.toggle('dotscap',r.width>0&&p.getBoundingClientRect().left<r.right+4)}
- let seen=null;const hook=()=>{const m=$('moreM');if(!m||m===seen)return;seen=m;new MutationObserver(()=>requestAnimationFrame(look)).observe(m,{attributes:true,attributeFilter:['hidden','class'],childList:true,subtree:true})};
- hook();setInterval(hook,1000);addEventListener('resize',()=>setTimeout(look,80))})()</script>
 <script id="logoCounterJs">(()=>{let k='';function put(){const h=document.querySelector('.hubback'),c=document.getElementById('capslot');if(!h||!c||!document.body.classList.contains('dkl')||!c.offsetWidth)return;
  let x=0,y=0;for(let e=c;e;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}
  const l=Math.round(x+c.offsetWidth+12),t=Math.round(y+(c.offsetHeight-(h.offsetHeight||30))/2);if(k!==l+','+t){k=l+','+t;h.style.setProperty('--hbl',l+'px');h.style.setProperty('--hbt',t+'px')}}
  if(document.querySelector('.hubback')){put();addEventListener('resize',()=>setTimeout(put,80));setInterval(put,700)}})()</script>
+<script id="dotsSlideJs">(()=>{const $=i=>document.getElementById(i),port=()=>document.documentElement.classList.contains('appmode')&&document.body.classList.contains('port');let seen=null,was=false,run=0,tm=0;
+ const up=on=>{for(const i of ['capslot','raidBtn']){const e=$(i);if(e)e.toggleAttribute('data-dotsup',on)}};
+ function reach(m){const c=$('capslot'),t=m.querySelector('.mtiles');if(!c||!t||!c.offsetWidth)return false;return m.querySelector('.spanel').getBoundingClientRect().left<c.getBoundingClientRect().right+4}
+ async function open(m){const n=++run,b=$('moreBtn');clearTimeout(tm);m.classList.remove('dkeep');m.classList.add('phmore');if(b){b.setAttribute('aria-expanded','true');const w=getComputedStyle(b);m.style.setProperty('--dotsb',w.borderTopWidth+' solid '+w.borderTopColor);b.setAttribute('data-open','')}
+  /* the buttons are put in the bar right after the tap; wait for them and for their pictures, a tenth of a second at most */
+  await new Promise(r=>setTimeout(()=>setTimeout(r,0),0));await Promise.race([Promise.all([...m.querySelectorAll('.mtile.ph img')].map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,100))]);
+  if(n!==run||m.hidden)return;m.offsetWidth;const u=reach(m);requestAnimationFrame(()=>{if(n!==run||m.hidden)return;m.classList.add('don');up(u)})}
+ function shut(m){const n=++run,b=$('moreBtn'),other=document.querySelector('.smodal:not([hidden]):not(#moreM)');clearTimeout(tm);if(b)b.setAttribute('aria-expanded','false');
+  const end=()=>{if(n!==run)return;m.classList.remove('dkeep');if(b)b.removeAttribute('data-open')};
+  /* a window opened from the bar: nothing to watch behind it */if(m.classList.contains('don')&&!other&&port()){m.classList.add('dkeep');m.offsetWidth;tm=setTimeout(end,330)}else end();m.classList.remove('don');up(false)}
+ function hook(){const m=$('moreM');if(!m){if(was){was=false;up(false)}return}if(m===seen)return;seen=m;was=!m.hidden;new MutationObserver(()=>{const o=!m.hidden;if(o===was)return;was=o;if(o&&port())open(m);else if(!o)shut(m)}).observe(m,{attributes:true,attributeFilter:['hidden']})}
+ hook();setInterval(hook,1000);addEventListener('resize',()=>setTimeout(()=>{const m=$('moreM');if(m&&!m.hidden&&m.classList.contains('don'))up(port()&&reach(m));else if(!port())up(false)},80))})()</script>
 <script>window.CAPHI={"it_launch":"@@D:5dcc926d2afa6756@@","it_coconut":"@@D:0bee94bea9d436b8@@","it_boot":"@@D:14d7e617be152511@@","it_barrel":"@@D:8e1040b470872b3f@@","it_seashell":"@@D:4b28c51d0c579da6@@","it_fish":"@@D:e6be83ad81cd8d45@@","it_lantern":"@@D:72a2a9ed737df70d@@","it_spyglass":"@@D:7c862dfb897f4e36@@","it_parrot":"@@D:26c0dbda3749f6a9@@","it_map":"@@D:36920a29d809ee42@@","it_wheel":"@@D:01be960015aed829@@","it_goblet":"@@D:44ffd6310671d166@@","it_penguin":"@@D:dc2ff7e761b2630d@@","it_clam":"@@D:173e5254a47efd2b@@","it_crown":"@@D:94c7bfcab033b252@@","it_bcake": "@@D:41e827d166fed084@@", "davy": "@@D:ac5ce42bccdfbc9c@@", "fishbone": "@@D:a079b9c7fb8769ff@@", "fishbone_s": "@@D:6ed84824eb538417@@", "it_beak": "@@D:6e4a568d283ce446@@", "it_bottle": "@@D:6b1f6be0d1d40197@@", "it_cannon": "@@D:07f47173abf7ba19@@", "it_compass": "@@D:fe60c41603a8df32@@", "it_crab": "@@D:f7c203211ccbef51@@", "it_cutlass": "@@D:a548e3c35db0f70a@@", "it_duck": "@@D:a6e73038f938c9db@@", "it_flamingo": "@@D:2fb056e994b72b0a@@", "it_gkraken": "@@D:996e4365e05b0a7d@@", "it_gold": "@@D:cbb4d071619078c5@@", "it_kraken": "@@D:233e17223dbc4007@@", "it_mermaid": "@@D:0d7859f7ffd1b5df@@", "it_santafb": "@@D:ed63c6b6c13ade7d@@", "it_shark": "@@D:0e5527319f24de06@@", "it_ship": "@@D:44e8c145f25a6ee4@@", "it_xcrab": "@@D:592222861a4582d0@@", "it_xshark": "@@D:eed7ff9e8b248fdc@@"};</script>
 <script>/*phone-layout-a*/(()=>{
 const port=()=>document.documentElement.classList.contains('appmode')&&document.body.classList.contains('port');
