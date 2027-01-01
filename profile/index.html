@@ -110,30 +110,20 @@ h2{font-size:26px}
 .pkg{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;padding:2px}
 .pkg button{display:grid;justify-items:center;gap:6px;padding:10px 6px;border-radius:14px;border:2px solid var(--line);background:#4a2f1a;color:#fff2d6;cursor:pointer;font:inherit;font-size:13px;font-weight:700;text-align:center}
 .pkg button:hover,.pkg button:focus-visible{border-color:var(--coin);outline:none}.pkg img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}.pkg .on{opacity:.45;cursor:default}
-/* Trophy Case: the same CSS as in Idle Plunder */
-.scbox{position:relative;border-radius:10px;padding:10px 10px 0;border:5px solid #3b2413;box-shadow:inset 0 0 0 1px rgba(255,220,160,.08),inset 0 8px 18px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.4);
-  background:repeating-linear-gradient(180deg,#5b3a20 0 26px,#523419 26px 27px,#5f3d22 27px 52px,#4e3118 52px 53px),#5b3a20}
-.scbox::before,.scbox::after{content:'';position:absolute;top:6px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c9b8a0,#6e6050);box-shadow:0 1px 1px rgba(0,0,0,.6)}
-.scbox::before{left:6px}
-.scbox::after{right:6px}
-.scship{display:flex;justify-content:center;align-items:flex-end;height:74px;border-bottom:11px solid #7a4e2a;box-shadow:0 9px 0 -5px #3a2414;margin:0 -10px;padding:0 10px}
-.scship .stand{display:grid;justify-items:center}
-.scship .mdl{width:130px;height:66px;display:grid;place-items:center;margin-bottom:2px;position:relative;z-index:1}
-.scship .mdl svg{width:130px;height:78px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
-.scship .base{width:92px;height:7px;border-radius:3px 3px 0 0;background:linear-gradient(#a8743e,#6e4523);box-shadow:0 -1px 0 rgba(255,230,180,.2) inset}
-.scrows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,128px);column-gap:4px;margin:0 -10px;padding:0 12px;
-  background:repeating-linear-gradient(180deg,#3a2414 0 4px,transparent 4px 117px,#97653a 117px 119px,#7a4e2a 119px 128px)}
-.scslot{height:128px;box-sizing:border-box;padding-bottom:11px;display:grid;place-items:end center;position:relative;min-width:0}
-.scship .scslot.prize{height:100%;width:100%;padding-bottom:0;display:grid;place-items:end center}
-.scship.scover{background:rgba(255,216,119,.12);outline:2px dashed #ffd877;outline-offset:-4px;border-radius:10px 10px 0 0}
-.scslot.over{outline:2px dashed #ffd877;outline-offset:-3px;border-radius:9px;background:rgba(255,216,119,.1)}
+/* Trophy Case: the same case, shelves and light as in Idle Plunder 1.0. The wood is one picture, and everything is sized in cqw (hundredths of the case's width) so it fits any screen */
+.scbox{container-type:inline-size;position:relative;width:100%;aspect-ratio:1448/1086;margin-top:12px;display:grid;grid-template-rows:39.2% 48.3% 12.5%;background:url(/img/trophy-case.webp) 0 0/100% 100% no-repeat;border-radius:2.56%/3.41%;box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.scship{position:relative;min-height:0;display:grid;place-items:end center;padding:0 11%}
+.scship::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffe08a%27%20stop-opacity%3D%27.5%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ffd27a%27%20stop-opacity%3D%27.16%27/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%27b%27%20x%3D%27-30%25%27%20y%3D%27-30%25%27%20width%3D%27160%25%27%20height%3D%27160%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%272.6%203%27/%3E%3C/filter%3E%3C/defs%3E%3Cpolygon%20points%3D%2739%2C25%2061%2C25%2082%2C99%2018%2C99%27%20fill%3D%27url%28%23g%29%27%20filter%3D%27url%28%23b%29%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.scrows{min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:23.9fr 24.4fr;column-gap:.4cqw;padding:0 11%}
+.scslot{--sit:.67cqw;position:relative;min-width:0;min-height:0;display:grid;place-items:end center}
+.scslot.low{--sit:1.12cqw}
+.scslot.prize{width:30cqw;height:21cqw}
+.tci{display:block;position:relative;top:var(--sit);height:auto;max-width:none;visibility:hidden}.tci.ok{visibility:visible}
 .scslot:focus-visible{outline:2px solid #ffd877;outline-offset:-2px;border-radius:8px}
-.scship.haspz{height:150px;box-sizing:content-box}
-.tcfit{position:relative;margin-top:12px;max-width:100%;overflow:hidden}.tcw{width:860px;transform-origin:0 0}.tci{display:block;height:auto;max-width:none}.tci.v2{margin-bottom:-12px}
-.scslot .x{position:absolute;top:6px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font:800 17px/1 var(--body);cursor:pointer;display:grid;place-items:center;opacity:0}.scslot:hover .x,.scslot:focus-within .x{opacity:1}@media (hover:none){.scslot .x{opacity:1}}
-.scslot.tcadd{cursor:pointer;border-radius:10px}.scslot.tcadd:hover,.scslot.tcadd:focus-visible{outline:2px dashed rgba(255,230,180,.7);outline-offset:-6px}.scslot.tcadd:hover::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;color:#ffe9b8;font:800 34px/1 var(--body)}
-.scship .pzl{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);text-align:center;color:#f3e2bf;font:800 19px/1.05 var(--body);opacity:.75;pointer-events:none}
-.scship .scslot.prize{width:auto;min-width:150px}
+.scslot .x{position:absolute;z-index:1;top:0;right:0;width:clamp(22px,3.6cqw,30px);height:clamp(22px,3.6cqw,30px);border-radius:50%;border:0;padding:0;background:#c2392b;color:#fff;font:800 clamp(14px,2.1cqw,17px)/1 var(--body);cursor:pointer;display:grid;place-items:center;opacity:0}.scslot.prize .x{right:3cqw}.scslot:hover .x,.scslot:focus-within .x{opacity:1}@media (hover:none){.scslot .x{opacity:1}}@media (hover:none) and (max-width:640px){.scslot .x{width:28px;height:28px;top:-3px;right:-3px;font-size:11px;background:radial-gradient(closest-side,#c2392b 62%,transparent 66%)}}
+.scslot.tcadd{cursor:pointer}.scslot.tcadd::after{content:"";position:absolute;left:50%;bottom:calc(-1*var(--sit));width:14.2cqw;height:12.2cqw;transform:translateX(-50%);border:1.5px dashed rgba(241,220,176,.45);border-radius:8px;display:grid;place-items:center;color:#ffe9b8;font:800 5cqw/1 var(--body)}
+.scslot.prize.tcadd::after{width:28.8cqw;height:20cqw}.scslot.tcadd:is(:hover,:focus-visible)::after{border-color:#ffd877;background:rgba(255,216,119,.16)}.scslot.tcadd:not(.prize):is(:hover,:focus-visible)::after{content:"+"}
+.scslot .pzl{align-self:center;text-align:center;color:#f1dcb0;font:800 min(19px,4.4cqw)/1.1 var(--body);text-shadow:0 1px 2px rgba(0,0,0,.8);pointer-events:none}
 .msg2{font-size:14px;color:var(--muted);margin-top:6px;min-height:1.2em}
 .shelf{display:grid;margin-top:12px;border-radius:12px;overflow:hidden}
 .shelf .r{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;padding:10px 10px 0;min-height:110px;border-bottom:12px solid #6b4524;background:linear-gradient(180deg,rgba(60,35,15,.10),rgba(60,35,15,.22))}
@@ -379,22 +369,28 @@ function show(which){$('loading').hidden=which!=='loading';$('out').hidden=which
 const fmtN=n=>{n=Number(n)||0;const u=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];let i=0;while(n>=1000&&i<u.length-1){n/=1000;i++}return i?n.toFixed(n<10?2:n<100?1:0)+u[i]:String(Math.floor(n))};
 function avHtml(id,nm){const u=id&&A.avUrl(id);return `<span class="pav" style="background:${u?'#2b1d10':avColor(nm||'?')}">${u?`<img src="${esc(u)}" alt="">`:esc((nm||'?')[0].toUpperCase())}</span>`}
 const pLink=n=>'/profile/?u='+encodeURIComponent(n);
-/* the Trophy Case, built exactly like the one in Idle Plunder: same wood, shelves and spacing. Each item is the game's own picture of it */
-const TC_W=860,TC_PZ={c:96/72,b:150/110,t:118/52};
-function tcImg(o,prize){const v2=o.v===2,f=!v2&&prize?(TC_PZ[o.k]||1.2):1,w0=o.k==='c'?72:o.k==='b'?110:o.k==='t'?40:80;
-  return `<img class="tci${v2?' v2':''}" src="${esc(o.t)}" alt="${esc(o.n||'')}" data-f="${f}" data-w="${w0}" onload="tcSize(this)">`}
-window.tcSize=function(im){const f=+im.dataset.f||1;im.style.width=(im.classList.contains('v2')?im.naturalWidth/1.6:+im.dataset.w)*f+'px'}
+/* the Trophy Case, built like the one in Idle Plunder: same picture, shelves and light. Each item is the game's own picture of it.
+   TC_SZ is how wide and tall each kind looks in the game, in cqw (hundredths of the case's width): [shelf width, shelf height, prized width, prized height] */
+const TC_SZ={b:[12.6,11.6,17.4,15],c:[8.3,11.9,11.2,16.1],i:[8.3,11.9,11.2,16.1],v:[8.3,11.9,11.2,16.1],g:[10,8.7,13.2,11.4],n:[8.7,10.3,11.3,13.4],r:[4.3,6.2,5.9,8.5],w:[14,11.6,21,15.5],z:[12.6,10.9,16.8,14.5],t:[5.4,7,9.3,12.2]};
+function tcImg(o,prize){return `<img class="tci" src="${esc(o.t)}" alt="${esc(o.n||'')}" data-k="${esc(o.k)}" data-z="${prize?1:0}" onload="tcSize(this)">`}
+/* the game's pictures have clear space, a soft shadow and sometimes a patch of light around the item. Take those off from the outside in,
+   so the item itself can be sized like in the game and stands right on the board. See-through parts inside an item stay */
+window.tcSize=function(im){if(im.dataset.ok)return;im.dataset.ok=1;const z=TC_SZ[im.dataset.k]||[9,11,13,15],p=im.dataset.z==='1'?2:0;let W=im.naturalWidth,H=im.naturalHeight,bw=W,bh=H;
+  try{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,W,H),a=d.data,seen=new Uint8Array(W*H),q=[];
+    const go=(x,y)=>{if(x<0||y<0||x>=W||y>=H)return;const i=y*W+x;if(seen[i]||a[i*4+3]>150)return;seen[i]=1;q.push(i)};
+    for(let x=0;x<W;x++){go(x,0);go(x,H-1)}for(let y=0;y<H;y++){go(0,y);go(W-1,y)}
+    while(q.length){const i=q.pop(),x=i%W,y=(i-x)/W;go(x-1,y);go(x+1,y);go(x,y-1);go(x,y+1)}
+    let l=W,t=H,r=-1,b=-1;for(let i=0;i<W*H;i++){if(seen[i]){a[i*4+3]=0;continue}const x=i%W,y=(i-x)/W;if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y}
+    if(r-l>7&&b-t>7){bw=r-l+1;bh=b-t+1;const o=document.createElement('canvas');o.width=bw;o.height=bh;o.getContext('2d').putImageData(d,-l,-t);im.src=o.toDataURL()}}catch(e){}
+  im.style.width=Math.min(z[p],z[p+1]*bw/bh).toFixed(2)+'cqw';im.classList.add('ok')}
 function scHtml(items,mine){const L=(items||[]).filter(o=>o&&Number.isInteger(o.p)&&typeof o.t==='string'&&o.t.startsWith('data:image/'));
   if(!L.length&&!mine)return `<p class="sub">Nothing in their Trophy Case yet.</p>`;
   const at=p=>`grid-row:${Math.floor(p/5)+1};grid-column:${p%5+1}`,tip=o=>esc([o.n,o.info].filter(Boolean).join(' · '));
-  const slot=(o,p)=>`<div class="scslot${o?'':' tcadd'}${p===10?' prize':''}" style="${p===10?'':at(p)}"${o?` title="${tip(o)}"`:mine?` role="button" tabindex="0" data-add="${p}" aria-label="Add something to ${p===10?'your prized possession spot':'this spot'}"`:''}>${o?tcImg(o,p===10)+(mine?`<button class="x" type="button" data-rm="${p}" aria-label="Take ${esc(o.n||'this')} off the shelf">&times;</button>`:''):p===10&&mine?'<span class="pzl">Prized<br>possession</span>':''}</div>`;
+  const slot=(o,p)=>`<div class="scslot${o?'':' tcadd'}${p===10?' prize':p>4?' low':''}" style="${p===10?'':at(p)}"${o?` title="${tip(o)}"`:mine?` role="button" tabindex="0" data-add="${p}" aria-label="Add something to ${p===10?'your prized possession spot':'this spot'}"`:''}>${o?tcImg(o,p===10)+(mine?`<button class="x" type="button" data-rm="${p}" aria-label="Take ${esc(o.n||'this')} off the shelf">&times;</button>`:''):p===10&&mine?'<span class="pzl">Prized<br>possession</span>':''}</div>`;
   const pz=L.find(o=>o.p===10),cells=[];for(let p=0;p<10;p++){const o=L.find(x=>x.p===p);if(o||mine)cells.push(slot(o,p))}
-  return `<div class="tcfit"><div class="tcw"><div class="scbox"><div class="scship haspz">${pz||mine?slot(pz,10):''}</div><div class="scrows">${cells.join('')}</div></div></div></div>`}
-/* the shelf is laid out at the game's size, then scaled to fit, so it looks the same on any screen */
-function tcFit(){document.querySelectorAll('.tcfit').forEach(f=>{const w=f.firstElementChild;if(!w)return;const k=Math.min(1,f.clientWidth/TC_W);w.style.transform=`scale(${k})`;f.style.height=w.offsetHeight*k+'px'})}
-addEventListener('resize',tcFit);setInterval(tcFit,800);
+  return `<div class="scbox"><div class="scship">${pz||mine?slot(pz,10):''}</div><div class="scrows">${cells.join('')}</div></div>`}
 let MYSC=[],INV=null,pkSpot=-1,pkTab='';
-const GAMES_N={iip:'Idle Plunder'},KIND_N={b:'Ship skins',c:'Captains',t:'Trophies'};
+const GAMES_N={iip:'Idle Plunder'},KIND_N={b:'Ships',c:'Cards',v:'Collectibles',t:'Trophies'},KIND_G={i:'c',w:'v',g:'v',n:'v',r:'v',z:'t'},tabOf=o=>o.g+':'+(KIND_G[o.k]||o.k);/* the same four tabs as in the game */
 const scKey=o=>`${o.g||'iip'}:${o.k}:${o.k==='t'?[o.l,o.pl,o.d].join('/'):o.id}`;
 async function loadInv(){if(INV)return INV;try{const {data}=await SB.from('showcase_inv').select('game,items');INV=(data||[]).flatMap(r=>(r.items||[]).map(o=>({...o,g:o.g||r.game})))}catch(e){INV=[]}return INV}
 const freeSpot=()=>{for(const p of [0,1,2,3,4,5,6,7,8,9,10])if(!MYSC.some(o=>o.p===p))return p;return -1};
@@ -402,19 +398,19 @@ async function openPick(spot){if(spot<0)spot=freeSpot();if(spot<0){toast('Your s
   $('pk').hidden=false;$('pkSub').textContent='Loading your things…';$('pkG').innerHTML='';$('pkTabs').innerHTML='';const inv=await loadInv();
   if(!inv.length){$('pkSub').textContent='Nothing to add yet. Play Idle Plunder while signed in and your ship skins, captains and trophies show up here.';return}
   $('pkSub').textContent=spot===10?'Pick your prized possession for the top of the shelf.':'Pick something to put on the shelf.';
-  const tabs=[...new Set(inv.map(o=>o.g+':'+o.k))];if(!tabs.includes(pkTab))pkTab=tabs[0];
+  const tabs=[...new Set(inv.map(tabOf))];if(!tabs.includes(pkTab))pkTab=tabs[0];
   $('pkTabs').innerHTML=tabs.map(t=>{const [g,k]=t.split(':');return `<button type="button" role="tab" data-t="${esc(t)}" aria-selected="${t===pkTab}">${esc(KIND_N[k]||'Items')}${Object.keys(GAMES_N).length>1||g!=='iip'?' · '+esc(GAMES_N[g]||g):''}</button>`}).join('');
   $('pkTabs').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{pkTab=b.dataset.t;openPick(pkSpot)});drawPick()}
-function drawPick(){const on=new Set(MYSC.map(scKey)),L=INV.filter(o=>o.g+':'+o.k===pkTab);
+function drawPick(){const on=new Set(MYSC.map(scKey)),L=INV.filter(o=>tabOf(o)===pkTab);
   $('pkG').innerHTML=L.map((o,i)=>{const has=on.has(scKey(o));return `<button type="button" data-i="${i}" class="${has?'on':''}" ${has?'aria-disabled="true" title="Already on your shelf"':''}><img src="${esc(o.t)}" alt="">${esc(o.n||'')}</button>`}).join('');
   $('pkG').querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{const o=L[+b.dataset.i];if(on.has(scKey(o)))return;
-    const it={g:o.g,k:o.k,id:o.id,l:o.l,pl:o.pl,d:o.d,n:o.n,info:o.info,t:o.t,p:pkSpot},next=[...MYSC.filter(x=>x.p!==pkSpot),it];
+    const it={g:o.g,k:o.k,id:o.id,l:o.l,pl:o.pl,d:o.d,n:o.n,info:o.info,v:o.v,t:o.t,p:pkSpot},next=[...MYSC.filter(x=>x.p!==pkSpot),it];
     const {error}=await SB.from('showcases').upsert({user_id:U.id,game:'all',items:next,updated_at:new Date().toISOString()});if(error){toast("Couldn't add that. Try again.");return}
     MYSC=next;$('pk').hidden=true;drawMySc();toast(`${o.n||'Item'} added to your Trophy Case`)})}
 $('pkX').onclick=()=>{$('pk').hidden=true};$('pk').addEventListener('click',e=>{if(e.target===$('pk'))$('pk').hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pk').hidden)$('pk').hidden=true});
 $('scAddBtn').onclick=()=>openPick(-1);
 async function loadMySc(){try{const {data}=await SB.from('showcases').select('items').eq('user_id',U.id).maybeSingle();MYSC=(data&&data.items)||[]}catch(e){MYSC=[]}drawMySc()}
-function drawMySc(){const box=$('mySc');box.innerHTML=scHtml(MYSC,true);tcFit();box.querySelectorAll('[data-add]').forEach(b=>{const go=()=>openPick(+b.dataset.add);b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{const p=+b.dataset.rm,next=MYSC.filter(o=>o.p!==p);
+function drawMySc(){const box=$('mySc');box.innerHTML=scHtml(MYSC,true);box.querySelectorAll('[data-add]').forEach(b=>{const go=()=>openPick(+b.dataset.add);b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{const p=+b.dataset.rm,next=MYSC.filter(o=>o.p!==p);
   const {error}=await SB.from('showcases').update({items:next}).eq('user_id',U.id);if(error){toast("Couldn't change your shelf. Try again.");return}MYSC=next;drawMySc();toast('Taken off your shelf')})}
 const FR_MSG={sent:'Friend request sent!',accepted:"You're now friends!",pending:'You already sent them a request.',already:"You're already friends.",notfound:'No player with that username.',self:"That's you!",limit:'You have too many requests waiting. Wait for some to answer.',signin:'Sign in first.'};
 async function frSend(n){try{const {data,error}=await SB.rpc('friend_request',{p_name:n});if(error)throw error;return data}catch(e){return 'error'}}
@@ -440,7 +436,7 @@ async function renderPub(name){show('pub');let pf=null;try{const {data}=await SB
   if(!pf){$('qName').textContent='Player not found';$('qChips').innerHTML='';$('qSc').innerHTML='<p class="sub">There’s no player with that username.</p>';$('qFr').innerHTML='';$('qAv').textContent='?';document.title='Player not found · Ahhsome Games';return}
   document.title=pf.name+' · Ahhsome Games';$('qName').textContent=pf.name;const el=$('qAv'),u=pf.avatar&&A.avUrl(pf.avatar);el.style.background=u?'#2b1d10':avColor(pf.name);el.innerHTML=u?`<img src="${esc(u)}" alt="">`:esc(pf.name[0].toUpperCase());
   const g=(pf.games||{}).iip;$('qChips').innerHTML=g&&g.loot!=null?`<span class="chip">Idle Plunder · ${fmtN(g.loot)} total bounty</span>`:'';
-  $('qSc').innerHTML=scHtml(pf.items,false);tcFit();
+  $('qSc').innerHTML=scHtml(pf.items,false);
   const f=$('qFr');const st=pf.friend;
   f.innerHTML=pf.me?'<a class="ghost" href="/profile/">This is you</a>':!U?'<a class="go" href="/?signin=1">Sign in to add friend</a>':st==='friends'?'<button class="ghost" type="button" data-a="rm">Friends · Remove</button>':st==='sent'?'<button class="ghost" type="button" data-a="rm">Request sent · Cancel</button>':st==='incoming'?'<button class="go" type="button" data-a="acc">Accept friend request</button>':'<button class="go" type="button" data-a="add">Add friend</button>';
   const b=f.querySelector('button');if(b)b.onclick=async()=>{b.disabled=true;const a=b.dataset.a;
@@ -470,7 +466,7 @@ async function render(){
   let tr=null;try{const r=await SB.rpc('my_trophies');tr=r.data}catch(e){}
   const lg=tr&&tr.league||null,list=tr&&tr.trophies||[];
   $('sTroph').textContent=list.length;$('sLeague').textContent=lg?LGC[lg][3]:'–';
-  Promise.allSettled([bdReady,loadMySc(),drawFriends(),drawLb()]).then(()=>{tcFit();toBd()});
+  Promise.allSettled([bdReady,loadMySc(),drawFriends(),drawLb()]).then(()=>toBd());
   const chips=[];/* no badges here, just the joined date */chips.push(`<span class="chip">Joined ${since.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</span>`);
   $('pChips').innerHTML=chips.join('');
 }
