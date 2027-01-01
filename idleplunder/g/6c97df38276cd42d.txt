@@ -4330,9 +4330,6 @@ html body #achv:not(.sconly) #scCloseB:not(#a#b#c#d#e#f#g#h#i#j){display:none!im
         </div>
       </div>
       </section>
-      <section class="sset danger"><h3>Start over</h3><p class="help">Starts a brand-new game from Isle 1, with the first-time guide. All your progress on this device is lost: islands, upgrades, captains, skills and relics.</p>
-        <button class="reset" id="reset">Restart from the beginning</button>
-      </section>
       <section class="sset"><h3>Lost progress?</h3><p class="help">If your game ever jumps back to an earlier isle by mistake, this brings back the furthest game you've reached on this account.</p>
         <button class="btn" id="restoreBest" type="button">Restore my best save</button>
       </section>
@@ -4359,7 +4356,7 @@ html body #achv:not(.sconly) #scCloseB:not(#a#b#c#d#e#f#g#h#i#j){display:none!im
           </div>
         <p class="help">For testing. Players never see this section.</p>
       </section>
-      <p class="glegal"><a href="https://ahhsomegames.com/privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="https://ahhsomegames.com/terms/" target="_blank" rel="noopener">Terms</a> · <a href="https://ahhsomegames.com/refunds/" target="_blank" rel="noopener">Refunds</a></p><p class="gver">Idle Plunder · v1.0.0</p><p class="bstamp" style="margin:2px 0 0;text-align:center;font-size:11px;color:#9c8a6c;opacity:.85">Build Jan 1 · 13:58</p>
+      <p class="glegal"><a href="https://ahhsomegames.com/privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="https://ahhsomegames.com/terms/" target="_blank" rel="noopener">Terms</a> · <a href="https://ahhsomegames.com/refunds/" target="_blank" rel="noopener">Refunds</a></p><p class="gver">Idle Plunder · v1.0.0</p><p class="bstamp" style="margin:2px 0 0;text-align:center;font-size:11px;color:#9c8a6c;opacity:.85">Build Jan 1 · 15:19</p>
     </div>
   </div>
   <div class="grid">
@@ -11391,11 +11388,6 @@ $('spdClose').addEventListener('click',()=>{$('spdM').hidden=true});$('spdM').ad
 $('restoreBest').addEventListener('click',async()=>{let b=null;try{b=JSON.parse(localStorage.getItem('pi-best-full1')||'null')}catch(e){}
   try{if(bestDoc){const x=await bestDoc.get();if(x.exists){const v=x.data(),c=v&&v.save?JSON.parse(v.save):null;if(c&&score(c)>score(b))b=c}}}catch(e){}
   if(!b||score(b)<=score(serialize())+0.5){toast('Your current game is already your best save');return}applySave(b);toast(`Restored your best save: Isle ${b.level}`);try{cloudSave(true)}catch(e){}});
-let armT=0;$('reset').addEventListener('click',()=>{const b=$('reset');if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Tap again to restart. All progress is lost.';clearTimeout(armT);
-  armT=setTimeout(()=>{b.classList.remove('arm');b.textContent='Restart from the beginning'},3500);return}
-  b.classList.remove('arm');b.textContent='Restart from the beginning';S=fresh();relLocal();pirates=[];fx=[];texts=[];sail=null;slotKey='';selCap=null;capCd=[];silenceT=shieldT=rushT=0;genIsland(1);ensureCrew();myReset=resetSeen=Date.now();save();refresh();myReset=resetSeen=Date.now();bestScore=-1;try{localStorage.removeItem('pi-best-full1')}catch(e){}if(bestDoc)bestDoc.delete().catch(()=>{});cloudSave(true);
-  /* restart the first-time guide too: park the ship, show Set Sail, lock features again */
-  tutSet('0');try{localStorage.setItem('iip-tut-lock','1')}catch(e){}tlockOn=true;tlockWas={};tutPark=true;tutPre=0;tutHide();$('settings').hidden=true;try{tutTick()}catch(e){}});
 let toastT=0;/* message box spot (Noah, Dec 22 2026): low on the sea, clear of the island */
 function toastSpot(t){const b=document.body,st=$('stage').getBoundingClientRect(),v=e=>{const r=e&&e.getBoundingClientRect();return r&&r.width?r:null},set=(k,x)=>t.style.setProperty(k,x+'px');
  if(b.classList.contains('port')){const cap=v($('capslot')),cb=($('sp2').parentNode.id==='adock'&&v($('sp2')))||v($('chatDock'))||v($('moreBtn')),l=(cap?cap.right:8)+8,r=(cb?cb.left:innerWidth-8)-8;
